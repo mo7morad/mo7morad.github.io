@@ -1,0 +1,212 @@
+import { ArrowRight, ArrowUpRight, FileText, MapPin, Server } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
+import { PROFILE } from "@/data/profile";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Egyptian software engineer studying in Indonesia and shipping at Apple Developer Academy @ BINUS Bali. From Cairo and a lost Python app to 21 months of fundamentals and shipped systems.",
+};
+
+const QUICK_FACTS = [
+  { label: "Origin", value: "Cairo, Egypt" },
+  { label: "Current Base", value: "Bali, Indonesia" },
+  { label: "University", value: "UII Informatics (GPA 3.85/4.00)" },
+  { label: "Academy", value: "Apple Developer Academy @ BINUS (2026)" },
+  { label: "Languages", value: "Arabic (Native) · English (Fluent)" },
+  { label: "Work Mode", value: "Open to Relocation & Remote" },
+];
+
+export default function AboutPage() {
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      {/* Header + Portrait */}
+      <div className="grid items-center gap-10 border-b border-borderSubtle pb-12 lg:grid-cols-[1.15fr_0.85fr]">
+        <div>
+          <div className="inline-flex items-center gap-2 rounded-full border border-borderSubtle bg-surface px-3 py-1 font-mono text-xs text-accent">
+            <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Cairo → Yogyakarta → Bali</span>
+          </div>
+          <h1 className="mt-4 font-serif text-3xl font-normal tracking-[-0.02em] text-inkPrimary sm:text-5xl">
+            Understand why systems hold before rushing to ship them.
+          </h1>
+          <p className="mt-5 text-base leading-relaxed text-inkSecondary sm:text-lg">
+            I&apos;m Mohamed Morad, an Egyptian software engineer studying Computer Science
+            in Indonesia on a 100% merit scholarship and training in the 2026 Apple Developer
+            Academy cohort in Bali.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <CopyEmailButton email={PROFILE.email} variant="subtle" />
+            <Link
+              href="/cv/"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-inkPrimary px-4 text-sm font-medium text-canvas transition-opacity hover:opacity-90"
+            >
+              <FileText className="h-4 w-4" aria-hidden="true" />
+              <span>View Full CV</span>
+            </Link>
+          </div>
+        </div>
+
+        <div className="surface-card overflow-hidden rounded-3xl p-3">
+          <img
+            src="/images/profile-academy.jpg"
+            alt="Mohamed Morad at Apple Developer Academy @ BINUS Bali"
+            className="aspect-[1160/920] w-full rounded-2xl object-cover"
+          />
+          <div className="flex items-center justify-between px-2 pt-3 font-mono text-xs text-inkMuted">
+            <span>Apple Developer Academy @ BINUS</span>
+            <span>Cohort 2026</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Narrative + Facts */}
+      <div className="mt-12 grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="space-y-8 text-base leading-relaxed text-inkSecondary">
+          <section className="space-y-3">
+            <h2 className="text-xl font-semibold text-inkPrimary">
+              01 · The first program I lost
+            </h2>
+            <p>
+              I started coding at twenty-one with CS50, then built my first real program: a
+              Python download manager with a Tkinter window and an overly optimistic progress
+              bar. Eventually the laptop failed with no repository and no backup, and the
+              source code vanished.
+            </p>
+            <p>
+              That taught me a habit that stuck: <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-sm text-inkPrimary">git init</code>{" "}
+              is always step one, and persistence is never an afterthought.
+            </p>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-xl font-semibold text-inkPrimary">
+              02 · Moving to Indonesia on a full scholarship
+            </h2>
+            <p>
+              In August 2023 I left Egypt on a 100% Overseas International Merit Scholarship to
+              study Informatics in English at Universitas Islam Indonesia (UII) in Yogyakarta.
+              Closing both a language transition and an academic bar early on shaped how I
+              communicate across remote and international engineering teams today (3.85/4.00 GPA).
+            </p>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-xl font-semibold text-inkPrimary">
+              03 · Twenty-one months of fundamentals before shipping
+            </h2>
+            <p>
+              Between May 2024 and February 2026, I worked sequentially through C++, hand-built
+              data structures, algorithmic problem solving (1,329 problems), SQL Server, C#/.NET,
+              SOLID design, and 3-tier architecture, documenting 25 courses and 18 projects in
+              public commits capped by the{" "}
+              <Link href="/work/backend-foundations/" className="text-accent hover:underline">
+                DVLD licensing system
+              </Link>
+              .
+            </p>
+            <p>
+              I wanted to know <em>why</em> a query slows down, <em>why</em> an abstraction leaks,
+              and <em>why</em> tests pass over broken assumptions before building higher-level apps.
+            </p>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-xl font-semibold text-inkPrimary">
+              04 · Apple Developer Academy, Bali: defending decisions in teams
+            </h2>
+            <p>
+              Selected as 1 of 220 out of 5,000+ applicants, and the first Egyptian participant
+              in the Bali cohort, I arrived knowing backend systems and zero Swift. What the
+              Academy taught me fastest wasn&apos;t syntax; it was defending architectural
+              decisions clearly inside multidisciplinary teams and shipping under real deadlines
+              with{" "}
+              <Link href="/work/trippe/" className="text-accent hover:underline">
+                Trippé
+              </Link>
+              ,{" "}
+              <Link href="/work/sortla/" className="text-accent hover:underline">
+                Sortla
+              </Link>
+              , and{" "}
+              <Link href="/work/digitale/" className="text-accent hover:underline">
+                Digitale
+              </Link>
+              .
+            </p>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-xl font-semibold text-inkPrimary">
+              05 · The closed-lid Debian laptop
+            </h2>
+            <p>
+              In my room sits an old laptop with its lid shut running headless Debian Linux over
+              SSH. NGINX fronts it, Pi-hole resolves local DNS, Immich holds my photos, and n8n
+              runs everyday automations. Running real services you depend on daily exposes lazy
+              configuration choices faster than any sandbox tutorial.
+            </p>
+          </section>
+        </div>
+
+        {/* Sidebar */}
+        <aside className="space-y-6">
+          <div className="surface-card rounded-2xl p-6">
+            <p className="font-mono text-xs uppercase tracking-widest text-accent">
+              Quick Facts
+            </p>
+            <dl className="mt-4 divide-y divide-borderSubtle text-sm">
+              {QUICK_FACTS.map((fact) => (
+                <div key={fact.label} className="flex items-start justify-between gap-4 py-3">
+                  <dt className="text-inkMuted">{fact.label}</dt>
+                  <dd className="text-right font-medium text-inkPrimary">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="surface-card rounded-2xl p-6">
+            <div className="flex items-center gap-2.5 text-inkPrimary">
+              <Server className="h-4 w-4 text-accent" aria-hidden="true" />
+              <h3 className="text-sm font-semibold">How I work with teams</h3>
+            </div>
+            <ul className="mt-3 space-y-2.5 text-sm text-inkSecondary">
+              <li>Backend architecture & data integrity first, full-product execution whenever needed.</li>
+              <li>Evidence over guesses: schema constraints, property tests, and benchmarks.</li>
+              <li>Direct, written communication across timezones and engineering disciplines.</li>
+            </ul>
+            <div className="mt-5 flex flex-col gap-2">
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center justify-between rounded-xl border border-borderSubtle bg-elevated px-3.5 text-sm font-medium text-inkPrimary hover:border-borderStrong"
+              >
+                <span>GitHub (@{PROFILE.githubHandle})</span>
+                <ArrowUpRight className="h-4 w-4 text-inkMuted" aria-hidden="true" />
+              </a>
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center justify-between rounded-xl border border-borderSubtle bg-elevated px-3.5 text-sm font-medium text-inkPrimary hover:border-borderStrong"
+              >
+                <span>LinkedIn ({PROFILE.linkedinHandle})</span>
+                <ArrowUpRight className="h-4 w-4 text-inkMuted" aria-hidden="true" />
+              </a>
+              <Link
+                href="/#work"
+                className="inline-flex min-h-[42px] items-center justify-between rounded-xl bg-accentSoft px-3.5 text-sm font-medium text-accent transition-colors hover:bg-accent hover:text-accentInk"
+              >
+                <span>Browse Case Studies</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}
