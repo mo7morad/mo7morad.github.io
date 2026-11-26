@@ -89,15 +89,15 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Vitest & Property Testing",
     ],
     metrics: [
-      { value: "v2.0 Live", label: "Apple App Store", note: "374 Swift files · iOS 26+" },
-      { value: "92.5%", label: "Source-backed prices", note: "Up from 9.3% across 2,539 rows" },
-      { value: "21 · 31", label: "Worker routes & migrations", note: "22 edge handler modules" },
-      { value: "1,280+", label: "Backend Vitest checks", note: "Plus 117 Swift test suites" },
+      { value: "App Store", label: "Live iOS 2.0 release", note: "Free, no ads, built solo end to end" },
+      { value: "9.3% → 92.5%", label: "Verified price coverage", note: "Every figure traced to real data" },
+      { value: "-51%", label: "Leaner AI responses", note: "Faster results via lazy detail loading" },
+      { value: "Zero bias", label: "Budget-proof pricing", note: "Your budget filters trips, never fakes prices" },
     ],
     highlights: [
       "Rebuilt observation ingestion and PostgreSQL constraints, lifting source-backed prices from 9.3% to 92.5% across 2,539 rows while sweeping $500–$20,000 budgets to prove zero leakage into unit pricing.",
       "Hardened a 3-tier edge security boundary with Apple App Attest (X-Trippy-Session, sha256(keyId) native rate limits), Turnstile sessions, and lazy alternative elaboration cutting upfront completion tokens by ~51%.",
-      "Shipped Trippé 2.0 ('The Window'): a 60-30-10 Cream/Dusk WindowColors system with 43 custom clay signifiers, a Private Cloud Compute 'Ask anything' trip concierge, Spotlight/Siri AppIntents, and 25-cue -16 LUFS audio.",
+      "Shipped Trippé 2.0 ('The Window'): warm Cream & Dusk rooms with 43 custom clay signifiers, synchronized haptics & vibe selection sounds, mood-matched ambient music on the recommendation reveal, a Private Cloud Compute trip concierge, and Spotlight/Siri AppIntents.",
     ],
     problem:
       "Travel planners powered directly by LLMs routinely make up flight fares and hotel ranges, or worse, echo the user's input budget back as if it were the real cost of visiting a city. Meanwhile, traditional travel apps bury destinations under dark overlays, red urgency badges, and cluttered screens.",
@@ -105,25 +105,25 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Trippé isolates creative destination matching from deterministic pricing. The iOS 26 SwiftUI client streams progress over SSE from a zero-framework Cloudflare Worker (trippy-proxy) across 21 routed endpoints, backed by 31 PostgreSQL migrations in Supabase, an Apple App Attest / session trust boundary, on-device Apple Foundation Models, and an Apple Private Cloud Compute trip Q&A service.",
     deepDives: [
       {
-        title: "Source-Backed Pricing Provenance (9.3% → 92.5%) & Invariant Sweeps",
+        title: "Real-World Pricing (9.3% → 92.5%) & Budget-Proof Math",
         summary:
-          "Enforced strict evidence bars at both the PostgreSQL schema and Worker service boundaries so every price shown traces back to a real observation.",
+          "Made sure every price shown in the app traces back to real collected data—and never changes just because a traveler enters a higher or lower budget.",
         bullets: [
-          "Audited 2,539 legacy observation rows and discovered only 9.3% carried verifiable source quotes; added database constraints enforcing non-empty quotes and explicit pricing methods (price_method_domain).",
-          "Re-engineered flight and accommodation ingestion pipelines to lift verified provenance to 92.5% while withholding unsupported figures rather than falling back to defaults ('estimates, never quotes').",
-          "Swept synthetic user budgets from $500 to $20,000 across 1,280+ Vitest unit, integration, and property-based checks to prove destination unit prices remain strictly invariant.",
+          "Audited 2,539 existing price records and found only 9.3% had verifiable sources. Added PostgreSQL database rules that reject any price missing a real source quote or clear pricing method.",
+          "Rebuilt the flight and stay data pipelines to raise verified price coverage to 92.5%. When real data is missing, the app hides the number instead of guessing ('estimates, never quotes').",
+          "Tested user budgets from $500 to $20,000 across 1,280+ automated Vitest checks to prove a city's estimated cost stays identical no matter how much someone says they want to spend.",
         ],
         codeNote:
-          "invariant: estimate(dest, budgetA) === estimate(dest, budgetB) (budget only filters feasibility, never alters unit prices)",
+          "Rule: estimate(city, budgetA) === estimate(city, budgetB) — your budget only filters what fits, never bends the price",
       },
       {
-        title: "3-Tier Edge Trust Boundary, App Attest & Lazy Elaboration",
+        title: "App Security, Abuse Protection & 51% Leaner AI Calls",
         summary:
-          "Secured paid generation routes without breaking offline resilience or legacy builds while cutting upfront LLM token output in half.",
+          "Protected paid AI endpoints against fake requests and bots while cutting upfront AI token usage in half so recommendations arrive faster.",
         bullets: [
-          "Implemented Apple App Attest verification (@peculiar/x509 + cborg + jose) so genuine iOS builds attest a Secure Enclave key and mint 10-minute X-Trippy-Session tokens.",
-          "Enforced native Cloudflare [[ratelimits]] keyed by sha256(keyId), constant-time timingSafeEqual shared-secret fallback with a daily LLM cap (SECRET_ONLY_DAILY_LLM_CAP), and Turnstile web session gating.",
-          "Built lazy alternative elaboration (POST /v1/recommendation/elaborate), cutting median upfront LLM completion tokens by ~51% (3,220 to 1,588) while keeping all 3 options priced.",
+          "Verified genuine iOS installs with Apple App Attest so only real copies of the app can open short 10-minute sessions—blocking API abuse without forcing users to create an account.",
+          "Layered Cloudflare device-level rate limits, Turnstile bot checks on web requests, and a daily safety cap on fallback access so operating costs stay predictable.",
+          "Loaded full details for backup destinations only when tapped (lazy loading), cutting upfront AI token output by ~51% (3,220 down to 1,588 tokens) while still pricing all 3 options upfront.",
         ],
       },
       {
@@ -137,13 +137,13 @@ export const CASE_STUDIES: CaseStudy[] = [
         ],
       },
       {
-        title: "'The Window' 2.0 Design System, Audio & Contract Discipline",
+        title: "'The Window' 2.0: Tactile Haptics, Soundscape & Visual Craft",
         summary:
-          "Rebuilt every screen from the first question to the last section around a research-backed 60-30-10 Cream/Dusk room and cross-repo contract parity.",
+          "Designed Trippé to feel like stepping into a place before you pack—pairing warm Cream and Dusk rooms and custom clay art with responsive haptics, subtle selection sounds, and ambient music on the final reveal.",
         bullets: [
-          "Defined WindowColors across Daylight (#F6F0E9 cream) and Dusk (#17130F warm charcoal) with unscrimmed PlaceWindow photography, nonisolated dynamic providers for SwiftUI's render thread, and 43 custom 3D clay signifiers.",
-          "Enforced off-main-thread WCAG checks via ContrastAuditTests, mandatory Reduce Motion branches across animations, 25 loudness-normalized (-16 to -18 LUFS) audio + haptic cues, and 117 Swift test suites.",
-          "Diffed TypeScript Worker payloads directly against Swift's RecommendationMapper decoder so schema additions never silently drop between backend and client.",
+          "Built the 60-30-10 Daylight (#F6F0E9 cream) and Dusk (#17130F warm charcoal) WindowColors system with unscrimmed full-bleed photography and 43 custom 3D clay signifiers.",
+          "Crafted an immersive 25-cue sensory layer (-16 to -18 LUFS): picking a vibe plays a 1-second portal whisper paired with synchronized tactile haptics, arrival and save moments fire matched audio+haptic cues, and the final recommendation page gently fades in an ambient musical soundscape tuned to the destination's mood—always respecting the silent switch and never interrupting the user's own music.",
+          "Backed the experience with automated WCAG contrast checks (ContrastAuditTests), Reduce Motion support, 117 Swift test suites, and strict TypeScript-to-Swift payload validation so UI and backend stay in sync.",
         ],
       },
     ],

@@ -72,10 +72,10 @@ const DIAGRAMS: Record<ProjectSlug, DiagramSpec> = {
         w: 180,
         h: 86,
         title: "Discovery & PCC",
-        subtitle: "Gemini + Apple PCC",
+        subtitle: "Cloud Inference + Apple PCC",
         layer: "Curation & Private Concierge",
         invariant:
-          "Gemini picks destinations while Apple Private Cloud Compute answers 'Ask anything about <city>' strictly from grounded trip estimates.",
+          "Cloud LLM inference picks destinations while Apple Private Cloud Compute answers 'Ask anything about <city>' strictly from grounded trip estimates.",
         failurePrevented:
           "Stops hallucinated fares from ever reaching users and keeps follow-up trip questions unretained via Apple PCC.",
         accent: "amber",

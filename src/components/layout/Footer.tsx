@@ -10,7 +10,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="surface-card rounded-2xl p-6 sm:p-10">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-xl">
+            <div className="min-w-0 max-w-lg">
               <p className="font-mono text-xs uppercase tracking-widest text-accent">
                 Get in touch
               </p>
@@ -22,14 +22,14 @@ export function Footer() {
               </p>
             </div>
 
-            <div className="flex flex-col items-start gap-3 sm:items-end">
+            <div className="flex shrink-0 flex-col items-start gap-3 lg:items-end">
               <CopyEmailButton email={PROFILE.email} />
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap lg:justify-end">
                 <a
                   href="/MohamedMorad_CV.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-borderSubtle bg-elevatedSoft px-3.5 text-sm font-medium text-inkPrimary transition-colors hover:border-borderStrong hover:bg-elevated"
+                  className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-borderSubtle bg-elevatedSoft px-3.5 text-sm font-medium text-inkPrimary transition-colors hover:border-borderStrong hover:bg-elevated"
                 >
                   <FileText className="h-4 w-4 text-accent" aria-hidden="true" />
                   Download CV
@@ -38,7 +38,7 @@ export function Footer() {
                   href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-borderSubtle bg-surface px-3.5 text-sm font-medium text-inkSecondary transition-colors hover:border-borderStrong hover:text-inkPrimary"
+                  className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-borderSubtle bg-surface px-3.5 text-sm font-medium text-inkSecondary transition-colors hover:border-borderStrong hover:text-inkPrimary"
                 >
                   <Github className="h-4 w-4" aria-hidden="true" />
                   GitHub
@@ -48,7 +48,7 @@ export function Footer() {
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-borderSubtle bg-surface px-3.5 text-sm font-medium text-inkSecondary transition-colors hover:border-borderStrong hover:text-inkPrimary"
+                  className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-borderSubtle bg-surface px-3.5 text-sm font-medium text-inkSecondary transition-colors hover:border-borderStrong hover:text-inkPrimary"
                 >
                   <Linkedin className="h-4 w-4" aria-hidden="true" />
                   LinkedIn

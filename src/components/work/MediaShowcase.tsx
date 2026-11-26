@@ -336,6 +336,8 @@ function LightboxModal({
   );
 }
 
+const TRIPPE_ALL_SCREENS = [...TRIPPE_DAYLIGHT_SCREENS, ...TRIPPE_DUSK_SCREENS];
+
 export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
   const [trippeMode, setTrippeMode] = useState<"daylight" | "dusk">("daylight");
   const [trippeIdx, setTrippeIdx] = useState(0);
@@ -343,6 +345,21 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
   const [digitaleTab, setDigitaleTab] = useState<"seal" | "story" | "sync">("seal");
   const [dvldTab, setDvldTab] = useState<"schema" | "cli">("schema");
   const [lightboxItem, setLightboxItem] = useState<LightboxItem | null>(null);
+
+  useEffect(() => {
+    if (slug !== "trippe") return;
+    const sources = [
+      ...TRIPPE_ALL_SCREENS.map((s) => s.src),
+      "/images/trippe/icon.png",
+      "/images/trippe/icon-dark.png",
+    ];
+    sources.forEach((src) => {
+      const img = new window.Image();
+      img.decoding = "async";
+      img.src = src;
+      void img.decode?.().catch(() => {});
+    });
+  }, [slug]);
 
   if (slug === "trippe") {
     const screens = trippeMode === "daylight" ? TRIPPE_DAYLIGHT_SCREENS : TRIPPE_DUSK_SCREENS;
@@ -447,11 +464,24 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
 
           <div className="mt-6 grid items-center gap-6 lg:grid-cols-[260px_1fr]">
             <div className="mx-auto w-full max-w-[240px] rounded-[2.2rem] border-[6px] border-zinc-800 bg-black p-2 shadow-device dark:border-zinc-700">
-              <img
-                src={active.src}
-                alt={`Trippé 2.0 (${trippeMode}) iOS screen: ${active.label}`}
-                className="aspect-[1320/2868] w-full rounded-[1.6rem] object-cover"
-              />
+              <div className="relative aspect-[1320/2868] w-full overflow-hidden rounded-[1.6rem] bg-black">
+                {TRIPPE_ALL_SCREENS.map((screen) => {
+                  const isActive = screen.id === active.id;
+                  return (
+                    <img
+                      key={screen.id}
+                      src={screen.src}
+                      loading="eager"
+                      decoding="async"
+                      aria-hidden={!isActive}
+                      alt={isActive ? `Trippé 2.0 (${trippeMode}) iOS screen: ${screen.label}` : ""}
+                      className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-150 ${
+                        isActive ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0"
+                      }`}
+                    />
+                  );
+                })}
+              </div>
             </div>
 
             <div className="min-w-0 space-y-4">
