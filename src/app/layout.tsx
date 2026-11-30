@@ -51,15 +51,14 @@ const themeScript = `
 (function () {
   try {
     var saved = localStorage.getItem('portfolio-theme');
-    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var useDark = saved ? saved === 'dark' : true || prefersDark;
+    var useDark = saved === 'dark';
     if (useDark) {
       document.documentElement.classList.add('dark');
     } else {
       document.documentElement.classList.remove('dark');
     }
   } catch (e) {
-    document.documentElement.classList.add('dark');
+    document.documentElement.classList.remove('dark');
   }
 })();
 `;
@@ -72,7 +71,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${newsreader.variable} ${jetbrainsMono.variable} dark`}
+      className={`${inter.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
