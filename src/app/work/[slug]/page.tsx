@@ -12,6 +12,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CaseStudyDiagram } from "@/components/diagrams/CaseStudyDiagram";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { TechBadge } from "@/components/ui/TechBadge";
 import { MediaShowcase } from "@/components/work/MediaShowcase";
 import {
@@ -19,6 +20,8 @@ import {
   getAdjacentCaseStudies,
   getCaseStudy,
 } from "@/data/projects";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { buildCaseStudyJsonLd, getCaseStudyOgImage } from "@/lib/structured-data";
 
 export function generateStaticParams() {
   return CASE_STUDIES.map((study) => ({ slug: study.slug }));
@@ -34,9 +37,38 @@ export async function generateMetadata({
   if (!study) {
     return { title: "Case Study Not Found" };
   }
+  const ogImage = getCaseStudyOgImage(study.slug);
+  const canonicalPath = `/work/${study.slug}/`;
+  const title = `${study.title} · ${study.subtitle}`;
+
   return {
-    title: `${study.title} · ${study.subtitle}`,
+    title,
     description: study.tagline,
+    keywords: [...study.stack, study.title, study.category, SITE_NAME],
+    authors: [{ name: SITE_NAME, url: `${SITE_URL}/` }],
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      title: `${title} · ${SITE_NAME}`,
+      description: study.tagline,
+      url: canonicalPath,
+      type: "article",
+      authors: [SITE_NAME],
+      tags: study.stack,
+      images: [
+        {
+          url: ogImage,
+          alt: study.cardVisual.alt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} · ${SITE_NAME}`,
+      description: study.tagline,
+      images: [ogImage],
+    },
   };
 }
 
@@ -56,6 +88,7 @@ export default async function CaseStudyPage({
 
   return (
     <article className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <JsonLd data={buildCaseStudyJsonLd(study)} />
       {/* Trunk Test Breadcrumb */}
       <nav aria-label="Breadcrumb" className="mb-8">
         <ol className="flex flex-wrap items-center gap-2 text-sm text-inkMuted">

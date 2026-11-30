@@ -1,13 +1,40 @@
 import { ArrowRight, ArrowUpRight, FileText, MapPin, Server } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { PROFILE } from "@/data/profile";
+import { buildAboutJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Egyptian software engineer studying in Indonesia and shipping at Apple Developer Academy @ BINUS Bali. From Cairo and a lost Python app to 21 months of fundamentals and shipped systems.",
+    "Egyptian software engineer studying Computer Science in Indonesia (3.85/4.00 GPA on a 100% merit scholarship) and shipping at Apple Developer Academy @ BINUS Bali.",
+  alternates: {
+    canonical: "/about/",
+  },
+  openGraph: {
+    title: "About Mohamed Morad · Software Engineer",
+    description:
+      "From Cairo and a 21-month C++/SQL/.NET fundamentals roadmap to shipping production cloud APIs, native Apple apps, and applied AI at Apple Developer Academy @ BINUS Bali.",
+    url: "/about/",
+    type: "profile",
+    images: [
+      {
+        url: "/images/profile-academy.jpg",
+        width: 1160,
+        height: 920,
+        alt: "Mohamed Morad at Apple Developer Academy @ BINUS Bali",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Mohamed Morad · Software Engineer",
+    description:
+      "Egyptian software engineer in Bali, Indonesia — 21 months of systems fundamentals before shipping Trippé, Sortla, and Digitale.",
+    images: ["/images/profile-academy.jpg"],
+  },
 };
 
 const QUICK_FACTS = [
@@ -22,6 +49,7 @@ const QUICK_FACTS = [
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <JsonLd data={buildAboutJsonLd()} />
       {/* Header + Portrait */}
       <div className="grid items-center gap-10 border-b border-borderSubtle pb-12 lg:grid-cols-[1.15fr_0.85fr]">
         <div>

@@ -1,19 +1,48 @@
 import { ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { PrintButton } from "@/components/ui/PrintButton";
 import { PROFILE } from "@/data/profile";
 import { CASE_STUDIES, LAB_PROJECTS } from "@/data/projects";
+import { OG_IMAGE_PATH } from "@/lib/site";
+import { buildCvJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
   title: "Curriculum Vitae",
   description:
-    "Curriculum Vitae for Mohamed Morad · Software Engineer (Backend, Systems, Security & Apple Platforms). Bali, Indonesia · Open to Relocation & Remote.",
+    "Curriculum Vitae for Mohamed Morad: Software Engineer across Cloudflare Workers, PostgreSQL, Swift 6 / iOS, applied AI, C#/.NET, and security. Open to relocation & remote.",
+  alternates: {
+    canonical: "/cv/",
+  },
+  openGraph: {
+    title: "Curriculum Vitae · Mohamed Morad",
+    description:
+      "Structured CV and downloadable PDF for Mohamed Morad — backend architecture, native Apple platforms, applied AI, and security auditing.",
+    url: "/cv/",
+    type: "profile",
+    images: [
+      {
+        url: OG_IMAGE_PATH,
+        width: 1200,
+        height: 630,
+        alt: "Mohamed Morad — Curriculum Vitae",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Curriculum Vitae · Mohamed Morad",
+    description:
+      "Backend, systems, Apple platforms, and applied AI engineering CV for Mohamed Morad.",
+    images: [OG_IMAGE_PATH],
+  },
 };
 
 export default function CvPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <JsonLd data={buildCvJsonLd()} />
       {/* Action Bar */}
       <div className="no-print mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-borderSubtle bg-surface p-4">
         <div>

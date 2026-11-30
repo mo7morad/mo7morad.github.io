@@ -7,12 +7,21 @@ import {
   Smartphone,
   Terminal,
 } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { CalmReveal } from "@/components/ui/CalmReveal";
 import { HashLink } from "@/components/ui/HashLink";
 import { DigitaleStoryVideo } from "@/components/work/DigitaleStoryVideo";
 import { PROFILE } from "@/data/profile";
 import { CASE_STUDIES, LAB_PROJECTS, type CaseStudy } from "@/data/projects";
+import { buildHomeJsonLd } from "@/lib/structured-data";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 function SecurityPreviewVisual() {
   return (
@@ -104,7 +113,7 @@ function CaseCardVisual({ study }: { study: CaseStudy }) {
         </div>
         <div className="mt-3 flex items-center justify-between gap-2 font-mono text-xs text-inkMuted">
           <span>iPadOS 27 · Swift 6.4</span>
-          <span>Interactive Stories + CloudKit</span>
+          <span>Stories + CloudKit</span>
         </div>
       </div>
     );
@@ -130,6 +139,7 @@ function CaseCardVisual({ study }: { study: CaseStudy }) {
 export default function HomePage() {
   return (
     <div>
+      <JsonLd data={buildHomeJsonLd()} />
       {/* Personal Editorial Hero */}
       <section className="relative overflow-hidden border-b border-borderSubtle">
         <div

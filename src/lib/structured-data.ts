@@ -1,0 +1,216 @@
+import { PROFILE } from "@/data/profile";
+import { CASE_STUDIES, type CaseStudy, type ProjectSlug } from "@/data/projects";
+import { OG_IMAGE_PATH, SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
+
+const PERSON_ID = `${SITE_URL}/#person`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+
+const CASE_STUDY_OG_IMAGES: Record<ProjectSlug, string> = {
+  trippe: "/images/trippe/panorama-preview.webp",
+  digitale: "/images/digitale/story-scene.png",
+  sortla: "/images/sortla/station.jpg",
+  "security-assessment": OG_IMAGE_PATH,
+  "backend-foundations": "/images/dvld/db-schema.png",
+};
+
+export function getCaseStudyOgImage(slug: ProjectSlug): string {
+  return CASE_STUDY_OG_IMAGES[slug] ?? OG_IMAGE_PATH;
+}
+
+export function buildPersonEntity() {
+  return {
+    "@type": "Person",
+    "@id": PERSON_ID,
+    name: PROFILE.name,
+    alternateName: "Moe Morad",
+    jobTitle: PROFILE.title,
+    description: PROFILE.subheadline,
+    url: `${SITE_URL}/`,
+    image: absoluteUrl("/images/profile-academy.jpg"),
+    email: `mailto:${PROFILE.email}`,
+    sameAs: [
+      PROFILE.github,
+      PROFILE.linkedin,
+      "https://apps.apple.com/app/id6766072256",
+    ],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Bali",
+      addressCountry: "ID",
+    },
+    nationality: {
+      "@type": "Country",
+      name: "Egypt",
+    },
+    alumniOf: [
+      {
+        "@type": "CollegeOrUniversity",
+        name: "Universitas Islam Indonesia (UII)",
+      },
+      {
+        "@type": "EducationalOrganization",
+        name: "Apple Developer Academy @ BINUS",
+      },
+    ],
+    knowsLanguage: ["Arabic", "English"],
+    knowsAbout: PROFILE.skillGroups.flatMap((g) => g.items),
+    award: PROFILE.honors.map((h) => `${h.title} (${h.issuer}, ${h.year})`),
+  };
+}
+
+export function buildHomeJsonLd(): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildPersonEntity(),
+      {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        url: `${SITE_URL}/`,
+        name: `${SITE_NAME} — Software Engineer`,
+        description: PROFILE.headline,
+        inLanguage: "en",
+        publisher: { "@id": PERSON_ID },
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": `${SITE_URL}/#profilepage`,
+        url: `${SITE_URL}/`,
+        name: `${PROFILE.name} — Backend & Full-Product Software Engineer`,
+        isPartOf: { "@id": WEBSITE_ID },
+        mainEntity: { "@id": PERSON_ID },
+        inLanguage: "en",
+      },
+      {
+        "@type": "ItemList",
+        name: "Selected Engineering Case Studies",
+        itemListElement: CASE_STUDIES.map((study, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: `${study.title} — ${study.subtitle}`,
+          url: absoluteUrl(`/work/${study.slug}/`),
+        })),
+      },
+    ],
+  };
+}
+
+export function buildCaseStudyJsonLd(study: CaseStudy): Record<string, unknown> {
+  const pageUrl = absoluteUrl(`/work/${study.slug}/`);
+  const imageUrl = absoluteUrl(getCaseStudyOgImage(study.slug));
+
+  const graph: Record<string, unknown>[] = [
+    buildPersonEntity(),
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Work", item: `${SITE_URL}/#work` },
+        { "@type": "ListItem", position: 3, name: study.title, item: pageUrl },
+      ],
+    },
+    {
+      "@type": "TechArticle",
+      "@id": `${pageUrl}#article`,
+      headline: `${study.title} — ${study.subtitle}`,
+      description: study.tagline,
+      url: pageUrl,
+      mainEntityOfPage: pageUrl,
+      image: imageUrl,
+      author: { "@id": PERSON_ID },
+      publisher: { "@id": PERSON_ID },
+      inLanguage: "en",
+      keywords: study.stack.join(", "),
+      about: study.category,
+    },
+  ];
+
+  if (study.slug === "digitale") {
+    graph.push({
+      "@type": "VideoObject",
+      name: "Digitale — Illustrated Stories for Having Fewer Apps and Mindful Sharing",
+      description:
+        "Interactive iPad landscape parent-child story demo from Digitale built in Swift 6.4, SwiftData, and CloudKit.",
+      contentUrl: absoluteUrl("/videos/digitale-stories.mp4"),
+      thumbnailUrl: absoluteUrl("/images/digitale/story-scene.png"),
+      uploadDate: "2026-11-01",
+      duration: "PT25S",
+      encodingFormat: "video/mp4",
+      creator: { "@id": PERSON_ID },
+    });
+  }
+
+  if (study.slug === "trippe") {
+    graph.push({
+      "@type": "SoftwareApplication",
+      name: "Trippé",
+      applicationCategory: "TravelApplication",
+      operatingSystem: "iOS 26",
+      url: "https://apps.apple.com/app/id6766072256",
+      author: { "@id": PERSON_ID },
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+      },
+      description: study.tagline,
+    });
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": graph,
+  };
+}
+
+export function buildAboutJsonLd(): Record<string, unknown> {
+  const pageUrl = absoluteUrl("/about/");
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildPersonEntity(),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "About", item: pageUrl },
+        ],
+      },
+      {
+        "@type": "ProfilePage",
+        url: pageUrl,
+        name: `About ${PROFILE.name}`,
+        description:
+          "Egyptian software engineer studying Computer Science in Indonesia and shipping at Apple Developer Academy @ BINUS Bali.",
+        mainEntity: { "@id": PERSON_ID },
+        inLanguage: "en",
+      },
+    ],
+  };
+}
+
+export function buildCvJsonLd(): Record<string, unknown> {
+  const pageUrl = absoluteUrl("/cv/");
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildPersonEntity(),
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Curriculum Vitae", item: pageUrl },
+        ],
+      },
+      {
+        "@type": "WebPage",
+        url: pageUrl,
+        name: `Curriculum Vitae — ${PROFILE.name}`,
+        description:
+          "Curriculum Vitae for Mohamed Morad: Software Engineer across Cloudflare Workers, PostgreSQL, Swift 6 / iOS, applied AI, C#/.NET, and security.",
+        about: { "@id": PERSON_ID },
+        inLanguage: "en",
+      },
+    ],
+  };
+}

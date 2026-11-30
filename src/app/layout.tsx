@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { OG_IMAGE_PATH, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -24,26 +25,87 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F8F5F0" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B0E14" },
+  ],
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Mohamed Morad · Software Engineer",
+    default: "Mohamed Morad — Backend & Full-Product Software Engineer",
     template: "%s · Mohamed Morad",
   },
   description:
-    "Software engineer in Bali, Indonesia (Open to Relocation & Remote). Grounded in backend architecture, relational data, and practical security, shipping end to end across cloud services, native iOS/iPadOS, and applied AI.",
-  metadataBase: new URL("https://morad.dev"),
+    "Mohamed Morad is a backend-grounded software engineer in Bali, Indonesia (open to relocation & remote) shipping cloud APIs, PostgreSQL pipelines, native iOS/iPadOS apps, and applied AI systems.",
+  applicationName: `${SITE_NAME} Portfolio`,
+  authors: [{ name: SITE_NAME, url: `${SITE_URL}/` }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "technology",
+  keywords: [
+    "Mohamed Morad",
+    "Moe Morad",
+    "Software Engineer",
+    "Backend Engineer",
+    "Full-Product Software Engineer",
+    "iOS Engineer",
+    "SwiftUI",
+    "Swift 6",
+    "Cloudflare Workers",
+    "PostgreSQL",
+    "Supabase",
+    "TypeScript",
+    "C# .NET",
+    "Applied AI",
+    "Apple Private Cloud Compute",
+    "Apple Developer Academy Bali",
+    "Trippé",
+    "Sortla",
+    "Digitale",
+    "Application Security",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "Mohamed Morad · Software Engineer",
+    title: "Mohamed Morad — Backend & Full-Product Software Engineer",
     description:
-      "Backend-grounded software engineer shipping production cloud services, native iOS/iPadOS apps, edge-AI benchmarks, and evidence-led security assessments.",
+      "Backend-grounded software engineer shipping production cloud services, native Apple apps, edge-AI benchmarks, and security audits. Open to relocation & remote.",
+    url: `${SITE_URL}/`,
+    siteName: SITE_NAME,
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: OG_IMAGE_PATH,
+        width: 1200,
+        height: 630,
+        alt: "Mohamed Morad — Software Engineer Portfolio",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohamed Morad · Software Engineer",
+    title: "Mohamed Morad — Backend & Full-Product Software Engineer",
     description:
-      "Software engineer building reliable backend systems, native Apple apps, and edge-AI pipelines.",
+      "Software engineer building reliable cloud APIs, PostgreSQL pipelines, native Apple apps, and applied AI systems.",
+    images: [OG_IMAGE_PATH],
   },
 };
 
@@ -75,6 +137,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-screen bg-canvas font-sans text-inkPrimary antialiased">
