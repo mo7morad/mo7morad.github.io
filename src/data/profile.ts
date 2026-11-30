@@ -49,9 +49,10 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/momorad/",
   linkedinHandle: "in/momorad",
   academyJourneyUrl: "https://github.com/mo7morad/My_Apple-Developer-Academy_Journey",
-  headline: "Backend-grounded software engineer who ships the whole product.",
+  headline:
+    "Backend-grounded engineer who ships the whole product — from PostgreSQL schemas and edge APIs to native Apple apps and applied AI.",
   subheadline:
-    "Before shipping my first app, I spent 21 months deep in C++, data structures, SQL, and C#/.NET. Today I build cloud APIs, native iOS and iPadOS apps, and practical AI systems that stay honest and predictable in production.",
+    "Before shipping my first app, I spent 21 months deep in C++, data structures, SQL, and C#/.NET. Currently an Apple Developer Academy fellow in Bali, building systems that stay honest and predictable in production.",
   proofStrip: [
     {
       value: "App Store",
@@ -62,13 +63,11 @@ export const PROFILE = {
       value: "9.3% → 92.5%",
       label: "Prices backed by real sources",
       detail: "2,539 rows · 1,280+ backend tests",
-      highlight: true,
     },
     {
       value: "6s → 1.3s",
       label: "Live vision speed in Sortla",
       detail: "81% faster after fixing crop size",
-      highlight: true,
     },
     {
       value: "1,329",
