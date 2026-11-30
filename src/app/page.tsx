@@ -13,6 +13,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { CalmReveal } from "@/components/ui/CalmReveal";
 import { HashLink } from "@/components/ui/HashLink";
 import { DigitaleStoryVideo } from "@/components/work/DigitaleStoryVideo";
+import { TrippeHomeCardVisual } from "@/components/work/TrippeDemoVideo";
 import { PROFILE } from "@/data/profile";
 import { CASE_STUDIES, LAB_PROJECTS, type CaseStudy } from "@/data/projects";
 import { buildHomeJsonLd } from "@/lib/structured-data";
@@ -60,6 +61,10 @@ function CaseCardVisual({ study }: { study: CaseStudy }) {
       {content}
     </Link>
   );
+
+  if (study.slug === "trippe") {
+    return <TrippeHomeCardVisual />;
+  }
 
   if (study.cardVisual.aspect === "phone") {
     return wrapWithLink(

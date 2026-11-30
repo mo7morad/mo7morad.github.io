@@ -6,7 +6,9 @@ import {
   Fingerprint,
   Lock,
   Moon,
+  Pause,
   PenTool,
+  Play,
   ShieldAlert,
   Smartphone,
   Sparkles,
@@ -15,6 +17,11 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { DigitaleStoryVideo } from "@/components/work/DigitaleStoryVideo";
+import {
+  TRIPPE_DEMO_CHAPTERS,
+  TrippeDemoVideo,
+  type TrippeDemoVideoHandle,
+} from "@/components/work/TrippeDemoVideo";
 import type { ProjectSlug } from "@/data/projects";
 
 const TRIPPE_DAYLIGHT_SCREENS = [
@@ -363,8 +370,11 @@ function LightboxModal({
 const TRIPPE_ALL_SCREENS = [...TRIPPE_DAYLIGHT_SCREENS, ...TRIPPE_DUSK_SCREENS];
 
 export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
-  const [trippeMode, setTrippeMode] = useState<"daylight" | "dusk">("daylight");
+  const [trippeMode, setTrippeMode] = useState<"demo" | "daylight" | "dusk">("demo");
   const [trippeIdx, setTrippeIdx] = useState(0);
+  const [trippeChapterIdx, setTrippeChapterIdx] = useState(0);
+  const [trippePlaying, setTrippePlaying] = useState(false);
+  const trippeVideoRef = useRef<TrippeDemoVideoHandle | null>(null);
   const [sortlaIdx, setSortlaIdx] = useState(0);
   const [digitaleTab, setDigitaleTab] = useState<"seal" | "story" | "sync">("seal");
   const [dvldTab, setDvldTab] = useState<"schema" | "cli">("schema");
@@ -376,6 +386,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
       ...TRIPPE_ALL_SCREENS.map((s) => s.src),
       "/images/trippe/icon.png",
       "/images/trippe/icon-dark.png",
+      "/images/trippe/demo-poster.webp",
     ];
     sources.forEach((src) => {
       const img = new window.Image();
@@ -388,6 +399,18 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
   if (slug === "trippe") {
     const screens = trippeMode === "daylight" ? TRIPPE_DAYLIGHT_SCREENS : TRIPPE_DUSK_SCREENS;
     const active = screens[trippeIdx] ?? screens[0];
+    const activeChapter = TRIPPE_DEMO_CHAPTERS[trippeChapterIdx] ?? TRIPPE_DEMO_CHAPTERS[0];
+
+    const handleTrippeTimeUpdate = (seconds: number) => {
+      let nextIdx = 0;
+      for (let i = TRIPPE_DEMO_CHAPTERS.length - 1; i >= 0; i -= 1) {
+        if (seconds >= TRIPPE_DEMO_CHAPTERS[i].time) {
+          nextIdx = i;
+          break;
+        }
+      }
+      setTrippeChapterIdx((prev) => (prev === nextIdx ? prev : nextIdx));
+    };
 
     return (
       <>
@@ -395,16 +418,19 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-borderSubtle pb-4">
             <div className="flex items-center gap-3">
               <img
-                src={trippeMode === "daylight" ? "/images/trippe/icon.png" : "/images/trippe/icon-dark.png"}
-                alt={`Trippé 2.0 ${trippeMode} app icon`}
+                src={trippeMode === "dusk" ? "/images/trippe/icon-dark.png" : "/images/trippe/icon.png"}
+                alt={`Trippé 2.0 ${trippeMode === "dusk" ? "dusk" : "daylight"} app icon`}
                 className="h-10 w-10 rounded-xl border border-borderSubtle object-cover"
               />
               <div>
                 <p className="text-sm font-semibold text-inkPrimary">
-                  Trippé 2.0 (&quot;The Window&quot;) · iOS Product Screens
+                  Trippé 2.0 (&quot;The Window&quot;) ·{" "}
+                  {trippeMode === "demo" ? "Live App Walkthrough" : "iOS Product Screens"}
                 </p>
                 <p className="text-xs text-inkMuted">
-                  {trippeMode === "daylight"
+                  {trippeMode === "demo"
+                    ? "Daylight (#F6F0E9 Cream) · Recorded Live on iPhone 17 Simulator"
+                    : trippeMode === "daylight"
                     ? "Daylight (#F6F0E9 Cream) · 2.0 Release Screenshots"
                     : "Dusk (#17130F Charcoal) · Live Device Hub Capture"}
                 </p>
@@ -414,9 +440,22 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
             <div className="flex flex-wrap items-center gap-2">
               <div
                 role="group"
-                aria-label="Trippé 2.0 appearance mode"
-                className="inline-flex rounded-xl border border-borderSubtle bg-elevated p-0.5"
+                aria-label="Trippé 2.0 showcase view"
+                className="inline-flex flex-wrap rounded-xl border border-borderSubtle bg-elevated p-0.5"
               >
+                <button
+                  type="button"
+                  onClick={() => setTrippeMode("demo")}
+                  aria-pressed={trippeMode === "demo"}
+                  className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-2.5 font-mono text-xs transition-[transform,background-color,color] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                    trippeMode === "demo"
+                      ? "bg-accent text-accentInk"
+                      : "text-inkSecondary hover:text-inkPrimary"
+                  }`}
+                >
+                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Live Demo</span>
+                </button>
                 <button
                   type="button"
                   onClick={() => {
@@ -447,7 +486,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                   }`}
                 >
                   <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Dusk Live (6)</span>
+                  <span>Dusk (6)</span>
                 </button>
               </div>
 
@@ -468,112 +507,234 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
             </div>
           </div>
 
-          {/* Screen Switcher Row */}
-          <div role="tablist" aria-label="Trippé screen selector" className="mt-4 flex flex-wrap gap-1.5">
-            {screens.map((screen, idx) => (
-              <button
-                key={screen.id}
-                type="button"
-                role="tab"
-                aria-selected={idx === trippeIdx}
-                onClick={() => setTrippeIdx(idx)}
-                className={`min-h-[38px] rounded-lg px-3 font-mono text-xs transition-[transform,background-color,color,border-color] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                  idx === trippeIdx
-                    ? "bg-accent text-accentInk"
-                    : "border border-borderSubtle bg-elevated text-inkSecondary hover:border-borderStrong hover:text-inkPrimary"
-                }`}
-              >
-                {screen.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="mt-6 grid items-center gap-6 lg:grid-cols-[260px_1fr]">
-            <div className="mx-auto w-full max-w-[240px] rounded-[2.2rem] border-[6px] border-zinc-800 bg-black p-2 shadow-device dark:border-zinc-700">
-              <div className="relative aspect-[1320/2868] w-full overflow-hidden rounded-[1.6rem] bg-black">
-                {TRIPPE_ALL_SCREENS.map((screen) => {
-                  const isActive = screen.id === active.id;
-                  return (
-                    <img
-                      key={screen.id}
-                      src={screen.src}
-                      loading="eager"
-                      decoding="async"
-                      aria-hidden={!isActive}
-                      alt={isActive ? `Trippé 2.0 (${trippeMode}) iOS screen: ${screen.label}` : ""}
-                      className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-150 ${
-                        isActive ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0"
-                      }`}
-                    />
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="min-w-0 space-y-4">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-borderSubtle bg-elevated px-3 py-1 font-mono text-xs text-accent">
-                <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
-                {trippeMode === "daylight" ? "Daylight" : "Dusk"} · Screen {trippeIdx + 1} of{" "}
-                {screens.length} · {active.label}
-              </span>
-              <h3 className="text-xl font-semibold text-inkPrimary">{active.caption}</h3>
-              <p className="text-sm leading-relaxed text-inkSecondary">
-                Every figure displayed in the iOS client traces to an append-only PostgreSQL
-                observation record in Supabase, while Private Cloud Compute powers grounded follow-up
-                questions (&quot;Ask anything about the trip&quot;) directly against verified estimates.
-              </p>
-
-              {/* Clay Signifiers + 60-30-10 Token Preview */}
+          {trippeMode === "demo" ? (
+            <>
+              {/* Synced Chapter Switcher */}
               <div
-                className={`rounded-xl border p-3.5 transition-colors ${
-                  trippeMode === "daylight"
-                    ? "border-[#EEB88C] bg-[#F6F0E9] text-[#1E1A16]"
-                    : "border-[#FFD7A6]/35 bg-[#17130F] text-[#F1EEE9]"
-                }`}
+                role="tablist"
+                aria-label="Trippé walkthrough chapters"
+                className="mt-4 flex flex-wrap gap-1.5"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] uppercase tracking-wider opacity-80">
-                    The Window · 60-30-10 Tokens &amp; Clay Signifiers
-                  </span>
-                  <span className="font-mono text-[11px] opacity-75">
-                    {trippeMode === "daylight" ? "#F6F0E9 Cream · #1E1A16" : "#17130F Dusk · #FFD7A6"}
-                  </span>
+                {TRIPPE_DEMO_CHAPTERS.map((chapter, idx) => (
+                  <button
+                    key={chapter.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === trippeChapterIdx}
+                    onClick={() => {
+                      setTrippeChapterIdx(idx);
+                      trippeVideoRef.current?.seekTo(chapter.time);
+                    }}
+                    className={`min-h-[38px] rounded-lg px-3 font-mono text-xs transition-[transform,background-color,color,border-color] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                      idx === trippeChapterIdx
+                        ? "bg-accent text-accentInk"
+                        : "border border-borderSubtle bg-elevated text-inkSecondary hover:border-borderStrong hover:text-inkPrimary"
+                    }`}
+                  >
+                    {chapter.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="mt-6 grid items-center gap-6 lg:grid-cols-[260px_1fr]">
+                <div className="mx-auto w-full max-w-[240px] rounded-[2.2rem] border-[6px] border-zinc-800 bg-black p-2 shadow-device dark:border-zinc-700">
+                  <TrippeDemoVideo
+                    ref={trippeVideoRef}
+                    onTimeUpdate={handleTrippeTimeUpdate}
+                    onPlayingChange={setTrippePlaying}
+                    className="overflow-hidden rounded-[1.6rem]"
+                  />
                 </div>
-                <div className="mt-2.5 grid grid-cols-5 gap-2">
-                  {TRIPPE_SIGNIFIERS.map((sig) => (
-                    <div
-                      key={sig.label}
-                      className={`flex flex-col items-center rounded-lg p-1.5 text-center ${
-                        trippeMode === "daylight" ? "bg-[#FFFDFA]" : "bg-[#241E1A]"
-                      }`}
+
+                <div className="min-w-0 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-borderSubtle bg-elevated px-3 py-1 font-mono text-xs text-accent">
+                      <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
+                      Live Capture · iPhone 17 Simulator · {activeChapter.label}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => trippeVideoRef.current?.togglePlayback()}
+                      aria-pressed={trippePlaying}
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-borderSubtle bg-elevated px-3 font-mono text-xs text-inkPrimary transition-[transform,background-color,border-color] duration-150 hover:border-borderStrong hover:bg-surface active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
-                      <img
-                        src={sig.src}
-                        alt={sig.label}
-                        className="h-10 w-10 object-contain sm:h-11 sm:w-11"
-                      />
-                      <span className="mt-1 hidden text-[10px] font-medium leading-tight opacity-85 sm:block">
-                        {sig.label}
+                      {trippePlaying ? (
+                        <>
+                          <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Pause</span>
+                        </>
+                      ) : (
+                        <>
+                          <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Play</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  <h3 className="text-xl font-semibold text-inkPrimary">
+                    {activeChapter.headline}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-inkSecondary">
+                    {activeChapter.description}
+                  </p>
+
+                  {/* Clay Signifiers + 60-30-10 Token Preview */}
+                  <div className="rounded-xl border border-[#EEB88C] bg-[#F6F0E9] p-3.5 text-[#1E1A16]">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] uppercase tracking-wider opacity-80">
+                        The Window · 60-30-10 Tokens &amp; Clay Signifiers
+                      </span>
+                      <span className="font-mono text-[11px] opacity-75">
+                        #F6F0E9 Cream · #1E1A16
                       </span>
                     </div>
-                  ))}
+                    <div className="mt-2.5 grid grid-cols-5 gap-2">
+                      {TRIPPE_SIGNIFIERS.map((sig) => (
+                        <div
+                          key={sig.label}
+                          className="flex flex-col items-center rounded-lg bg-[#FFFDFA] p-1.5 text-center"
+                        >
+                          <img
+                            src={sig.src}
+                            alt={sig.label}
+                            className="h-10 w-10 object-contain sm:h-11 sm:w-11"
+                          />
+                          <span className="mt-1 hidden text-[10px] font-medium leading-tight opacity-85 sm:block">
+                            {sig.label}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3 pt-1">
+                    <div className="rounded-xl border border-borderSubtle bg-elevatedSoft p-3">
+                      <p className="font-mono text-xs text-inkMuted">Legacy Audit</p>
+                      <p className="mt-1 text-lg font-semibold text-inkPrimary">9.3% verified</p>
+                      <p className="text-xs text-inkSecondary">Across 2,539 audited rows</p>
+                    </div>
+                    <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3">
+                      <p className="font-mono text-xs text-emerald-700 dark:text-emerald-400">
+                        Post-Rebuild
+                      </p>
+                      <p className="mt-1 text-lg font-semibold text-inkPrimary">92.5% verified</p>
+                      <p className="text-xs text-inkSecondary">Schema quote constraints</p>
+                    </div>
+                  </div>
                 </div>
+              </div>
+            </>
+          ) : (
+            <>
+              {/* Screen Switcher Row */}
+              <div role="tablist" aria-label="Trippé screen selector" className="mt-4 flex flex-wrap gap-1.5">
+                {screens.map((screen, idx) => (
+                  <button
+                    key={screen.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === trippeIdx}
+                    onClick={() => setTrippeIdx(idx)}
+                    className={`min-h-[38px] rounded-lg px-3 font-mono text-xs transition-[transform,background-color,color,border-color] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                      idx === trippeIdx
+                        ? "bg-accent text-accentInk"
+                        : "border border-borderSubtle bg-elevated text-inkSecondary hover:border-borderStrong hover:text-inkPrimary"
+                    }`}
+                  >
+                    {screen.label}
+                  </button>
+                ))}
               </div>
 
-              <div className="grid grid-cols-2 gap-3 pt-1">
-                <div className="rounded-xl border border-borderSubtle bg-elevatedSoft p-3">
-                  <p className="font-mono text-xs text-inkMuted">Legacy Audit</p>
-                  <p className="mt-1 text-lg font-semibold text-inkPrimary">9.3% verified</p>
-                  <p className="text-xs text-inkSecondary">Across 2,539 audited rows</p>
+              <div className="mt-6 grid items-center gap-6 lg:grid-cols-[260px_1fr]">
+                <div className="mx-auto w-full max-w-[240px] rounded-[2.2rem] border-[6px] border-zinc-800 bg-black p-2 shadow-device dark:border-zinc-700">
+                  <div className="relative aspect-[1320/2868] w-full overflow-hidden rounded-[1.6rem] bg-black">
+                    {TRIPPE_ALL_SCREENS.map((screen) => {
+                      const isActive = screen.id === active.id;
+                      return (
+                        <img
+                          key={screen.id}
+                          src={screen.src}
+                          loading="eager"
+                          decoding="async"
+                          aria-hidden={!isActive}
+                          alt={isActive ? `Trippé 2.0 (${trippeMode}) iOS screen: ${screen.label}` : ""}
+                          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-150 ${
+                            isActive ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0"
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
                 </div>
-                <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3">
-                  <p className="font-mono text-xs text-emerald-700 dark:text-emerald-400">Post-Rebuild</p>
-                  <p className="mt-1 text-lg font-semibold text-inkPrimary">92.5% verified</p>
-                  <p className="text-xs text-inkSecondary">Schema quote constraints</p>
+
+                <div className="min-w-0 space-y-4">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-borderSubtle bg-elevated px-3 py-1 font-mono text-xs text-accent">
+                    <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
+                    {trippeMode === "daylight" ? "Daylight" : "Dusk"} · Screen {trippeIdx + 1} of{" "}
+                    {screens.length} · {active.label}
+                  </span>
+                  <h3 className="text-xl font-semibold text-inkPrimary">{active.caption}</h3>
+                  <p className="text-sm leading-relaxed text-inkSecondary">
+                    Every figure displayed in the iOS client traces to an append-only PostgreSQL
+                    observation record in Supabase, while Private Cloud Compute powers grounded follow-up
+                    questions (&quot;Ask anything about the trip&quot;) directly against verified estimates.
+                  </p>
+
+                  {/* Clay Signifiers + 60-30-10 Token Preview */}
+                  <div
+                    className={`rounded-xl border p-3.5 transition-colors ${
+                      trippeMode === "daylight"
+                        ? "border-[#EEB88C] bg-[#F6F0E9] text-[#1E1A16]"
+                        : "border-[#FFD7A6]/35 bg-[#17130F] text-[#F1EEE9]"
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] uppercase tracking-wider opacity-80">
+                        The Window · 60-30-10 Tokens &amp; Clay Signifiers
+                      </span>
+                      <span className="font-mono text-[11px] opacity-75">
+                        {trippeMode === "daylight" ? "#F6F0E9 Cream · #1E1A16" : "#17130F Dusk · #FFD7A6"}
+                      </span>
+                    </div>
+                    <div className="mt-2.5 grid grid-cols-5 gap-2">
+                      {TRIPPE_SIGNIFIERS.map((sig) => (
+                        <div
+                          key={sig.label}
+                          className={`flex flex-col items-center rounded-lg p-1.5 text-center ${
+                            trippeMode === "daylight" ? "bg-[#FFFDFA]" : "bg-[#241E1A]"
+                          }`}
+                        >
+                          <img
+                            src={sig.src}
+                            alt={sig.label}
+                            className="h-10 w-10 object-contain sm:h-11 sm:w-11"
+                          />
+                          <span className="mt-1 hidden text-[10px] font-medium leading-tight opacity-85 sm:block">
+                            {sig.label}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3 pt-1">
+                    <div className="rounded-xl border border-borderSubtle bg-elevatedSoft p-3">
+                      <p className="font-mono text-xs text-inkMuted">Legacy Audit</p>
+                      <p className="mt-1 text-lg font-semibold text-inkPrimary">9.3% verified</p>
+                      <p className="text-xs text-inkSecondary">Across 2,539 audited rows</p>
+                    </div>
+                    <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3">
+                      <p className="font-mono text-xs text-emerald-700 dark:text-emerald-400">Post-Rebuild</p>
+                      <p className="mt-1 text-lg font-semibold text-inkPrimary">92.5% verified</p>
+                      <p className="text-xs text-inkSecondary">Schema quote constraints</p>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
+            </>
+          )}
         </div>
         <LightboxModal item={lightboxItem} onClose={() => setLightboxItem(null)} />
       </>
