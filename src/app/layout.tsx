@@ -37,7 +37,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Mohamed Morad — Backend & Full-Product Software Engineer",
+    default: "Mohamed Morad · Backend & Full-Product Software Engineer",
     template: "%s · Mohamed Morad",
   },
   description:
@@ -84,7 +84,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Mohamed Morad — Backend & Full-Product Software Engineer",
+    title: "Mohamed Morad · Backend & Full-Product Software Engineer",
     description:
       "Backend-grounded software engineer shipping production cloud services, native Apple apps, edge-AI benchmarks, and security audits. Open to relocation & remote.",
     url: `${SITE_URL}/`,
@@ -96,13 +96,13 @@ export const metadata: Metadata = {
         url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
-        alt: "Mohamed Morad — Software Engineer Portfolio",
+        alt: "Mohamed Morad · Software Engineer Portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohamed Morad — Backend & Full-Product Software Engineer",
+    title: "Mohamed Morad · Backend & Full-Product Software Engineer",
     description:
       "Software engineer building reliable cloud APIs, PostgreSQL pipelines, native Apple apps, and applied AI systems.",
     images: [OG_IMAGE_PATH],

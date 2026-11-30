@@ -107,21 +107,21 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         title: "Real-World Pricing (9.3% → 92.5%) & Budget-Proof Math",
         summary:
-          "Made sure every price shown in the app traces back to real collected data—and never changes just because a traveler enters a higher or lower budget.",
+          "Made sure every price shown in the app traces back to real collected data, and never changes just because a traveler enters a higher or lower budget.",
         bullets: [
           "Audited 2,539 existing price records and found only 9.3% had verifiable sources. Added PostgreSQL database rules that reject any price missing a real source quote or clear pricing method.",
           "Rebuilt the flight and stay data pipelines to raise verified price coverage to 92.5%. When real data is missing, the app hides the number instead of guessing ('estimates, never quotes').",
           "Tested user budgets from $500 to $20,000 across 1,280+ automated Vitest checks to prove a city's estimated cost stays identical no matter how much someone says they want to spend.",
         ],
         codeNote:
-          "Rule: estimate(city, budgetA) === estimate(city, budgetB) — your budget only filters what fits, never bends the price",
+          "Rule: estimate(city, budgetA) === estimate(city, budgetB): your budget only filters what fits, never bends the price",
       },
       {
         title: "App Security, Abuse Protection & 51% Leaner AI Calls",
         summary:
           "Protected paid AI endpoints against fake requests and bots while cutting upfront AI token usage in half so recommendations arrive faster.",
         bullets: [
-          "Verified genuine iOS installs with Apple App Attest so only real copies of the app can open short 10-minute sessions—blocking API abuse without forcing users to create an account.",
+          "Verified genuine iOS installs with Apple App Attest so only real copies of the app can open short 10-minute sessions, blocking API abuse without forcing users to create an account.",
           "Layered Cloudflare device-level rate limits, Turnstile bot checks on web requests, and a daily safety cap on fallback access so operating costs stay predictable.",
           "Loaded full details for backup destinations only when tapped (lazy loading), cutting upfront AI token output by ~51% (3,220 down to 1,588 tokens) while still pricing all 3 options upfront.",
         ],
@@ -139,10 +139,10 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         title: "'The Window' 2.0: Tactile Haptics, Soundscape & Visual Craft",
         summary:
-          "Designed Trippé to feel like stepping into a place before you pack—pairing warm Cream and Dusk rooms and custom clay art with responsive haptics, subtle selection sounds, and ambient music on the final reveal.",
+          "Designed Trippé to feel like stepping into a place before you pack, pairing warm Cream and Dusk rooms and custom clay art with responsive haptics, subtle selection sounds, and ambient music on the final reveal.",
         bullets: [
           "Built the 60-30-10 Daylight (#F6F0E9 cream) and Dusk (#17130F warm charcoal) WindowColors system with unscrimmed full-bleed photography and 43 custom 3D clay signifiers.",
-          "Crafted an immersive 25-cue sensory layer (-16 to -18 LUFS): picking a vibe plays a 1-second portal whisper paired with synchronized tactile haptics, arrival and save moments fire matched audio+haptic cues, and the final recommendation page gently fades in an ambient musical soundscape tuned to the destination's mood—always respecting the silent switch and never interrupting the user's own music.",
+          "Crafted an immersive 25-cue sensory layer (-16 to -18 LUFS): picking a vibe plays a 1-second portal whisper paired with synchronized tactile haptics, arrival and save moments fire matched audio+haptic cues, and the final recommendation page gently fades in an ambient musical soundscape tuned to the destination's mood, while always respecting the silent switch and never interrupting the user's own music.",
           "Backed the experience with automated WCAG contrast checks (ContrastAuditTests), Reduce Motion support, 117 Swift test suites, and strict TypeScript-to-Swift payload validation so UI and backend stay in sync.",
         ],
       },

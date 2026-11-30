@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${PROFILE.name} — Software Engineer`,
+    name: `${PROFILE.name} · Software Engineer`,
     short_name: PROFILE.name,
     description:
       "Backend-grounded software engineer building cloud APIs, PostgreSQL pipelines, native iOS/iPadOS apps, and applied AI systems.",

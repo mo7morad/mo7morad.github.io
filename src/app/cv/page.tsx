@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Curriculum Vitae · Mohamed Morad",
     description:
-      "Structured CV and downloadable PDF for Mohamed Morad — backend architecture, native Apple platforms, applied AI, and security auditing.",
+      "Structured CV and downloadable PDF for Mohamed Morad, covering backend architecture, native Apple platforms, applied AI, and security auditing.",
     url: "/cv/",
     type: "profile",
     images: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
         url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
-        alt: "Mohamed Morad — Curriculum Vitae",
+        alt: "Mohamed Morad · Curriculum Vitae",
       },
     ],
   },

@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About Mohamed Morad · Software Engineer",
     description:
-      "Egyptian software engineer in Bali, Indonesia — 21 months of systems fundamentals before shipping Trippé, Sortla, and Digitale.",
+      "Egyptian software engineer in Bali, Indonesia. 21 months of systems fundamentals before shipping Trippé, Sortla, and Digitale.",
     images: ["/images/profile-academy.jpg"],
   },
 };

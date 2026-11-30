@@ -67,7 +67,7 @@ export function buildHomeJsonLd(): Record<string, unknown> {
         "@type": "WebSite",
         "@id": WEBSITE_ID,
         url: `${SITE_URL}/`,
-        name: `${SITE_NAME} — Software Engineer`,
+        name: `${SITE_NAME} · Software Engineer`,
         description: PROFILE.headline,
         inLanguage: "en",
         publisher: { "@id": PERSON_ID },
@@ -76,7 +76,7 @@ export function buildHomeJsonLd(): Record<string, unknown> {
         "@type": "ProfilePage",
         "@id": `${SITE_URL}/#profilepage`,
         url: `${SITE_URL}/`,
-        name: `${PROFILE.name} — Backend & Full-Product Software Engineer`,
+        name: `${PROFILE.name} · Backend & Full-Product Software Engineer`,
         isPartOf: { "@id": WEBSITE_ID },
         mainEntity: { "@id": PERSON_ID },
         inLanguage: "en",
@@ -87,7 +87,7 @@ export function buildHomeJsonLd(): Record<string, unknown> {
         itemListElement: CASE_STUDIES.map((study, index) => ({
           "@type": "ListItem",
           position: index + 1,
-          name: `${study.title} — ${study.subtitle}`,
+          name: `${study.title} · ${study.subtitle}`,
           url: absoluteUrl(`/work/${study.slug}/`),
         })),
       },
@@ -112,7 +112,7 @@ export function buildCaseStudyJsonLd(study: CaseStudy): Record<string, unknown> 
     {
       "@type": "TechArticle",
       "@id": `${pageUrl}#article`,
-      headline: `${study.title} — ${study.subtitle}`,
+      headline: `${study.title} · ${study.subtitle}`,
       description: study.tagline,
       url: pageUrl,
       mainEntityOfPage: pageUrl,
@@ -128,7 +128,7 @@ export function buildCaseStudyJsonLd(study: CaseStudy): Record<string, unknown> 
   if (study.slug === "digitale") {
     graph.push({
       "@type": "VideoObject",
-      name: "Digitale — Illustrated Stories for Having Fewer Apps and Mindful Sharing",
+      name: "Digitale · Illustrated Stories for Having Fewer Apps and Mindful Sharing",
       description:
         "Interactive iPad landscape parent-child story demo from Digitale built in Swift 6.4, SwiftData, and CloudKit.",
       contentUrl: absoluteUrl("/videos/digitale-stories.mp4"),
@@ -158,7 +158,7 @@ export function buildCaseStudyJsonLd(study: CaseStudy): Record<string, unknown> 
       },
       {
         "@type": "VideoObject",
-        name: "Trippé 2.0 — Live iOS App Walkthrough (Gateway to Verified Cost Ledger)",
+        name: "Trippé 2.0 · Live iOS App Walkthrough (Gateway to Verified Cost Ledger)",
         description:
           "Live iPhone simulator walkthrough of Trippé 2.0 ('The Window') from the Rio de Janeiro gateway and clay preference funnel to the Cartagena reveal and source-grounded Estimated spending ledger.",
         contentUrl: absoluteUrl("/videos/trippe-demo.mp4"),
@@ -219,7 +219,7 @@ export function buildCvJsonLd(): Record<string, unknown> {
       {
         "@type": "WebPage",
         url: pageUrl,
-        name: `Curriculum Vitae — ${PROFILE.name}`,
+        name: `Curriculum Vitae · ${PROFILE.name}`,
         description:
           "Curriculum Vitae for Mohamed Morad: Software Engineer across Cloudflare Workers, PostgreSQL, Swift 6 / iOS, applied AI, C#/.NET, and security.",
         about: { "@id": PERSON_ID },

@@ -25,7 +25,7 @@ export const TRIPPE_DEMO_CHAPTERS: TrippeDemoChapter[] = [
     time: 0,
     headline: "Warm cream gateway centered on a single destination window.",
     description:
-      "Opens on Rio de Janeiro with zero competing overlays—just the unscrimmed PlaceWindow photograph, flying plane wordmark, and one 'Inspire me' action.",
+      "Opens on Rio de Janeiro with zero competing overlays: just the unscrimmed PlaceWindow photograph, flying plane wordmark, and one 'Inspire me' action.",
   },
   {
     id: "funnel",
@@ -49,7 +49,7 @@ export const TRIPPE_DEMO_CHAPTERS: TrippeDemoChapter[] = [
     time: 14.78,
     headline: "Sensory rationale cards and source-grounded Estimated spending.",
     description:
-      "Scrolls into 'Why it's yours' and the verified spending ledger—showing benchmark $189 fares, total range ($1,690–$2,441), and headroom under the $3,000 budget.",
+      "Scrolls into 'Why it's yours' and the verified spending ledger, showing benchmark $189 fares, total range ($1,690 to $2,441), and headroom under the $3,000 budget.",
   },
 ];
 

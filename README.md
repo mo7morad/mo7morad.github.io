@@ -1,4 +1,4 @@
-# Mohamed Morad — Software Engineering Portfolio
+# Mohamed Morad · Software Engineering Portfolio
 
 Static Next.js (App Router) portfolio featuring deep-dive architectural case studies, interactive system diagrams, real shipped product showcases, an Engineering Lab, About page, and web + PDF CV.
 
