@@ -12,6 +12,7 @@ import { ThemeToggle } from "@/components/ui/ThemeToggle";
 const NAV_LINKS = [
   { label: "Work", href: "/#work", sectionId: "work" },
   { label: "Lab", href: "/#lab", sectionId: "lab" },
+  { label: "Stack", href: "/#stack", sectionId: "stack" },
   { label: "About", href: "/about/" },
   { label: "CV", href: "/cv/" },
 ];
@@ -28,7 +29,7 @@ export function Navbar() {
       return () => window.cancelAnimationFrame(rafId);
     }
 
-    const sectionIds = ["work", "lab"];
+    const sectionIds = ["work", "lab", "stack"];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -150,7 +151,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-borderSubtle bg-surface px-4 py-4 md:hidden">
+        <div className="absolute inset-x-0 top-full z-40 border-b border-borderSubtle bg-surface px-4 py-4 shadow-lg md:hidden">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => {
               const ariaCurrent = getActiveState(item);

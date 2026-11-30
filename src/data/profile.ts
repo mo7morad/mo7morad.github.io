@@ -16,10 +16,17 @@ export interface EducationItem {
   details: string[];
 }
 
+export interface SkillProofLink {
+  label: string;
+  href: string;
+}
+
 export interface SkillGroup {
+  id: "backend" | "apple" | "systems" | "security";
   category: string;
   summary: string;
   items: string[];
+  proofLinks: SkillProofLink[];
 }
 
 export interface HonorItem {
@@ -77,6 +84,7 @@ export const PROFILE = {
   ] satisfies ProofStripItem[],
   skillGroups: [
     {
+      id: "backend",
       category: "Backend, APIs & Data",
       summary: "Edge compute, relational modeling, and contract-tested services.",
       items: [
@@ -91,8 +99,13 @@ export const PROFILE = {
         "REST & SSE",
         "OpenAPI",
       ],
+      proofLinks: [
+        { label: "Trippé", href: "/work/trippe/" },
+        { label: "DVLD", href: "/work/backend-foundations/" },
+      ],
     },
     {
+      id: "apple",
       category: "Apple Platforms & Native",
       summary: "Strict Swift 6 concurrency, local persistence, and tactile UX.",
       items: [
@@ -105,8 +118,13 @@ export const PROFILE = {
         "Swift Testing",
         "iOS & iPadOS",
       ],
+      proofLinks: [
+        { label: "Trippé", href: "/work/trippe/" },
+        { label: "Digitale", href: "/work/digitale/" },
+      ],
     },
     {
+      id: "systems",
       category: "Systems & Applied AI",
       summary: "Empirical evaluation harnesses, foundations, and infrastructure.",
       items: [
@@ -119,8 +137,13 @@ export const PROFILE = {
         "Debian Linux",
         "NGINX & DNS",
       ],
+      proofLinks: [
+        { label: "Sortla", href: "/work/sortla/" },
+        { label: "Engineering Lab", href: "/#lab" },
+      ],
     },
     {
+      id: "security",
       category: "Reliability & Security",
       summary: "Verification beyond happy-path unit tests.",
       items: [
@@ -132,6 +155,10 @@ export const PROFILE = {
         "Threat Modeling",
         "CI Guardrails",
         "Git & Linux SSH",
+      ],
+      proofLinks: [
+        { label: "Security Audit", href: "/work/security-assessment/" },
+        { label: "Digitale", href: "/work/digitale/" },
       ],
     },
   ] satisfies SkillGroup[],

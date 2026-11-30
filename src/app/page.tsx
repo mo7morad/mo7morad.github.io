@@ -1,9 +1,12 @@
 import {
   ArrowRight,
   ArrowUpRight,
+  Cpu,
   Github,
   Globe,
   Play,
+  Server,
+  ShieldCheck,
   Smartphone,
   Terminal,
 } from "lucide-react";
@@ -12,9 +15,10 @@ import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CalmReveal } from "@/components/ui/CalmReveal";
 import { HashLink } from "@/components/ui/HashLink";
+import { TechBadge } from "@/components/ui/TechBadge";
 import { DigitaleStoryVideo } from "@/components/work/DigitaleStoryVideo";
 import { TrippeHomeCardVisual } from "@/components/work/TrippeDemoVideo";
-import { PROFILE } from "@/data/profile";
+import { PROFILE, type SkillGroup } from "@/data/profile";
 import { CASE_STUDIES, LAB_PROJECTS, type CaseStudy } from "@/data/projects";
 import { buildHomeJsonLd } from "@/lib/structured-data";
 
@@ -139,6 +143,19 @@ function CaseCardVisual({ study }: { study: CaseStudy }) {
       </div>
     </div>
   );
+}
+
+function StackDomainIcon({ id }: { id: SkillGroup["id"] }) {
+  switch (id) {
+    case "backend":
+      return <Server className="h-4 w-4" aria-hidden="true" />;
+    case "apple":
+      return <Smartphone className="h-4 w-4" aria-hidden="true" />;
+    case "systems":
+      return <Cpu className="h-4 w-4" aria-hidden="true" />;
+    case "security":
+      return <ShieldCheck className="h-4 w-4" aria-hidden="true" />;
+  }
 }
 
 export default function HomePage() {
@@ -477,25 +494,75 @@ export default function HomePage() {
       </section>
 
       {/* Technical Capabilities */}
-      <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-widest text-accent">
-            Technical Stack
+      <section
+        id="stack"
+        className="scroll-mt-20 mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
+      >
+        <div className="flex flex-col justify-between gap-4 border-b border-borderSubtle pb-8 sm:flex-row sm:items-end">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-accent">
+              Technical Stack
+            </p>
+            <h2 className="mt-2 font-serif text-2xl font-normal tracking-[-0.015em] text-inkPrimary [text-wrap:balance] sm:text-3xl">
+              Tools I rely on across the stack
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-inkSecondary [text-wrap:pretty]">
+            Four core layers used in production across shipped apps, cloud pipelines, and
+            security audits.
           </p>
-          <h2 className="mt-2 font-serif text-2xl font-normal tracking-[-0.015em] text-inkPrimary [text-wrap:balance] sm:text-3xl">
-            Tools I rely on across the stack
-          </h2>
         </div>
 
-        <div className="mt-10 grid gap-8 border-t border-borderSubtle pt-8 sm:grid-cols-2 lg:grid-cols-4">
-          {PROFILE.skillGroups.map((group) => (
-            <div key={group.category} className="min-w-0">
-              <h3 className="text-sm font-semibold text-inkPrimary">{group.category}</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-inkMuted">{group.summary}</p>
-              <p className="mt-3 text-sm leading-[1.7] text-inkSecondary">
-                {group.items.join(" · ")}
-              </p>
-            </div>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {PROFILE.skillGroups.map((group, idx) => (
+            <CalmReveal key={group.id} delayMs={idx * 50} className="h-full">
+              <div className="surface-card flex h-full flex-col justify-between rounded-2xl p-6">
+                <div>
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-start gap-3.5">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-borderSubtle bg-elevated text-accent">
+                        <StackDomainIcon id={group.id} />
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="text-base font-semibold tracking-tight text-inkPrimary">
+                          {group.category}
+                        </h3>
+                        <p className="mt-1 text-xs leading-relaxed text-inkMuted">
+                          {group.summary}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="shrink-0 font-mono text-xs tabular-nums text-inkMuted">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <TechBadge key={item} label={item} size="sm" />
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-borderSubtle pt-4">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-inkMuted">
+                    Proven in
+                  </span>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    {group.proofLinks.map((proof) => (
+                      <HashLink
+                        key={proof.href}
+                        href={proof.href}
+                        className="inline-flex items-center gap-1 rounded px-1 py-0.5 text-xs font-medium text-inkSecondary transition-colors duration-150 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      >
+                        <span>{proof.label}</span>
+                        <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                      </HashLink>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </CalmReveal>
           ))}
         </div>
       </section>

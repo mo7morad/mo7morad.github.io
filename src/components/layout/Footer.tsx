@@ -74,6 +74,12 @@ export function Footer() {
             >
               Engineering Lab
             </HashLink>
+            <HashLink
+              href="/#stack"
+              className="rounded px-1 py-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              Stack
+            </HashLink>
             <Link
               href="/about/"
               className="rounded px-1 py-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
