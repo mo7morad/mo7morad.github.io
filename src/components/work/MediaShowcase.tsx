@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { DigitaleStoryVideo } from "@/components/work/DigitaleStoryVideo";
 import type { ProjectSlug } from "@/data/projects";
 
 const TRIPPE_DAYLIGHT_SCREENS = [
@@ -711,16 +712,12 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
 
         <div className="mt-6 grid items-center gap-6 lg:grid-cols-[1.2fr_1fr]">
           <div className="overflow-hidden rounded-2xl border-4 border-zinc-800 bg-sky-50 shadow-device dark:border-zinc-700">
-            <img
-              src="/images/digitale/story-scene.png"
-              alt="Digitale iPad interactive family story screen"
-              className="aspect-[16/8.2] w-full object-cover"
-            />
-            <div className="flex items-center justify-between bg-surface px-4 py-2.5 text-xs">
+            <DigitaleStoryVideo aspectClassName="aspect-[1566/1080]" />
+            <div className="flex items-center justify-between gap-2 bg-surface px-4 py-2.5 text-xs">
               <span className="font-medium text-inkPrimary">
-                Mindful Sharing · Interactive Parent–Child Session
+                Illustrated Stories · Having Fewer Apps &amp; Mindful Sharing
               </span>
-              <span className="font-mono text-inkMuted">iPadOS 27</span>
+              <span className="shrink-0 font-mono text-inkMuted">iPadOS 27</span>
             </div>
           </div>
 

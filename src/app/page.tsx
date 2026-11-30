@@ -10,6 +10,7 @@ import {
 import Link from "next/link";
 import { CalmReveal } from "@/components/ui/CalmReveal";
 import { HashLink } from "@/components/ui/HashLink";
+import { DigitaleStoryVideo } from "@/components/work/DigitaleStoryVideo";
 import { PROFILE } from "@/data/profile";
 import { CASE_STUDIES, LAB_PROJECTS, type CaseStudy } from "@/data/projects";
 
@@ -92,18 +93,18 @@ function CaseCardVisual({ study }: { study: CaseStudy }) {
   }
 
   if (study.slug === "digitale") {
-    return wrapWithLink(
+    return (
       <div className="flex flex-col justify-between rounded-2xl border border-borderSubtle bg-elevatedSoft p-4 sm:p-5">
         <div className="overflow-hidden rounded-2xl border-4 border-zinc-800 bg-sky-50 shadow-device dark:border-zinc-700">
-          <img
-            src={study.cardVisual.image}
-            alt={study.cardVisual.alt}
-            className="aspect-[16/9] w-full object-cover transition-transform duration-150 ease-out group-hover/visual:scale-[1.015]"
+          <DigitaleStoryVideo
+            href={`/work/${study.slug}/`}
+            linkLabel={`Open ${study.title} case study`}
+            aspectClassName="aspect-[1566/1080]"
           />
         </div>
         <div className="mt-3 flex items-center justify-between gap-2 font-mono text-xs text-inkMuted">
           <span>iPadOS 27 · Swift 6.4</span>
-          <span>CloudKit + v1 Store</span>
+          <span>Interactive Stories + CloudKit</span>
         </div>
       </div>
     );
