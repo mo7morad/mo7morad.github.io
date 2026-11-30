@@ -141,20 +141,34 @@ export function buildCaseStudyJsonLd(study: CaseStudy): Record<string, unknown> 
   }
 
   if (study.slug === "trippe") {
-    graph.push({
-      "@type": "SoftwareApplication",
-      name: "Trippé",
-      applicationCategory: "TravelApplication",
-      operatingSystem: "iOS 26",
-      url: "https://apps.apple.com/app/id6766072256",
-      author: { "@id": PERSON_ID },
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
+    graph.push(
+      {
+        "@type": "SoftwareApplication",
+        name: "Trippé",
+        applicationCategory: "TravelApplication",
+        operatingSystem: "iOS 26",
+        url: "https://apps.apple.com/app/id6766072256",
+        author: { "@id": PERSON_ID },
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
+        description: study.tagline,
       },
-      description: study.tagline,
-    });
+      {
+        "@type": "VideoObject",
+        name: "Trippé 2.0 — Live iOS App Walkthrough (Gateway to Verified Cost Ledger)",
+        description:
+          "Live iPhone simulator walkthrough of Trippé 2.0 ('The Window') from the Rio de Janeiro gateway and clay preference funnel to the Cartagena reveal and source-grounded Estimated spending ledger.",
+        contentUrl: absoluteUrl("/videos/trippe-demo.mp4"),
+        thumbnailUrl: absoluteUrl("/images/trippe/demo-poster.webp"),
+        uploadDate: "2026-11-30",
+        duration: "PT20S",
+        encodingFormat: "video/mp4",
+        creator: { "@id": PERSON_ID },
+      }
+    );
   }
 
   return {
