@@ -315,7 +315,7 @@ export default function HomePage() {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-inkSecondary">
-            Five case studies across edge APIs, applied AI benchmarks, private iCloud sync,
+            Five case studies across edge APIs, private iCloud sync, applied AI benchmarks,
             security audits, and 3-tier .NET architecture.
           </p>
         </div>

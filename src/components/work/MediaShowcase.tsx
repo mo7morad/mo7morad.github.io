@@ -123,21 +123,27 @@ const SORTLA_VIEWS = [
   },
   {
     id: "ipad",
-    label: "Live Kiosk UI",
-    src: "/images/sortla/ipad.jpg",
-    caption: "On-device camera feed classifying into Organic, Residual, or Recyclable.",
+    label: "Live Kiosk",
+    src: "/images/sortla/live-kiosk.jpg",
+    caption: "Live 3-bin Academy kiosk station in action sorting organic, residual, and recyclable waste.",
   },
   {
     id: "custom",
     label: "YOLOv8 Dataset",
-    src: "/images/sortla/tech-custom-trained.jpg",
-    caption: "Custom-trained Core ML YOLOv8 model tuned on real Academy waste.",
+    src: "/images/sortla/yolo-dataset.jpg",
+    caption: "Real 448px Academy waste crops pairing YOLOv8s-seg detections with Private Cloud Compute teacher verdicts.",
   },
   {
     id: "private",
     label: "Private Cloud Judge",
-    src: "/images/sortla/tech-private.jpg",
-    caption: "Auditable Private Cloud Compute second-opinion pipeline (448px, ~1.3s).",
+    src: "/images/sortla/pcc-judge.png",
+    caption: "PCC vs. AFM diagnostic harness benchmarking Private Cloud Compute (~30B+ params) against on-device models.",
+  },
+  {
+    id: "exhibition",
+    label: "Exhibition Team",
+    src: "/images/sortla/exhibition-team.jpg",
+    caption: "Sortla team and Academy mentor at the Apple Developer Academy exhibition beside the live kiosk.",
   },
 ];
 

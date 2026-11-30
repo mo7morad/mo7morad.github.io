@@ -171,8 +171,95 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
   },
   {
-    slug: "sortla",
+    slug: "digitale",
     index: "02",
+    title: "Digitale",
+    subtitle: "Family Digital-Habit Deal App (Swift 6.4 & CloudKit)",
+    category: "iPadOS / iOS · Persistence · Sync Hardening",
+    period: "Oct – Nov 2026",
+    role: "Backend/Persistence, CloudKit Sync, CI Guardrails & Sealing Polish",
+    team: "6-person team (Sunrise Challenge)",
+    tagline:
+      "An iPad-first family app guiding parents and children from story-based conversations to sealed digital-habit agreements synced privately via CloudKit.",
+    summary:
+      "Built in Swift 6.4 with zero third-party packages. Owned the persistence and sync reliability layer: hardening CloudKit + iCloud key-value synchronization from launch, proving v0-to-v1 SwiftData schema migrations, enforcing CI build guardrails, and polishing multi-modal deal sealing and accessibility.",
+    stack: [
+      "Swift 6.4",
+      "SwiftUI",
+      "SwiftData",
+      "CloudKit",
+      "NSUbiquitousKeyValueStore",
+      "Apple Vision",
+      "Swift Testing",
+      "GitHub Actions",
+    ],
+    metrics: [
+      { value: "Swift 6.4", label: "Strict concurrency", note: "Default @MainActor isolation" },
+      { value: "v0 → v1", label: "Verified migration", note: "Automated SwiftData store tests" },
+      { value: "3 modes", label: "Deal sealing UX", note: "Vision photo · Dual-thumb · Ink" },
+      { value: "0", label: "Third-party SDKs", note: "Pure Apple frameworks" },
+    ],
+    highlights: [
+      "Hardened CloudKit + iCloud KVS sync from app launch with graceful local-only fallback when entitlements or network are absent.",
+      "Proved via Swift Testing that unversioned stores migrate cleanly to Schema v1 and failed saves leave zero partial state.",
+      "Built CI & scripts/check.sh guardrails stripping personal signing overrides while polishing Vision photo sealing and VoiceOver accessibility.",
+    ],
+    problem:
+      "Building an offline-first family app with private iCloud sync across parent and child devices creates subtle failure modes: unversioned local SwiftData stores crashing on schema evolution, temporary iCloud outages wiping download UI state, and multi-developer Xcode signing overrides breaking CI.",
+    architectureSummary:
+      "Designed for iPad landscape first on iOS 27 with zero external dependencies. Local child profiles and deals live in SwiftData backed by a private family CloudKit container, while onboarding and settings sync via NSUbiquitousKeyValueStore. Bundled JSON drives stories, quizzes, sorting games, and leveled audio narration.",
+    deepDives: [
+      {
+        title: "CloudKit Hardening & Zero-Data-Loss Persistence Tests",
+        summary:
+          "Made local storage and private iCloud sync resilient across offline states, temporary outages, and schema upgrades.",
+        bullets: [
+          "Watched CloudKit sync state from launch while preserving downloaded state across transient network failures.",
+          "Implemented automatic local-only store fallback so debug builds and non-entitled environments boot without crashing.",
+          "Wrote deterministic SchemaTests, FamilyStoreTests, and StoreTests proving unversioned stores open cleanly under v1 and failed saves leave no orphan records.",
+        ],
+      },
+      {
+        title: "Multi-Modal Deal Sealing & Accessibility Polish",
+        summary:
+          "Refined the interactive sealing climax where parent and child commit together on screen.",
+        bullets: [
+          "Polished on-device Apple Vision family-photo sealing (requiring detected adult + child faces before sealing, with clear actionable feedback).",
+          "Tuned simultaneous dual-thumb fingerprint sealing (requiring both thumbs held together to fill the canvas) and dual signature capture.",
+          "Audited VoiceOver labels, Dynamic Type scaling, and leveled story narration/SFX audio balances across onboarding tour, profiles, and check-ins.",
+        ],
+      },
+      {
+        title: "Multi-Developer CI & Xcode Project Hygiene",
+        summary:
+          "Eliminated common team friction in a 6-contributor Xcode repository.",
+        bullets: [
+          "Removed hardcoded DEVELOPMENT_TEAM identifiers from project.pbxproj and wired Config/Local.xcconfig overrides for local bundle/container testing.",
+          "Added automated checks in scripts/check.sh and GitHub Actions CI rejecting accidental personal signing diffs before merge.",
+        ],
+      },
+    ],
+    takeaways: [
+      "Sync bugs happen at boundaries: schema upgrades, partial saves, and temporary offline transitions.",
+      "Zero third-party dependencies keeps Swift 6.4 strict-concurrency builds fast, auditable, and privacy-clean for children's apps.",
+      "Automated repo guardrails protect multi-developer velocity far better than team reminders.",
+    ],
+    links: [
+      {
+        label: "Visit Digitale Website",
+        href: "https://digitaleapp.vercel.app",
+        kind: "site",
+      },
+    ],
+    cardVisual: {
+      image: "/images/digitale/story-scene.png",
+      alt: "Digitale interactive family story illustration used in guided digital-habit discussions",
+      aspect: "landscape",
+    },
+  },
+  {
+    slug: "sortla",
+    index: "03",
     title: "Sortla (ECOdyssey)",
     subtitle: "Edge-AI Waste-Sorting Kiosk & Hybrid Cloud Judge",
     category: "Applied AI · Systems Benchmarking · iPadOS",
@@ -259,93 +346,6 @@ export const CASE_STUDIES: CaseStudy[] = [
       image: "/images/sortla/station.jpg",
       alt: "Sortla smart waste-sorting wooden kiosk station with mounted iPad and three sorting bins",
       aspect: "square",
-    },
-  },
-  {
-    slug: "digitale",
-    index: "03",
-    title: "Digitale",
-    subtitle: "Family Digital-Habit Deal App (Swift 6.4 & CloudKit)",
-    category: "iPadOS / iOS · Persistence · Sync Hardening",
-    period: "Oct – Nov 2026",
-    role: "Backend/Persistence, CloudKit Sync, CI Guardrails & Sealing Polish",
-    team: "6-person team (Sunrise Challenge)",
-    tagline:
-      "An iPad-first family app guiding parents and children from story-based conversations to sealed digital-habit agreements synced privately via CloudKit.",
-    summary:
-      "Built in Swift 6.4 with zero third-party packages. Owned the persistence and sync reliability layer: hardening CloudKit + iCloud key-value synchronization from launch, proving v0-to-v1 SwiftData schema migrations, enforcing CI build guardrails, and polishing multi-modal deal sealing and accessibility.",
-    stack: [
-      "Swift 6.4",
-      "SwiftUI",
-      "SwiftData",
-      "CloudKit",
-      "NSUbiquitousKeyValueStore",
-      "Apple Vision",
-      "Swift Testing",
-      "GitHub Actions",
-    ],
-    metrics: [
-      { value: "Swift 6.4", label: "Strict concurrency", note: "Default @MainActor isolation" },
-      { value: "v0 → v1", label: "Verified migration", note: "Automated SwiftData store tests" },
-      { value: "3 modes", label: "Deal sealing UX", note: "Vision photo · Dual-thumb · Ink" },
-      { value: "0", label: "Third-party SDKs", note: "Pure Apple frameworks" },
-    ],
-    highlights: [
-      "Hardened CloudKit + iCloud KVS sync from app launch with graceful local-only fallback when entitlements or network are absent.",
-      "Proved via Swift Testing that unversioned stores migrate cleanly to Schema v1 and failed saves leave zero partial state.",
-      "Built CI & scripts/check.sh guardrails stripping personal signing overrides while polishing Vision photo sealing and VoiceOver accessibility.",
-    ],
-    problem:
-      "Building an offline-first family app with private iCloud sync across parent and child devices creates subtle failure modes: unversioned local SwiftData stores crashing on schema evolution, temporary iCloud outages wiping download UI state, and multi-developer Xcode signing overrides breaking CI.",
-    architectureSummary:
-      "Designed for iPad landscape first on iOS 27 with zero external dependencies. Local child profiles and deals live in SwiftData backed by a private family CloudKit container, while onboarding and settings sync via NSUbiquitousKeyValueStore. Bundled JSON drives stories, quizzes, sorting games, and leveled audio narration.",
-    deepDives: [
-      {
-        title: "CloudKit Hardening & Zero-Data-Loss Persistence Tests",
-        summary:
-          "Made local storage and private iCloud sync resilient across offline states, temporary outages, and schema upgrades.",
-        bullets: [
-          "Watched CloudKit sync state from launch while preserving downloaded state across transient network failures.",
-          "Implemented automatic local-only store fallback so debug builds and non-entitled environments boot without crashing.",
-          "Wrote deterministic SchemaTests, FamilyStoreTests, and StoreTests proving unversioned stores open cleanly under v1 and failed saves leave no orphan records.",
-        ],
-      },
-      {
-        title: "Multi-Modal Deal Sealing & Accessibility Polish",
-        summary:
-          "Refined the interactive sealing climax where parent and child commit together on screen.",
-        bullets: [
-          "Polished on-device Apple Vision family-photo sealing (requiring detected adult + child faces before sealing, with clear actionable feedback).",
-          "Tuned simultaneous dual-thumb fingerprint sealing (requiring both thumbs held together to fill the canvas) and dual signature capture.",
-          "Audited VoiceOver labels, Dynamic Type scaling, and leveled story narration/SFX audio balances across onboarding tour, profiles, and check-ins.",
-        ],
-      },
-      {
-        title: "Multi-Developer CI & Xcode Project Hygiene",
-        summary:
-          "Eliminated common team friction in a 6-contributor Xcode repository.",
-        bullets: [
-          "Removed hardcoded DEVELOPMENT_TEAM identifiers from project.pbxproj and wired Config/Local.xcconfig overrides for local bundle/container testing.",
-          "Added automated checks in scripts/check.sh and GitHub Actions CI rejecting accidental personal signing diffs before merge.",
-        ],
-      },
-    ],
-    takeaways: [
-      "Sync bugs happen at boundaries: schema upgrades, partial saves, and temporary offline transitions.",
-      "Zero third-party dependencies keeps Swift 6.4 strict-concurrency builds fast, auditable, and privacy-clean for children's apps.",
-      "Automated repo guardrails protect multi-developer velocity far better than team reminders.",
-    ],
-    links: [
-      {
-        label: "Visit Digitale Website",
-        href: "https://digitaleapp.vercel.app",
-        kind: "site",
-      },
-    ],
-    cardVisual: {
-      image: "/images/digitale/story-scene.png",
-      alt: "Digitale interactive family story illustration used in guided digital-habit discussions",
-      aspect: "landscape",
     },
   },
   {
