@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { PhoneFrame } from "@/components/ui/PhoneFrame";
 import { DigitaleStoryVideo } from "@/components/work/DigitaleStoryVideo";
 import {
   TRIPPE_DEMO_CHAPTERS,
@@ -537,14 +538,13 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
               </div>
 
               <div className="mt-6 grid items-center gap-6 lg:grid-cols-[260px_1fr]">
-                <div className="mx-auto w-full max-w-[240px] rounded-[2.2rem] border-[6px] border-zinc-800 bg-black p-2 shadow-device dark:border-zinc-700">
+                <PhoneFrame size="md" className="mx-auto w-full max-w-[240px]">
                   <TrippeDemoVideo
                     ref={trippeVideoRef}
                     onTimeUpdate={handleTrippeTimeUpdate}
                     onPlayingChange={setTrippePlaying}
-                    className="overflow-hidden rounded-[1.6rem]"
                   />
-                </div>
+                </PhoneFrame>
 
                 <div className="min-w-0 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -648,8 +648,11 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
               </div>
 
               <div className="mt-6 grid items-center gap-6 lg:grid-cols-[260px_1fr]">
-                <div className="mx-auto w-full max-w-[240px] rounded-[2.2rem] border-[6px] border-zinc-800 bg-black p-2 shadow-device dark:border-zinc-700">
-                  <div className="relative aspect-[1320/2868] w-full overflow-hidden rounded-[1.6rem] bg-black">
+                <PhoneFrame
+                  size="md"
+                  className="mx-auto w-full max-w-[240px]"
+                  screenClassName="relative aspect-[1320/2868] w-full"
+                >
                     {TRIPPE_ALL_SCREENS.map((screen) => {
                       const isActive = screen.id === active.id;
                       return (
@@ -666,8 +669,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                         />
                       );
                     })}
-                  </div>
-                </div>
+                </PhoneFrame>
 
                 <div className="min-w-0 space-y-4">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-borderSubtle bg-elevated px-3 py-1 font-mono text-xs text-accent">

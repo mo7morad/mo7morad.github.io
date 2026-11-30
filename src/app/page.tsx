@@ -15,6 +15,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CalmReveal } from "@/components/ui/CalmReveal";
 import { HashLink } from "@/components/ui/HashLink";
+import { PhoneFrame } from "@/components/ui/PhoneFrame";
 import { TechBadge } from "@/components/ui/TechBadge";
 import { DigitaleStoryVideo } from "@/components/work/DigitaleStoryVideo";
 import { TrippeHomeCardVisual } from "@/components/work/TrippeDemoVideo";
@@ -73,13 +74,16 @@ function CaseCardVisual({ study }: { study: CaseStudy }) {
   if (study.cardVisual.aspect === "phone") {
     return wrapWithLink(
       <div className="flex flex-col items-center justify-center rounded-2xl border border-borderSubtle bg-elevatedSoft p-5 sm:p-6">
-        <div className="w-full max-w-[184px] rounded-[2rem] border-[5px] border-zinc-800 bg-black p-1.5 shadow-device transition-transform duration-150 ease-out group-hover/visual:scale-[1.015] dark:border-zinc-700">
+        <PhoneFrame
+          size="sm"
+          className="w-full max-w-[184px] transition-transform duration-150 ease-out group-hover/visual:scale-[1.015]"
+        >
           <img
             src={study.cardVisual.image}
             alt={study.cardVisual.alt}
-            className="aspect-[1320/2868] w-full rounded-[1.5rem] object-cover"
+            className="aspect-[1320/2868] w-full object-cover"
           />
-        </div>
+        </PhoneFrame>
         <div className="mt-3.5 flex w-full items-center justify-between gap-2 font-mono text-xs text-inkMuted">
           <span>iOS 26 · SwiftUI</span>
           <span>Live on App Store</span>
@@ -433,13 +437,17 @@ export default function HomePage() {
 
                     {item.imageAspect === "phone" && item.image && (
                       <div className="mb-5 flex h-44 items-center justify-center rounded-xl border border-borderSubtle bg-elevatedSoft py-3">
-                        <div className="h-full max-w-[78px] rounded-[1.1rem] border-[3px] border-zinc-800 bg-black p-0.5 shadow-md dark:border-zinc-700">
+                        <PhoneFrame
+                          size="xs"
+                          className="h-full max-w-[78px]"
+                          screenClassName="h-full"
+                        >
                           <img
                             src={item.image}
                             alt={item.imageAlt ?? item.title}
-                            className="h-full w-full rounded-[0.85rem] object-cover"
+                            className="h-full w-full object-cover"
                           />
-                        </div>
+                        </PhoneFrame>
                       </div>
                     )}
 

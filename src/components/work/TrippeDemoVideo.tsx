@@ -9,6 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { PhoneFrame } from "@/components/ui/PhoneFrame";
 
 export interface TrippeDemoChapter {
   id: string;
@@ -205,15 +206,17 @@ export function TrippeHomeCardVisual() {
       <Link
         href="/work/trippe/"
         aria-label="Open Trippé case study"
-        className="group/visual block rounded-[2.2rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="group/visual block rounded-[2.1rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
-        <div className="w-full max-w-[196px] rounded-[2.1rem] border-[5px] border-zinc-800 bg-black p-1.5 shadow-device transition-transform duration-150 ease-out group-hover/visual:scale-[1.015] dark:border-zinc-700">
+        <PhoneFrame
+          size="sm"
+          className="w-full max-w-[196px] transition-transform duration-150 ease-out group-hover/visual:scale-[1.015]"
+        >
           <TrippeDemoVideo
             ref={videoRef}
             onPlayingChange={setIsPlaying}
-            className="overflow-hidden rounded-[1.55rem]"
           />
-        </div>
+        </PhoneFrame>
       </Link>
 
       <div className="mt-3.5 flex w-full items-center justify-between gap-2 font-mono text-xs text-inkMuted">
