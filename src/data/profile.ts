@@ -57,7 +57,7 @@ export const PROFILE = {
   linkedinHandle: "in/momorad",
   academyJourneyUrl: "https://github.com/mo7morad/My_Apple-Developer-Academy_Journey",
   headline:
-    "Backend-grounded engineer who ships the whole product, from PostgreSQL schemas and edge APIs to native Apple apps and applied AI.",
+    "Backend-grounded engineer who ships the whole product, from SQL schemas and edge APIs to native Apple apps and applied AI.",
   subheadline:
     "Before shipping my first app, I spent 21 months deep in C++, data structures, SQL, and C#/.NET. Currently an Apple Developer Academy fellow in Bali, building systems that stay honest and predictable in production.",
   proofStrip: [

@@ -11,7 +11,7 @@
 
 ## Summary
 
-Backend-grounded software engineer who ships the whole product, from PostgreSQL schemas and edge APIs to native Apple apps and applied AI. Before shipping a single app, Mohamed spent 21 months sequentially working through C++, hand-built data structures, 1,329 algorithmic problems, SQL Server, and C#/.NET (25 courses, 18 working projects). At Apple Developer Academy @ BINUS Bali (selected 1 of 220 from 5,000+ applicants; first Egyptian participant in the Bali cohort), he shipped Trippé solo to the App Store, co-built the Sortla edge-AI waste-sorting kiosk, and hardened Digitale's SwiftData + CloudKit persistence layer.
+Backend-grounded software engineer who ships the whole product, from SQL schemas and edge APIs to native Apple apps and applied AI. Before shipping a single app, Mohamed spent 21 months sequentially working through C++, hand-built data structures, 1,329 algorithmic problems, SQL Server, and C#/.NET (25 courses, 18 working projects). At Apple Developer Academy @ BINUS Bali (selected 1 of 220 from 5,000+ applicants; first Egyptian participant in the Bali cohort), he shipped Trippé solo to the App Store, co-built the Sortla edge-AI waste-sorting kiosk, and hardened Digitale's SwiftData + CloudKit persistence layer.
 
 ---
 
