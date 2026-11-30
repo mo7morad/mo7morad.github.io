@@ -3,15 +3,15 @@
 import { ArrowUpRight, FileText, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AmbientMusic } from "@/components/ui/AmbientMusic";
 import { HashLink } from "@/components/ui/HashLink";
 import { ReadingProgress } from "@/components/ui/ReadingProgress";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const NAV_LINKS = [
-  { label: "Work", href: "/#work" },
-  { label: "Lab", href: "/#lab" },
+  { label: "Work", href: "/#work", sectionId: "work" },
+  { label: "Lab", href: "/#lab", sectionId: "lab" },
   { label: "About", href: "/about/" },
   { label: "CV", href: "/cv/" },
 ];
@@ -19,110 +19,168 @@ const NAV_LINKS = [
 export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
 
-  const isActive = (href: string) => {
-    if (href.startsWith("/#")) return pathname === "/";
-    return pathname === href || pathname === href.slice(0, -1);
+  useEffect(() => {
+    if (pathname !== "/") {
+      const rafId = window.requestAnimationFrame(() => setActiveSection(null));
+      return () => window.cancelAnimationFrame(rafId);
+    }
+
+    const sectionIds = ["work", "lab"];
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const visibleMap = new Map<string, boolean>();
+
+    const updateFromScroll = () => {
+      if (window.scrollY < 260) {
+        setActiveSection(null);
+        return;
+      }
+      for (const id of [...sectionIds].reverse()) {
+        if (visibleMap.get(id)) {
+          setActiveSection(id);
+          return;
+        }
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          visibleMap.set(entry.target.id, entry.isIntersecting);
+        }
+        updateFromScroll();
+      },
+      {
+        rootMargin: "-25% 0px -55% 0px",
+        threshold: 0,
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    window.addEventListener("scroll", updateFromScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", updateFromScroll);
+    };
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
+
+  const getActiveState = (item: (typeof NAV_LINKS)[number]): "page" | "location" | undefined => {
+    if (item.sectionId) {
+      if (item.sectionId === "work" && pathname.startsWith("/work")) {
+        return "page";
+      }
+      if (pathname === "/" && activeSection === item.sectionId) {
+        return "location";
+      }
+      return undefined;
+    }
+    const normalizedPath = pathname.endsWith("/") ? pathname : `${pathname}/`;
+    return normalizedPath === item.href ? "page" : undefined;
   };
 
   return (
     <header className="no-print sticky top-0 z-50 border-b border-borderSubtle bg-nav backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-3">
-          <Link
-            href="/"
-            className="group flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-borderStrong bg-surface font-mono text-xs font-semibold tracking-tight text-inkPrimary transition-colors group-hover:border-accent">
-              MM
-            </span>
-            <span className="text-sm font-semibold tracking-tight text-inkPrimary">
-              Mohamed Morad
-            </span>
-          </Link>
-          <span className="hidden items-center gap-1.5 rounded-full border border-borderSubtle bg-surface px-2.5 py-1 font-mono text-[11px] text-inkMuted xl:inline-flex">
-            <span
-              className="animate-calm-pulse h-1.5 w-1.5 rounded-full bg-emerald-500"
-              aria-hidden="true"
-            />
-            Bali · Relocation & Remote
-          </span>
-        </div>
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Link
+          href="/"
+          className="rounded-lg py-1 text-[15px] font-semibold tracking-[-0.015em] text-inkPrimary transition-colors duration-150 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          Mohamed Morad
+        </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
-          {NAV_LINKS.map((item) => {
-            const active = isActive(item.href) && !item.href.startsWith("/#");
-            return (
-              <HashLink
-                key={item.href}
-                href={item.href}
-                className={`inline-flex min-h-[40px] items-center rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                  active
-                    ? "bg-elevated text-inkPrimary"
-                    : "text-inkSecondary hover:bg-elevatedSoft hover:text-inkPrimary"
-                }`}
-              >
-                {item.label}
-              </HashLink>
-            );
-          })}
-        </nav>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+            {NAV_LINKS.map((item) => {
+              const ariaCurrent = getActiveState(item);
+              const isActive = Boolean(ariaCurrent);
+              return (
+                <HashLink
+                  key={item.href}
+                  href={item.href}
+                  aria-current={ariaCurrent}
+                  className={`inline-flex min-h-[38px] items-center rounded-lg px-3 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                    isActive
+                      ? "bg-elevated text-inkPrimary"
+                      : "text-inkSecondary hover:bg-elevatedSoft hover:text-inkPrimary"
+                  }`}
+                >
+                  {item.label}
+                </HashLink>
+              );
+            })}
+          </nav>
 
-        <div className="flex items-center gap-2">
-          <a
-            href="/MohamedMorad_CV.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden min-h-[44px] items-center gap-1.5 rounded-xl border border-borderSubtle bg-surface px-3.5 text-sm font-medium text-inkPrimary transition-colors hover:border-borderStrong hover:bg-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:inline-flex"
-          >
-            <FileText className="h-4 w-4 text-accent" aria-hidden="true" />
-            <span>Resume PDF</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-inkMuted" aria-hidden="true" />
-          </a>
-          <AmbientMusic />
-          <ThemeToggle />
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-borderSubtle bg-surface text-inkSecondary transition-colors hover:border-borderStrong hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          <div className="hidden h-4 w-px bg-borderSubtle md:mx-1 md:block" aria-hidden="true" />
+
+          <div className="flex items-center gap-1">
+            <AmbientMusic />
+            <ThemeToggle />
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-expanded={mobileOpen}
+              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-inkSecondary transition-[transform,background-color,color] duration-150 hover:bg-elevated hover:text-inkPrimary active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden"
+            >
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
       </div>
 
       {mobileOpen && (
         <div className="border-t border-borderSubtle bg-surface px-4 py-4 md:hidden">
-          <div className="mb-3 flex items-center gap-2 rounded-lg border border-borderSubtle bg-elevatedSoft px-3 py-2 font-mono text-xs text-inkSecondary">
-            <span
-              className="animate-calm-pulse h-2 w-2 rounded-full bg-emerald-500"
-              aria-hidden="true"
-            />
-            Bali, Indonesia · Open to Relocation & Remote
-          </div>
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-            {NAV_LINKS.map((item) => (
-              <HashLink
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="flex min-h-[44px] items-center rounded-xl px-3 text-base font-medium text-inkPrimary hover:bg-elevated"
-              >
-                {item.label}
-              </HashLink>
-            ))}
+            {NAV_LINKS.map((item) => {
+              const ariaCurrent = getActiveState(item);
+              const isActive = Boolean(ariaCurrent);
+              return (
+                <HashLink
+                  key={item.href}
+                  href={item.href}
+                  aria-current={ariaCurrent}
+                  onClick={() => setMobileOpen(false)}
+                  className={`flex min-h-[44px] items-center rounded-xl px-3 text-base font-medium transition-colors duration-150 ${
+                    isActive
+                      ? "bg-elevated text-inkPrimary"
+                      : "text-inkSecondary hover:bg-elevatedSoft hover:text-inkPrimary"
+                  }`}
+                >
+                  {item.label}
+                </HashLink>
+              );
+            })}
             <a
               href="/MohamedMorad_CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 flex min-h-[44px] items-center justify-between rounded-xl border border-borderSubtle bg-elevated px-3 text-sm font-medium text-inkPrimary"
+              className="mt-2 flex min-h-[44px] items-center justify-between rounded-xl border border-borderSubtle bg-elevatedSoft px-3 text-sm font-medium text-inkPrimary transition-colors duration-150 hover:border-borderStrong"
             >
               <span className="flex items-center gap-2">
                 <FileText className="h-4 w-4 text-accent" aria-hidden="true" />
-                Download Resume PDF
+                Download CV (PDF)
               </span>
               <ArrowUpRight className="h-4 w-4 text-inkMuted" aria-hidden="true" />
             </a>

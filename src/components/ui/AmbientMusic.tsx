@@ -305,12 +305,12 @@ export function AmbientMusic() {
         aria-pressed={isPlaying}
         aria-label={isPlaying ? "Mute background music" : "Play background music"}
         title={isPlaying ? "Mute · Gymnopédie No. 1" : "Play · Gymnopédie No. 1"}
-        className={`relative inline-flex h-11 w-11 items-center justify-center rounded-xl border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+        className={`relative inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-[transform,background-color,color,border-color] duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
           isPlaying
-            ? "border-accent bg-accentSoft text-inkPrimary"
+            ? "border-accent/30 bg-accentSoft text-inkPrimary"
             : status === "armed"
-            ? "border-borderSubtle bg-surface text-inkSecondary hover:border-borderStrong hover:text-inkPrimary"
-            : "border-borderSubtle bg-surface text-inkMuted hover:border-borderStrong hover:text-inkPrimary"
+            ? "border-transparent text-inkSecondary hover:bg-elevated hover:text-inkPrimary"
+            : "border-transparent text-inkMuted hover:bg-elevated hover:text-inkPrimary"
         }`}
       >
         {isPlaying ? (
@@ -320,13 +320,7 @@ export function AmbientMusic() {
             <span className="animate-sound-bar-3 h-2.5 w-[2px] rounded-full bg-accent" />
           </span>
         ) : status === "armed" ? (
-          <>
-            <Volume2 className="h-4 w-4" aria-hidden="true" />
-            <span
-              className="animate-calm-pulse absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-accent"
-              aria-hidden="true"
-            />
-          </>
+          <Volume2 className="h-4 w-4" aria-hidden="true" />
         ) : (
           <VolumeX className="h-4 w-4" aria-hidden="true" />
         )}

@@ -7,17 +7,17 @@ import { PROFILE } from "@/data/profile";
 export function Footer() {
   return (
     <footer className="no-print border-t border-borderSubtle bg-canvas">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="surface-card rounded-2xl p-6 sm:p-10">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="min-w-0 max-w-lg">
               <p className="font-mono text-xs uppercase tracking-widest text-accent">
                 Get in touch
               </p>
-              <h2 className="mt-2 font-serif text-2xl font-normal tracking-[-0.015em] text-inkPrimary sm:text-3xl">
+              <h2 className="mt-2 font-serif text-2xl font-normal tracking-[-0.015em] text-inkPrimary [text-wrap:balance] sm:text-3xl">
                 Need an engineer who can take a system from database to shipped app?
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-inkSecondary sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-inkSecondary [text-wrap:pretty] sm:text-base">
                 {PROFILE.availabilityNote}
               </p>
             </div>
@@ -29,7 +29,7 @@ export function Footer() {
                   href="/MohamedMorad_CV.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-borderSubtle bg-elevatedSoft px-3.5 text-sm font-medium text-inkPrimary transition-colors hover:border-borderStrong hover:bg-elevated"
+                  className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-borderSubtle bg-elevatedSoft px-3.5 text-sm font-medium text-inkPrimary transition-[transform,background-color,border-color] duration-150 hover:border-borderStrong hover:bg-elevated active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <FileText className="h-4 w-4 text-accent" aria-hidden="true" />
                   Download CV
@@ -38,7 +38,7 @@ export function Footer() {
                   href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-borderSubtle bg-surface px-3.5 text-sm font-medium text-inkSecondary transition-colors hover:border-borderStrong hover:text-inkPrimary"
+                  className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-borderSubtle bg-surface px-3.5 text-sm font-medium text-inkSecondary transition-[transform,border-color,color] duration-150 hover:border-borderStrong hover:text-inkPrimary active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <Github className="h-4 w-4" aria-hidden="true" />
                   GitHub
@@ -48,7 +48,7 @@ export function Footer() {
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-borderSubtle bg-surface px-3.5 text-sm font-medium text-inkSecondary transition-colors hover:border-borderStrong hover:text-inkPrimary"
+                  className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-borderSubtle bg-surface px-3.5 text-sm font-medium text-inkSecondary transition-[transform,border-color,color] duration-150 hover:border-borderStrong hover:text-inkPrimary active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <Linkedin className="h-4 w-4" aria-hidden="true" />
                   LinkedIn
@@ -62,16 +62,28 @@ export function Footer() {
         <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-borderSubtle pt-6 text-xs text-inkMuted sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Mohamed Morad · Bali, Indonesia · Take your time</p>
           <div className="flex flex-wrap items-center gap-5">
-            <HashLink href="/#work" className="hover:text-inkPrimary">
+            <HashLink
+              href="/#work"
+              className="rounded px-1 py-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
               Case Studies
             </HashLink>
-            <HashLink href="/#lab" className="hover:text-inkPrimary">
+            <HashLink
+              href="/#lab"
+              className="rounded px-1 py-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
               Engineering Lab
             </HashLink>
-            <Link href="/about/" className="hover:text-inkPrimary">
+            <Link
+              href="/about/"
+              className="rounded px-1 py-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
               About
             </Link>
-            <Link href="/cv/" className="hover:text-inkPrimary">
+            <Link
+              href="/cv/"
+              className="rounded px-1 py-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
               CV
             </Link>
           </div>

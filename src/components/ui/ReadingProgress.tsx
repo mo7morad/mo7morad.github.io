@@ -39,7 +39,9 @@ export function ReadingProgress() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden"
+      className={`pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] overflow-hidden transition-opacity duration-150 ${
+        progress < 0.01 ? "opacity-0" : "opacity-100"
+      }`}
     >
       <div
         className="h-full w-full origin-left transition-transform duration-150 ease-out"

@@ -33,10 +33,13 @@ export function CopyEmailButton({
 
   return (
     <div className={`inline-flex flex-wrap items-center gap-2 ${className}`}>
+      <span className="sr-only" role="status" aria-live="polite">
+        {copied ? `Email ${email} copied to clipboard` : ""}
+      </span>
       <button
         type="button"
         onClick={handleCopy}
-        className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${baseStyles}`}
+        className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-[transform,opacity,background-color,border-color,color] duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${baseStyles}`}
       >
         {copied ? (
           <>
@@ -53,7 +56,7 @@ export function CopyEmailButton({
       <a
         href={`mailto:${email}`}
         aria-label={`Open email client for ${email}`}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-borderSubtle bg-surface text-inkSecondary transition-colors hover:border-borderStrong hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-borderSubtle bg-surface text-inkSecondary transition-[transform,border-color,color] duration-150 hover:border-borderStrong hover:text-inkPrimary active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         <Mail className="h-4 w-4" aria-hidden="true" />
       </a>

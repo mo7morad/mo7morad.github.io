@@ -48,12 +48,12 @@ export function CalmReveal({ children, delayMs = 0, className = "" }: CalmReveal
     <div
       ref={ref}
       style={{
-        transitionDuration: "700ms",
-        transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+        transitionDuration: "450ms",
+        transitionTimingFunction: "cubic-bezier(0.23, 1, 0.32, 1)",
         transitionDelay: `${delayMs}ms`,
       }}
-      className={`transition-all motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+      className={`transition-[transform,opacity] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${
+        visible ? "translate-y-0 opacity-100" : "translate-y-2.5 opacity-0"
       } ${className}`}
     >
       {children}

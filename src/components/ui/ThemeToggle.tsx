@@ -57,18 +57,18 @@ export function ThemeToggle() {
           ? "Switch to light mode"
           : "Switch to dark mode"
       }
-      className="group inline-flex h-11 w-11 items-center justify-center rounded-xl border border-borderSubtle bg-surface text-inkSecondary transition-colors hover:border-borderStrong hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="group inline-flex h-10 w-10 items-center justify-center rounded-lg text-inkSecondary transition-[transform,background-color,color] duration-150 hover:bg-elevated hover:text-inkPrimary active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       {theme === "unmounted" ? (
         <span className="h-4 w-4" aria-hidden="true" />
       ) : isDark ? (
         <Sun
-          className="h-4 w-4 transition-transform duration-300 group-hover:rotate-12"
+          className="h-4 w-4 transition-transform duration-150 group-hover:rotate-12"
           aria-hidden="true"
         />
       ) : (
         <Moon
-          className="h-4 w-4 transition-transform duration-300 group-hover:rotate-12"
+          className="h-4 w-4 transition-transform duration-150 group-hover:rotate-12"
           aria-hidden="true"
         />
       )}
