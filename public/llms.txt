@@ -1,0 +1,25 @@
+# Mohamed Morad
+
+> Software Engineer based in Bali, Indonesia (Open to Relocation & Remote). Grounded in 21 months of C++, data structures, SQL, and C#/.NET fundamentals before shipping cloud APIs, PostgreSQL pipelines, native iOS/iPadOS apps, edge-AI benchmarks, and evidence-led security assessments.
+
+## Core Pages
+
+- [Portfolio Home](https://moemorad.vercel.app/): Overview of Mohamed Morad, key proof metrics, selected engineering case studies, lab projects, technical stack, experience, and honors.
+- [About](https://moemorad.vercel.app/about/): Background from Cairo to Yogyakarta (UII, 100% merit scholarship, 3.85/4.00 GPA) and Apple Developer Academy @ BINUS Bali.
+- [Curriculum Vitae](https://moemorad.vercel.app/cv/): Structured web resume covering backend, systems, Apple platforms, applied AI, and security work.
+- [PDF Resume](https://moemorad.vercel.app/MohamedMorad_CV.pdf): Printable standalone CV PDF.
+
+## Engineering Case Studies
+
+- [Trippé 2.0](https://moemorad.vercel.app/work/trippe/): Solo-built App Store iOS 26 travel app backed by a Cloudflare Worker, 31 Supabase/PostgreSQL migrations, Apple App Attest, Private Cloud Compute concierge, and 92.5% source-verified pricing.
+- [Digitale](https://moemorad.vercel.app/work/digitale/): iPad-first family digital-habit agreement app in Swift 6.4 with zero third-party SDKs, hardened CloudKit + SwiftData v0-to-v1 migrations, CI guardrails, and Vision/dual-thumb deal sealing.
+- [Sortla (ECOdyssey)](https://moemorad.vercel.app/work/sortla/): Smart recycling kiosk pairing on-device Core ML YOLOv8 with a Private Cloud Compute judge, cutting image inference latency by ~81% (6–8s to ~1.3s) and benchmarking 38.5% vs. 100% policy accuracy.
+- [Independent Security Assessment](https://moemorad.vercel.app/work/security-assessment/): Read-only external security review of a production EdTech platform uncovering 20 severity-ranked flaws across NGINX throttling, BOLA trust boundaries, and PII exposure, ending in verified fixes.
+- [DVLD & Backend Fundamentals](https://moemorad.vercel.app/work/backend-foundations/): 21-month C++, hand-built data structures, 1,329 algorithmic problems, and a 45-view 3-tier C#/.NET + SQL Server licensing system with 92 async ADO.NET query sites and 222 bound parameters.
+
+## Profiles & Extended Context
+
+- [Full Dossier for LLMs](https://moemorad.vercel.app/llms-full.txt): Complete plain-text technical dossier covering all case studies, metrics, engineering lab projects, skills, education, and honors.
+- [GitHub (@mo7morad)](https://github.com/mo7morad): Open-source repositories, Academy projects, and backend fundamentals roadmap.
+- [LinkedIn (in/momorad)](https://www.linkedin.com/in/momorad/): Professional profile and work history.
+- [Trippé on the App Store](https://apps.apple.com/app/id6766072256): Live iOS 2.0 release.
