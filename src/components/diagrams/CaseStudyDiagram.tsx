@@ -72,7 +72,7 @@ const DIAGRAMS: Record<ProjectSlug, DiagramSpec> = {
         w: 180,
         h: 86,
         title: "Discovery & PCC",
-        subtitle: "Cloud Inference + Apple PCC",
+        subtitle: "Cloud LLM + Apple PCC",
         layer: "Curation & Private Concierge",
         invariant:
           "Cloud LLM inference picks destinations while Apple Private Cloud Compute answers 'Ask anything about <city>' strictly from grounded trip estimates.",
@@ -434,6 +434,7 @@ const DIAGRAMS: Record<ProjectSlug, DiagramSpec> = {
 export function CaseStudyDiagram({ slug }: { slug: ProjectSlug }) {
   const spec = DIAGRAMS[slug];
   const [activeId, setActiveId] = useState<string>(spec.nodes[0]?.id ?? "");
+  const [focusedId, setFocusedId] = useState<string | null>(null);
 
   const activeNode = spec.nodes.find((n) => n.id === activeId) ?? spec.nodes[0];
 
@@ -475,12 +476,12 @@ export function CaseStudyDiagram({ slug }: { slug: ProjectSlug }) {
     <div className="surface-card rounded-2xl p-5 sm:p-6">
       <div className="flex flex-col justify-between gap-2 border-b border-borderSubtle pb-4 sm:flex-row sm:items-center">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-widest text-accent">
+          <p className="font-mono text-xs uppercase tracking-widest text-accent">
             Interactive System Architecture
           </p>
           <p className="mt-1 text-sm text-inkSecondary">{spec.caption}</p>
         </div>
-        <span className="inline-flex w-fit shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-borderSubtle bg-elevated px-3 py-1 font-mono text-[11px] text-inkMuted">
+        <span className="inline-flex w-fit shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-borderSubtle bg-elevated px-3 py-1 font-mono text-xs text-inkMuted">
           <Cpu className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
           Click any node to inspect
         </span>
@@ -532,8 +533,9 @@ export function CaseStudyDiagram({ slug }: { slug: ProjectSlug }) {
           ))}
 
           {/* Layer 2: Interactive Nodes */}
-          {spec.nodes.map((node) => {
+          {spec.nodes.map((node, nodeIdx) => {
             const selected = node.id === activeId;
+            const focused = node.id === focusedId;
             return (
               <g
                 key={node.id}
@@ -542,14 +544,44 @@ export function CaseStudyDiagram({ slug }: { slug: ProjectSlug }) {
                 aria-pressed={selected}
                 aria-label={`Inspect ${node.title}: ${node.subtitle}`}
                 onClick={() => setActiveId(node.id)}
+                onFocus={() => setFocusedId(node.id)}
+                onBlur={() => setFocusedId((prev) => (prev === node.id ? null : prev))}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
                     setActiveId(node.id);
+                  } else if (e.key === "ArrowRight") {
+                    e.preventDefault();
+                    const nextNode = spec.nodes[(nodeIdx + 1) % spec.nodes.length];
+                    setActiveId(nextNode.id);
+                  } else if (e.key === "ArrowLeft") {
+                    e.preventDefault();
+                    const prevNode =
+                      spec.nodes[(nodeIdx - 1 + spec.nodes.length) % spec.nodes.length];
+                    setActiveId(prevNode.id);
+                  } else if (e.key === "Home") {
+                    e.preventDefault();
+                    setActiveId(spec.nodes[0].id);
+                  } else if (e.key === "End") {
+                    e.preventDefault();
+                    setActiveId(spec.nodes[spec.nodes.length - 1].id);
                   }
                 }}
                 className="cursor-pointer outline-none"
               >
+                {focused && (
+                  <rect
+                    x={node.x - 4}
+                    y={node.y - 4}
+                    width={node.w + 8}
+                    height={node.h + 8}
+                    rx="17"
+                    fill="none"
+                    stroke="var(--accent)"
+                    strokeWidth="2"
+                    strokeDasharray="4 3"
+                  />
+                )}
                 <rect
                   x={node.x}
                   y={node.y}
@@ -640,7 +672,7 @@ export function CaseStudyDiagram({ slug }: { slug: ProjectSlug }) {
       {activeNode && (
         <div className="mt-4 rounded-xl border border-borderSubtle bg-elevatedSoft p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5" aria-live="polite">
               <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-accentSoft text-accent">
                 <Info className="h-4 w-4" aria-hidden="true" />
               </span>
@@ -648,16 +680,18 @@ export function CaseStudyDiagram({ slug }: { slug: ProjectSlug }) {
                 <h3 className="text-sm font-semibold text-inkPrimary">
                   {activeNode.title}
                 </h3>
-                <p className="font-mono text-[11px] text-inkMuted">{activeNode.layer}</p>
+                <p className="font-mono text-xs text-inkMuted">{activeNode.layer}</p>
               </div>
             </div>
-            <div className="flex flex-wrap gap-1.5">
+            <div role="tablist" aria-label="Architecture nodes" className="flex flex-wrap gap-1.5">
               {spec.nodes.map((n) => (
                 <button
                   key={n.id}
                   type="button"
+                  role="tab"
+                  aria-selected={n.id === activeId}
                   onClick={() => setActiveId(n.id)}
-                  className={`min-h-[32px] rounded-lg px-2.5 font-mono text-[11px] transition-colors ${
+                  className={`min-h-[36px] rounded-lg px-2.5 font-mono text-xs transition-[transform,background-color,color,border-color] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     n.id === activeId
                       ? "bg-accent text-accentInk"
                       : "border border-borderSubtle bg-surface text-inkSecondary hover:border-borderStrong hover:text-inkPrimary"
@@ -671,19 +705,19 @@ export function CaseStudyDiagram({ slug }: { slug: ProjectSlug }) {
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div className="rounded-lg border border-borderSubtle bg-surface p-3.5">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+              <p className="font-mono text-xs uppercase tracking-wider text-accent">
                 Engineering Invariant
               </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-inkSecondary">
+              <p className="mt-1.5 text-sm leading-relaxed text-inkSecondary [text-wrap:pretty]">
                 {activeNode.invariant}
               </p>
             </div>
             <div className="rounded-lg border border-borderSubtle bg-surface p-3.5">
-              <p className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <p className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                 Failure Mode Prevented
               </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-inkSecondary">
+              <p className="mt-1.5 text-sm leading-relaxed text-inkSecondary [text-wrap:pretty]">
                 {activeNode.failurePrevented}
               </p>
             </div>

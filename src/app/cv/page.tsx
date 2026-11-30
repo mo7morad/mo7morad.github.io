@@ -29,7 +29,7 @@ export default function CvPage() {
           <a
             href="/MohamedMorad_CV.pdf"
             download="MohamedMorad_CV.pdf"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-inkPrimary px-4 text-sm font-medium text-canvas transition-opacity hover:opacity-90"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-inkPrimary px-4 text-sm font-medium text-canvas transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>Download PDF</span>
@@ -42,7 +42,7 @@ export default function CvPage() {
         {/* Top Header */}
         <header className="border-b border-borderSubtle pb-6">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-baseline">
-            <h1 className="font-serif text-3xl font-normal tracking-[-0.02em] text-inkPrimary">
+            <h1 className="font-serif text-3xl font-normal tracking-[-0.02em] text-inkPrimary [text-wrap:balance]">
               {PROFILE.name}
             </h1>
             <p className="font-mono text-xs uppercase tracking-wider text-accent">
@@ -54,7 +54,7 @@ export default function CvPage() {
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-inkSecondary">
             <a
               href={`mailto:${PROFILE.email}`}
-              className="inline-flex items-center gap-1.5 hover:text-inkPrimary"
+              className="inline-flex items-center gap-1.5 rounded px-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <Mail className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
               {PROFILE.email}
@@ -63,7 +63,7 @@ export default function CvPage() {
               href={PROFILE.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-inkPrimary"
+              className="inline-flex items-center gap-1.5 rounded px-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <Github className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
               github.com/{PROFILE.githubHandle}
@@ -72,7 +72,7 @@ export default function CvPage() {
               href={PROFILE.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-inkPrimary"
+              className="inline-flex items-center gap-1.5 rounded px-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <Linkedin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
               linkedin.com/{PROFILE.linkedinHandle}

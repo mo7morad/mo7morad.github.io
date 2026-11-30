@@ -29,10 +29,10 @@ export default function AboutPage() {
             <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Cairo → Yogyakarta → Bali</span>
           </div>
-          <h1 className="mt-4 font-serif text-3xl font-normal tracking-[-0.02em] text-inkPrimary sm:text-5xl">
+          <h1 className="mt-4 font-serif text-3xl font-normal tracking-[-0.02em] text-inkPrimary [text-wrap:balance] sm:text-5xl">
             Understand why systems hold before rushing to ship them.
           </h1>
-          <p className="mt-5 text-base leading-relaxed text-inkSecondary sm:text-lg">
+          <p className="mt-5 text-base leading-relaxed text-inkSecondary [text-wrap:pretty] sm:text-lg">
             I&apos;m Mohamed Morad, an Egyptian software engineer studying Computer Science
             in Indonesia on a 100% merit scholarship and training in the 2026 Apple Developer
             Academy cohort in Bali.
@@ -41,7 +41,7 @@ export default function AboutPage() {
             <CopyEmailButton email={PROFILE.email} variant="subtle" />
             <Link
               href="/cv/"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-inkPrimary px-4 text-sm font-medium text-canvas transition-opacity hover:opacity-90"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-inkPrimary px-4 text-sm font-medium text-canvas transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <FileText className="h-4 w-4" aria-hidden="true" />
               <span>View Full CV</span>
@@ -182,7 +182,7 @@ export default function AboutPage() {
                 href={PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center justify-between rounded-xl border border-borderSubtle bg-elevated px-3.5 text-sm font-medium text-inkPrimary hover:border-borderStrong"
+                className="inline-flex min-h-[42px] items-center justify-between rounded-xl border border-borderSubtle bg-elevated px-3.5 text-sm font-medium text-inkPrimary transition-[transform,border-color] duration-150 hover:border-borderStrong active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <span>GitHub (@{PROFILE.githubHandle})</span>
                 <ArrowUpRight className="h-4 w-4 text-inkMuted" aria-hidden="true" />
@@ -191,14 +191,14 @@ export default function AboutPage() {
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center justify-between rounded-xl border border-borderSubtle bg-elevated px-3.5 text-sm font-medium text-inkPrimary hover:border-borderStrong"
+                className="inline-flex min-h-[42px] items-center justify-between rounded-xl border border-borderSubtle bg-elevated px-3.5 text-sm font-medium text-inkPrimary transition-[transform,border-color] duration-150 hover:border-borderStrong active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <span>LinkedIn ({PROFILE.linkedinHandle})</span>
                 <ArrowUpRight className="h-4 w-4 text-inkMuted" aria-hidden="true" />
               </a>
               <Link
                 href="/#work"
-                className="inline-flex min-h-[42px] items-center justify-between rounded-xl bg-accentSoft px-3.5 text-sm font-medium text-accent transition-colors hover:bg-accent hover:text-accentInk"
+                className="inline-flex min-h-[42px] items-center justify-between rounded-xl bg-accentSoft px-3.5 text-sm font-medium text-accent transition-[transform,background-color,color] duration-150 hover:bg-accent hover:text-accentInk active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <span>Browse Case Studies</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

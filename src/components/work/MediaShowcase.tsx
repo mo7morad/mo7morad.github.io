@@ -13,7 +13,7 @@ import {
   Sun,
   X,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ProjectSlug } from "@/data/projects";
 
 const TRIPPE_DAYLIGHT_SCREENS = [
@@ -192,16 +192,19 @@ export function SecurityAuditVisual({ compact = false }: { compact?: boolean }) 
               className="rounded-xl border border-borderSubtle bg-elevatedSoft p-3"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] text-inkMuted">{g.severity}</span>
-                <span className="font-mono text-sm font-semibold text-inkPrimary">
+                <span className="font-mono text-xs text-inkMuted">{g.severity}</span>
+                <span className="font-mono text-sm font-semibold tabular-nums text-inkPrimary">
                   {g.count}
                 </span>
               </div>
               <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-borderSubtle">
-                <div className={`h-full rounded-full ${g.barColor}`} style={{ width: `${(g.count / 20) * 100 * 2}%` }} />
+                <div
+                  className={`h-full rounded-full ${g.barColor}`}
+                  style={{ width: `${Math.round((g.count / 20) * 100)}%` }}
+                />
               </div>
               {!compact && (
-                <p className="mt-2 text-[11px] leading-snug text-inkSecondary">
+                <p className="mt-2 text-xs leading-snug text-inkSecondary">
                   {g.summary}
                 </p>
               )}
@@ -209,7 +212,7 @@ export function SecurityAuditVisual({ compact = false }: { compact?: boolean }) 
           ))}
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-1.5">
+        <div role="tablist" aria-label="Security assessment views" className="mt-4 flex flex-wrap gap-1.5">
           {(
             [
               { id: "diff", label: "Retest Payload Diff" },
@@ -220,8 +223,10 @@ export function SecurityAuditVisual({ compact = false }: { compact?: boolean }) 
             <button
               key={item.id}
               type="button"
+              role="tab"
+              aria-selected={tab === item.id}
               onClick={() => setTab(item.id)}
-              className={`min-h-[34px] rounded-lg px-3 font-mono text-xs transition-colors ${
+              className={`min-h-[38px] rounded-lg px-3 font-mono text-xs transition-[transform,background-color,color,border-color] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                 tab === item.id
                   ? "bg-accent text-accentInk"
                   : "border border-borderSubtle bg-elevated text-inkSecondary hover:border-borderStrong hover:text-inkPrimary"
@@ -302,13 +307,24 @@ function LightboxModal({
   item: LightboxItem | null;
   onClose: () => void;
 }) {
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+
   useEffect(() => {
     if (!item) return;
+    const prevActive = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+      prevActive?.focus?.();
+    };
   }, [item, onClose]);
 
   if (!item) return null;
@@ -322,16 +338,17 @@ function LightboxModal({
       onClick={onClose}
     >
       <div
-        className="relative max-h-[90vh] max-w-6xl overflow-auto rounded-2xl bg-surface p-3 shadow-2xl"
+        className="animate-modal-in relative max-h-[90vh] max-w-6xl overflow-auto overscroll-contain rounded-2xl bg-surface p-3 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-2 flex items-center justify-between gap-3 px-1">
           <p className="font-mono text-xs text-inkSecondary">{item.label}</p>
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
             aria-label={`Close ${item.label}`}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-white hover:bg-zinc-700"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-white transition-[transform,background-color] duration-150 hover:bg-zinc-700 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <X className="h-4 w-4" />
           </button>
@@ -406,7 +423,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                     setTrippeIdx(0);
                   }}
                   aria-pressed={trippeMode === "daylight"}
-                  className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg px-2.5 font-mono text-xs transition-colors ${
+                  className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-2.5 font-mono text-xs transition-[transform,background-color,color] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     trippeMode === "daylight"
                       ? "bg-accent text-accentInk"
                       : "text-inkSecondary hover:text-inkPrimary"
@@ -422,7 +439,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                     setTrippeIdx(0);
                   }}
                   aria-pressed={trippeMode === "dusk"}
-                  className={`inline-flex min-h-[34px] items-center gap-1.5 rounded-lg px-2.5 font-mono text-xs transition-colors ${
+                  className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-2.5 font-mono text-xs transition-[transform,background-color,color] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     trippeMode === "dusk"
                       ? "bg-accent text-accentInk"
                       : "text-inkSecondary hover:text-inkPrimary"
@@ -442,7 +459,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                     label: "Trippé 2.0 · 8-Card App Store Panorama",
                   })
                 }
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-borderSubtle bg-surface px-3 font-mono text-xs text-inkPrimary transition-colors hover:border-borderStrong hover:bg-elevated"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-borderSubtle bg-surface px-3 font-mono text-xs text-inkPrimary transition-[transform,background-color,border-color] duration-150 hover:border-borderStrong hover:bg-elevated active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <Expand className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                 <span>8-Card Panorama</span>
@@ -451,13 +468,15 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
           </div>
 
           {/* Screen Switcher Row */}
-          <div className="mt-4 flex flex-wrap gap-1.5">
+          <div role="tablist" aria-label="Trippé screen selector" className="mt-4 flex flex-wrap gap-1.5">
             {screens.map((screen, idx) => (
               <button
                 key={screen.id}
                 type="button"
+                role="tab"
+                aria-selected={idx === trippeIdx}
                 onClick={() => setTrippeIdx(idx)}
-                className={`min-h-[34px] rounded-lg px-3 font-mono text-xs transition-colors ${
+                className={`min-h-[38px] rounded-lg px-3 font-mono text-xs transition-[transform,background-color,color,border-color] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   idx === trippeIdx
                     ? "bg-accent text-accentInk"
                     : "border border-borderSubtle bg-elevated text-inkSecondary hover:border-borderStrong hover:text-inkPrimary"
@@ -578,13 +597,15 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
               <p className="text-xs text-inkMuted">Apple Developer Academy @ BINUS Bali</p>
             </div>
           </div>
-          <div className="flex flex-wrap gap-1.5">
+          <div role="tablist" aria-label="Sortla evidence views" className="flex flex-wrap gap-1.5">
             {SORTLA_VIEWS.map((view, idx) => (
               <button
                 key={view.id}
                 type="button"
+                role="tab"
+                aria-selected={idx === sortlaIdx}
                 onClick={() => setSortlaIdx(idx)}
-                className={`min-h-[36px] rounded-lg px-3 font-mono text-xs transition-colors ${
+                className={`min-h-[38px] rounded-lg px-3 font-mono text-xs transition-[transform,background-color,color,border-color] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   idx === sortlaIdx
                     ? "bg-accent text-accentInk"
                     : "border border-borderSubtle bg-elevated text-inkSecondary hover:border-borderStrong hover:text-inkPrimary"
@@ -662,7 +683,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
               <p className="text-xs text-inkMuted">Swift 6.4 · SwiftData · Zero 3rd-Party SDKs</p>
             </div>
           </div>
-          <div className="flex flex-wrap gap-1.5">
+          <div role="tablist" aria-label="Digitale architecture views" className="flex flex-wrap gap-1.5">
             {(
               [
                 { id: "seal", label: "3 Seal Modes" },
@@ -673,8 +694,10 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
               <button
                 key={t.id}
                 type="button"
+                role="tab"
+                aria-selected={digitaleTab === t.id}
                 onClick={() => setDigitaleTab(t.id)}
-                className={`min-h-[36px] rounded-lg px-3 font-mono text-xs transition-colors ${
+                className={`min-h-[38px] rounded-lg px-3 font-mono text-xs transition-[transform,background-color,color,border-color] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                   digitaleTab === t.id
                     ? "bg-accent text-accentInk"
                     : "border border-borderSubtle bg-elevated text-inkSecondary hover:border-borderStrong hover:text-inkPrimary"
@@ -795,11 +818,13 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
             92 async ADO.NET sites · 222 parameterized bindings · 0 SQL in UI/BLL
           </p>
         </div>
-        <div className="flex gap-1.5">
+        <div role="tablist" aria-label="DVLD artifact views" className="flex gap-1.5">
           <button
             type="button"
+            role="tab"
+            aria-selected={dvldTab === "schema"}
             onClick={() => setDvldTab("schema")}
-            className={`min-h-[36px] rounded-lg px-3 font-mono text-xs transition-colors ${
+            className={`min-h-[38px] rounded-lg px-3 font-mono text-xs transition-[transform,background-color,color,border-color] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
               dvldTab === "schema"
                 ? "bg-accent text-accentInk"
                 : "border border-borderSubtle bg-elevated text-inkSecondary hover:border-borderStrong hover:text-inkPrimary"
@@ -809,8 +834,10 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={dvldTab === "cli"}
             onClick={() => setDvldTab("cli")}
-            className={`min-h-[36px] rounded-lg px-3 font-mono text-xs transition-colors ${
+            className={`min-h-[38px] rounded-lg px-3 font-mono text-xs transition-[transform,background-color,color,border-color] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
               dvldTab === "cli"
                 ? "bg-accent text-accentInk"
                 : "border border-borderSubtle bg-elevated text-inkSecondary hover:border-borderStrong hover:text-inkPrimary"
@@ -838,7 +865,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                   label: "DVLD SQL Server Relational Schema Diagram",
                 })
               }
-              className="absolute bottom-4 right-4 inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-zinc-300 bg-white/95 px-3 text-xs font-medium text-zinc-900 shadow-sm hover:bg-zinc-50"
+              className="absolute bottom-4 right-4 inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-zinc-300 bg-white/95 px-3 text-xs font-medium text-zinc-900 shadow-sm transition-[transform,background-color] duration-150 hover:bg-zinc-50 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <Expand className="h-3.5 w-3.5" aria-hidden="true" />
               Inspect Full Diagram
