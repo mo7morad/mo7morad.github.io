@@ -9,7 +9,7 @@ import { buildAboutJsonLd } from "@/lib/structured-data";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Egyptian software engineer studying Computer Science in Indonesia (3.85/4.00 GPA on a 100% merit scholarship) and shipping at Apple Developer Academy @ BINUS Bali.",
+    "Mohamed Morad: Egyptian software engineer studying CS in Indonesia (3.85 GPA, full scholarship) and training at Apple Developer Academy @ BINUS Bali.",
   alternates: {
     canonical: "/about/",
   },
@@ -32,18 +32,18 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About Mohamed Morad · Software Engineer",
     description:
-      "Egyptian software engineer in Bali, Indonesia. 21 months of systems fundamentals before shipping Trippé, Sortla, and Digitale.",
+      "Egyptian software engineer in Bali, Indonesia (UTC+8). 21 months of systems fundamentals before shipping Trippé, Digitale, and Sortla.",
     images: ["/images/profile-academy.jpg"],
   },
 };
 
 const QUICK_FACTS = [
   { label: "Origin", value: "Cairo, Egypt" },
-  { label: "Current Base", value: "Bali, Indonesia" },
+  { label: "Current Base", value: "Bali, Indonesia (UTC+8)" },
   { label: "University", value: "UII Informatics (GPA 3.85/4.00)" },
   { label: "Academy", value: "Apple Developer Academy @ BINUS (2026)" },
   { label: "Languages", value: "Arabic (Native) · English (Fluent)" },
-  { label: "Work Mode", value: "Open to Relocation & Remote" },
+  { label: "Hiring Signal", value: "Internships & Junior Roles · Remote / Relocation (Dec 2026+)" },
 ];
 
 export default function AboutPage() {
@@ -104,7 +104,10 @@ export default function AboutPage() {
               source code vanished.
             </p>
             <p>
-              That taught me a habit that stuck: <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-sm text-inkPrimary">git init</code>{" "}
+              That taught me a habit that stuck:{" "}
+              <code className="rounded bg-elevated px-1.5 py-0.5 font-mono text-sm text-inkPrimary">
+                git init
+              </code>{" "}
               is always step one, and persistence is never an afterthought.
             </p>
           </section>
@@ -116,8 +119,8 @@ export default function AboutPage() {
             <p>
               In August 2023 I left Egypt on a 100% Overseas International Merit Scholarship to
               study Informatics in English at Universitas Islam Indonesia (UII) in Yogyakarta.
-              Closing both a language transition and an academic bar early on shaped how I
-              communicate across remote and international engineering teams today (3.85/4.00 GPA).
+              Adjusting to an English-language CS curriculum far from home taught me how to
+              write clearly and collaborate across remote international teams (3.85/4.00 GPA).
             </p>
           </section>
 
@@ -128,11 +131,24 @@ export default function AboutPage() {
             <p>
               Between May 2024 and February 2026, I worked sequentially through C++, hand-built
               data structures, algorithmic problem solving (1,329 problems), SQL Server, C#/.NET,
-              SOLID design, and 3-tier architecture, documenting 25 courses and 18 projects in
-              public commits capped by the{" "}
-              <Link href="/work/backend-foundations/" className="text-accent hover:underline">
+              SOLID design, and 3-tier architecture, documenting{" "}
+              <a
+                href={PROFILE.certificatesUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline"
+              >
+                25 courses
+              </a>{" "}
+              and 18 projects in public commits capped by the{" "}
+              <a
+                href="https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline"
+              >
                 DVLD licensing system
-              </Link>
+              </a>
               .
             </p>
             <p>
@@ -155,12 +171,12 @@ export default function AboutPage() {
                 Trippé
               </Link>
               ,{" "}
-              <Link href="/work/sortla/" className="text-accent hover:underline">
-                Sortla
-              </Link>
-              , and{" "}
               <Link href="/work/digitale/" className="text-accent hover:underline">
                 Digitale
+              </Link>
+              , and{" "}
+              <Link href="/work/sortla/" className="text-accent hover:underline">
+                Sortla
               </Link>
               .
             </p>
@@ -201,7 +217,10 @@ export default function AboutPage() {
               <h3 className="text-sm font-semibold">How I work with teams</h3>
             </div>
             <ul className="mt-3 space-y-2.5 text-sm text-inkSecondary">
-              <li>Backend architecture & data integrity first, full-product execution whenever needed.</li>
+              <li>
+                Backend architecture &amp; data integrity first, full-product execution whenever
+                needed.
+              </li>
               <li>Evidence over guesses: schema constraints, property tests, and benchmarks.</li>
               <li>Direct, written communication across timezones and engineering disciplines.</li>
             </ul>
@@ -209,7 +228,7 @@ export default function AboutPage() {
               <a
                 href={PROFILE.github}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="inline-flex min-h-[42px] items-center justify-between rounded-xl border border-borderSubtle bg-elevated px-3.5 text-sm font-medium text-inkPrimary transition-[transform,border-color] duration-150 hover:border-borderStrong active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <span>GitHub (@{PROFILE.githubHandle})</span>
@@ -218,7 +237,7 @@ export default function AboutPage() {
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="inline-flex min-h-[42px] items-center justify-between rounded-xl border border-borderSubtle bg-elevated px-3.5 text-sm font-medium text-inkPrimary transition-[transform,border-color] duration-150 hover:border-borderStrong active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <span>LinkedIn ({PROFILE.linkedinHandle})</span>

@@ -37,11 +37,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Mohamed Morad · Backend & Full-Product Software Engineer",
+    default: "Mohamed Morad · Software Engineer | Backend, iOS & AI",
     template: "%s · Mohamed Morad",
   },
   description:
-    "Mohamed Morad is a backend-grounded software engineer in Bali, Indonesia (open to relocation & remote) shipping cloud APIs, PostgreSQL pipelines, native iOS/iPadOS apps, and applied AI systems.",
+    "Mohamed Morad: backend and iOS software engineer in Bali (UII, Apple Developer Academy @ BINUS). Creator of Trippé, Digitale, and Sortla.",
   applicationName: `${SITE_NAME} Portfolio`,
   authors: [{ name: SITE_NAME, url: `${SITE_URL}/` }],
   creator: SITE_NAME,
@@ -65,13 +65,15 @@ export const metadata: Metadata = {
     "Apple Private Cloud Compute",
     "Apple Developer Academy Bali",
     "Trippé",
-    "Sortla",
     "Digitale",
-    "Application Security",
+    "Sortla",
   ],
   alternates: {
     canonical: "/",
   },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } }
+    : {}),
   robots: {
     index: true,
     follow: true,
@@ -84,9 +86,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Mohamed Morad · Backend & Full-Product Software Engineer",
+    title: "Mohamed Morad · Software Engineer | Backend, iOS & AI",
     description:
-      "Backend-grounded software engineer shipping production cloud services, native Apple apps, edge-AI benchmarks, and security audits. Open to relocation & remote.",
+      "Backend-grounded software engineer shipping cloud APIs, PostgreSQL pipelines, native Apple apps, and edge-AI benchmarks. Seeking remote or relocation roles.",
     url: `${SITE_URL}/`,
     siteName: SITE_NAME,
     type: "website",
@@ -102,7 +104,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohamed Morad · Backend & Full-Product Software Engineer",
+    title: "Mohamed Morad · Software Engineer | Backend, iOS & AI",
     description:
       "Software engineer building reliable cloud APIs, PostgreSQL pipelines, native Apple apps, and applied AI systems.",
     images: [OG_IMAGE_PATH],

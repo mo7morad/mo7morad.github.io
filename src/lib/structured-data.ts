@@ -9,8 +9,6 @@ const CASE_STUDY_OG_IMAGES: Record<ProjectSlug, string> = {
   trippe: "/images/trippe/panorama-preview.webp",
   digitale: "/images/digitale/story-scene.png",
   sortla: "/images/sortla/station.jpg",
-  "security-assessment": OG_IMAGE_PATH,
-  "backend-foundations": "/images/dvld/db-schema.png",
 };
 
 export function getCaseStudyOgImage(slug: ProjectSlug): string {
@@ -22,17 +20,15 @@ export function buildPersonEntity() {
     "@type": "Person",
     "@id": PERSON_ID,
     name: PROFILE.name,
-    alternateName: "Moe Morad",
+    alternateName: ["Moe Morad", "moemorad", "mo7morad"],
     jobTitle: PROFILE.title,
     description: PROFILE.subheadline,
+    disambiguatingDescription:
+      "Egyptian backend and iOS software engineer based in Bali, Indonesia, Informatics student at Universitas Islam Indonesia and Cohort 2026 learner at Apple Developer Academy @ BINUS, creator of Trippé.",
     url: `${SITE_URL}/`,
     image: absoluteUrl("/images/profile-academy.jpg"),
     email: `mailto:${PROFILE.email}`,
-    sameAs: [
-      PROFILE.github,
-      PROFILE.linkedin,
-      "https://apps.apple.com/app/id6766072256",
-    ],
+    sameAs: [PROFILE.linkedin, PROFILE.github],
     address: {
       "@type": "PostalAddress",
       addressLocality: "Bali",
@@ -45,11 +41,14 @@ export function buildPersonEntity() {
     alumniOf: [
       {
         "@type": "CollegeOrUniversity",
-        name: "Universitas Islam Indonesia (UII)",
+        name: "Universitas Islam Indonesia",
+        alternateName: "UII",
+        sameAs: "https://www.uii.ac.id/",
       },
       {
         "@type": "EducationalOrganization",
         name: "Apple Developer Academy @ BINUS",
+        alternateName: "Apple Developer Academy @Bali",
       },
     ],
     knowsLanguage: ["Arabic", "English"],
@@ -82,12 +81,26 @@ export function buildHomeJsonLd(): Record<string, unknown> {
         inLanguage: "en",
       },
       {
+        "@type": "SoftwareApplication",
+        name: "Trippé",
+        applicationCategory: "TravelApplication",
+        operatingSystem: "iOS 26",
+        url: "https://trippe.tech",
+        installUrl: "https://apps.apple.com/app/id6766072256",
+        author: { "@id": PERSON_ID },
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
+      },
+      {
         "@type": "ItemList",
         name: "Selected Engineering Case Studies",
         itemListElement: CASE_STUDIES.map((study, index) => ({
           "@type": "ListItem",
           position: index + 1,
-          name: `${study.title} · ${study.subtitle}`,
+          name: study.seoTitle,
           url: absoluteUrl(`/work/${study.slug}/`),
         })),
       },
@@ -112,8 +125,8 @@ export function buildCaseStudyJsonLd(study: CaseStudy): Record<string, unknown> 
     {
       "@type": "TechArticle",
       "@id": `${pageUrl}#article`,
-      headline: `${study.title} · ${study.subtitle}`,
-      description: study.tagline,
+      headline: study.seoTitle,
+      description: study.seoDescription,
       url: pageUrl,
       mainEntityOfPage: pageUrl,
       image: imageUrl,
@@ -147,14 +160,15 @@ export function buildCaseStudyJsonLd(study: CaseStudy): Record<string, unknown> 
         name: "Trippé",
         applicationCategory: "TravelApplication",
         operatingSystem: "iOS 26",
-        url: "https://apps.apple.com/app/id6766072256",
+        url: "https://trippe.tech",
+        installUrl: "https://apps.apple.com/app/id6766072256",
         author: { "@id": PERSON_ID },
         offers: {
           "@type": "Offer",
           price: "0",
           priceCurrency: "USD",
         },
-        description: study.tagline,
+        description: study.seoDescription,
       },
       {
         "@type": "VideoObject",
@@ -169,6 +183,21 @@ export function buildCaseStudyJsonLd(study: CaseStudy): Record<string, unknown> 
         creator: { "@id": PERSON_ID },
       }
     );
+  }
+
+  if (study.slug === "sortla") {
+    graph.push({
+      "@type": "VideoObject",
+      name: "Sortla (ECOdyssey) · Overhead CV Kiosk Feed & BeliefEngine Replay",
+      description:
+        "Live overhead iPad kiosk computer vision feed tracking organic, residual, multi-item detections, and AprilTag drawer gating as BeliefEngine resolves a flipping aluminum can.",
+      contentUrl: absoluteUrl("/videos/sortla-demo.mp4"),
+      thumbnailUrl: absoluteUrl("/images/sortla/demo-poster.webp"),
+      uploadDate: "2026-12-01",
+      duration: "PT26S",
+      encodingFormat: "video/mp4",
+      creator: { "@id": PERSON_ID },
+    });
   }
 
   return {
@@ -195,7 +224,7 @@ export function buildAboutJsonLd(): Record<string, unknown> {
         url: pageUrl,
         name: `About ${PROFILE.name}`,
         description:
-          "Egyptian software engineer studying Computer Science in Indonesia and shipping at Apple Developer Academy @ BINUS Bali.",
+          "Egyptian software engineer studying Computer Science in Indonesia and training at Apple Developer Academy @ BINUS Bali.",
         mainEntity: { "@id": PERSON_ID },
         inLanguage: "en",
       },
@@ -221,7 +250,7 @@ export function buildCvJsonLd(): Record<string, unknown> {
         url: pageUrl,
         name: `Curriculum Vitae · ${PROFILE.name}`,
         description:
-          "Curriculum Vitae for Mohamed Morad: Software Engineer across Cloudflare Workers, PostgreSQL, Swift 6 / iOS, applied AI, C#/.NET, and security.",
+          "Curriculum Vitae for Mohamed Morad: Software Engineer across Cloudflare Workers, PostgreSQL, Swift 6 / iOS, applied AI, and C#/.NET.",
         about: { "@id": PERSON_ID },
         inLanguage: "en",
       },

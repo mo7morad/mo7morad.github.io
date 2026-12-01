@@ -2,10 +2,12 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
+  Compass,
   Github,
   Globe,
   Play,
+  RotateCcw,
+  Scale,
   Smartphone,
 } from "lucide-react";
 import type { Metadata } from "next";
@@ -39,19 +41,18 @@ export async function generateMetadata({
   }
   const ogImage = getCaseStudyOgImage(study.slug);
   const canonicalPath = `/work/${study.slug}/`;
-  const title = `${study.title} · ${study.subtitle}`;
 
   return {
-    title,
-    description: study.tagline,
+    title: study.seoTitle,
+    description: study.seoDescription,
     keywords: [...study.stack, study.title, study.category, SITE_NAME],
     authors: [{ name: SITE_NAME, url: `${SITE_URL}/` }],
     alternates: {
       canonical: canonicalPath,
     },
     openGraph: {
-      title: `${title} · ${SITE_NAME}`,
-      description: study.tagline,
+      title: `${study.seoTitle} · ${SITE_NAME}`,
+      description: study.seoDescription,
       url: canonicalPath,
       type: "article",
       authors: [SITE_NAME],
@@ -65,8 +66,8 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} · ${SITE_NAME}`,
-      description: study.tagline,
+      title: `${study.seoTitle} · ${SITE_NAME}`,
+      description: study.seoDescription,
       images: [ogImage],
     },
   };
@@ -289,22 +290,40 @@ export default async function CaseStudyPage({
         </div>
       </section>
 
-      {/* Takeaways */}
+      {/* Trade-off, Retrospective & What's Next */}
       <section className="my-12 rounded-2xl border border-borderSubtle bg-elevatedSoft p-6">
         <p className="font-mono text-xs uppercase tracking-widest text-accent">
-          Engineering Takeaways
+          Trade-off, Retrospective &amp; What&apos;s Next
         </p>
-        <ul className="mt-4 space-y-2.5">
-          {study.takeaways.map((item) => (
-            <li key={item} className="flex items-start gap-2.5 text-sm text-inkPrimary">
-              <CheckCircle2
-                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400"
-                aria-hidden="true"
-              />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
+          <div className="rounded-xl border border-borderSubtle bg-surface p-4">
+            <p className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-inkMuted">
+              <Scale className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+              Key Trade-off
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-inkSecondary">
+              {study.tradeoffAndNext.tradeoff}
+            </p>
+          </div>
+          <div className="rounded-xl border border-borderSubtle bg-surface p-4">
+            <p className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-inkMuted">
+              <RotateCcw className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+              What I&apos;d Do Differently
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-inkSecondary">
+              {study.tradeoffAndNext.doDifferently}
+            </p>
+          </div>
+          <div className="rounded-xl border border-borderSubtle bg-surface p-4">
+            <p className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-inkMuted">
+              <Compass className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+              What&apos;s Next
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-inkSecondary">
+              {study.tradeoffAndNext.next}
+            </p>
+          </div>
+        </div>
       </section>
 
       {/* Adjacent Navigation */}

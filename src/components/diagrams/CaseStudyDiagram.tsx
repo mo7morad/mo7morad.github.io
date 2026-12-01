@@ -13,8 +13,8 @@ interface DiagramNode {
   title: string;
   subtitle: string;
   layer: string;
-  invariant: string;
-  failurePrevented: string;
+  designChoice: string;
+  guardrail: string;
   accent?: "blue" | "emerald" | "amber";
 }
 
@@ -43,12 +43,12 @@ const DIAGRAMS: Record<ProjectSlug, DiagramSpec> = {
         w: 164,
         h: 92,
         title: "SwiftUI 2.0 Client",
-        subtitle: "iOS 26 · WindowColors",
+        subtitle: "iOS 26 · Daylight & Dusk",
         layer: "Presentation & Client Contract",
-        invariant:
-          "RecommendationMapper strictly decodes Worker contracts across Daylight/Dusk tokens, 43 clay signifiers, Spotlight AppIntents, and on-device AFM helpers.",
-        failurePrevented:
-          "Eliminates silent JSON contract drift, contrast regressions (ContrastAuditTests), and opaque loading stalls during SSE trip generation.",
+        designChoice:
+          "Strictly decodes Worker JSON contracts across Daylight/Dusk color tokens, 43 clay signifiers, Spotlight AppIntents, and on-device Foundation Models helpers.",
+        guardrail:
+          "Contract tests catch JSON schema drift, automated WCAG audits guard contrast, and SSE milestones avoid opaque loading stalls.",
       },
       {
         id: "worker",
@@ -59,10 +59,10 @@ const DIAGRAMS: Record<ProjectSlug, DiagramSpec> = {
         title: "Cloudflare Worker",
         subtitle: "21 Routes · App Attest",
         layer: "Edge Compute & Auth Boundary",
-        invariant:
-          "Zero-framework table router verifying Apple App Attest sessions (sha256(keyId) rate limits), Turnstile cookies, and lazy elaboration (-51% upfront tokens).",
-        failurePrevented:
-          "Stops API spoofing and budget caps abuse while keeping client budgets strictly isolated from unit pricing.",
+        designChoice:
+          "Zero-framework table router verifying Apple App Attest sessions (hashed keyId rate limits), Turnstile cookies, and lazy backup-option elaboration (-51% upfront tokens).",
+        guardrail:
+          "Blocks API spoofing and caps daily spend; lazy elaboration resends the base prompt if a stub option is promoted inline.",
         accent: "blue",
       },
       {
@@ -74,9 +74,9 @@ const DIAGRAMS: Record<ProjectSlug, DiagramSpec> = {
         title: "Discovery & PCC",
         subtitle: "Cloud LLM + Apple PCC",
         layer: "Curation & Private Concierge",
-        invariant:
+        designChoice:
           "Cloud LLM inference picks destinations while Apple Private Cloud Compute answers 'Ask anything about <city>' strictly from grounded trip estimates.",
-        failurePrevented:
+        guardrail:
           "Stops hallucinated fares from ever reaching users and keeps follow-up trip questions unretained via Apple PCC.",
         accent: "amber",
       },
@@ -89,10 +89,10 @@ const DIAGRAMS: Record<ProjectSlug, DiagramSpec> = {
         title: "Supabase Postgres",
         subtitle: "31 Migrations · Ledger",
         layer: "Append-Only Price Provenance",
-        invariant:
-          "Enforces schema-level non-empty quote constraints across harvested observations (92.5% verified) plus /v1/trips/sync and /v1/watches state.",
-        failurePrevented:
-          "Database constraints reject untraceable or ungrounded cost imports before they ever reach production APIs.",
+        designChoice:
+          "Enforces schema-level non-empty quote constraints across harvested observations (92.5% verbatim quotes) plus trip sync and price watches.",
+        guardrail:
+          "Database check constraints reject empty quotes or unverified extraction methods before rows can land in production.",
         accent: "emerald",
       },
       {
@@ -103,11 +103,11 @@ const DIAGRAMS: Record<ProjectSlug, DiagramSpec> = {
         h: 92,
         title: "Cost Engine",
         subtitle: "1,280+ Tests · Vitest",
-        layer: "Invariant Pricing Pipeline",
-        invariant:
-          "Property-based sweeps ($500–$20,000 budgets) verify destination prices remain invariant and omit unverified categories ('estimates, never quotes').",
-        failurePrevented:
-          "Guarantees zero budget leakage into pricing math and drops estimates rather than fabricating missing quotes.",
+        layer: "Budget-Independent Pricing",
+        designChoice:
+          "Property-based sweeps ($500–$20,000 budgets) verify destination prices remain identical regardless of user budget and omit unverified categories.",
+        guardrail:
+          "Guarantees budget-independent unit pricing and drops missing categories rather than inventing numbers.",
         accent: "emerald",
       },
     ],
@@ -117,91 +117,6 @@ const DIAGRAMS: Record<ProjectSlug, DiagramSpec> = {
       { from: "worker", to: "postgres", label: "Query" },
       { from: "llm", to: "verifier", dashed: true, label: "City IDs" },
       { from: "postgres", to: "verifier", label: "Quotes" },
-    ],
-  },
-  sortla: {
-    caption:
-      "Hybrid on-device perception + log-only Private Cloud Compute judge architecture.",
-    nodes: [
-      {
-        id: "camera",
-        x: 18,
-        y: 92,
-        w: 156,
-        h: 92,
-        title: "Kiosk Camera",
-        subtitle: "448px Shared Crop",
-        layer: "Image Preprocessing",
-        invariant:
-          "Diagnostic and live kiosk flows share identical 448px 8-bit sRGB JPEG crop constants (~1.3s round-trip vs. 6–8s at 1,024px).",
-        failurePrevented:
-          "Resolves the ~81% latency mismatch and timeout straddling caused by oversized smoke-test crops.",
-      },
-      {
-        id: "yolo",
-        x: 256,
-        y: 92,
-        w: 156,
-        h: 92,
-        title: "Core ML YOLOv8",
-        subtitle: "On-Device Detector",
-        layer: "Edge Perception",
-        invariant:
-          "Runs real-time segmentation locally on iPadOS trained on actual Academy waste specimens with zero external egress.",
-        failurePrevented:
-          "Keeps kiosk responsiveness instant even when cloud judging is unavailable or gated off.",
-      },
-      {
-        id: "belief",
-        x: 494,
-        y: 92,
-        w: 166,
-        h: 92,
-        title: "BeliefEngine",
-        subtitle: "Confidence & Policy",
-        layer: "Decision & Trigger Policy",
-        invariant:
-          "Aggregates frame detections into stable sorting beliefs and triggers silent second-opinions only when residual uncertainty spikes.",
-        failurePrevented:
-          "Prevents single-frame flicker and isolates uncertain cases instead of over-calling cloud models.",
-        accent: "blue",
-      },
-      {
-        id: "afm",
-        x: 754,
-        y: 18,
-        w: 206,
-        h: 86,
-        title: "On-Device AFM",
-        subtitle: "38.5% Policy Accuracy",
-        layer: "Local Reasoning Baseline",
-        invariant:
-          "Benchmarked head-to-head in BinDecisionBakeOffTests across object, material, and Bali local sorting rules.",
-        failurePrevented:
-          "Empirical testing revealed small on-device models collapsed on regional contamination nuances before production rollout.",
-        accent: "amber",
-      },
-      {
-        id: "pcc",
-        x: 754,
-        y: 164,
-        w: 206,
-        h: 90,
-        title: "PCCJudge Arbiter",
-        subtitle: "100% Policy · Log-Only",
-        layer: "Private Cloud Compute",
-        invariant:
-          "Protected by PCCVisionGate (default OFF during OS beta drift); records auditable JSON verdicts with zero invented answers.",
-        failurePrevented:
-          "Avoids uncatchable beta Mach traps (EXC_BAD_ACCESS) and preserves clean ground-truth audit datasets.",
-        accent: "emerald",
-      },
-    ],
-    edges: [
-      { from: "camera", to: "yolo", label: "448px Crop" },
-      { from: "yolo", to: "belief", label: "Masks" },
-      { from: "belief", to: "afm", dashed: true, label: "Bake-Off" },
-      { from: "belief", to: "pcc", label: "Uncertain" },
     ],
   },
   digitale: {
@@ -217,10 +132,10 @@ const DIAGRAMS: Record<ProjectSlug, DiagramSpec> = {
         title: "SwiftUI Views",
         subtitle: "iPad Landscape-First",
         layer: "Swift 6.4 @MainActor",
-        invariant:
-          "Guides parent & child through bundled JSON stories, quizzes, sorting games, and VoiceOver-accessible controls with zero 3rd-party SDKs.",
-        failurePrevented:
-          "Removes data races via strict actor isolation and keeps children's apps free from ad/tracking dependencies.",
+        designChoice:
+          "Guides parent and child through bundled JSON stories, quizzes, sorting games, and VoiceOver-accessible controls with zero third-party SDKs.",
+        guardrail:
+          "Eliminates data races via strict actor isolation and keeps a children's app free of ad or tracking dependencies.",
       },
       {
         id: "seal",
@@ -229,12 +144,12 @@ const DIAGRAMS: Record<ProjectSlug, DiagramSpec> = {
         w: 170,
         h: 92,
         title: "Sealing Engine",
-        subtitle: "Vision · Thumbs · Ink",
+        subtitle: "Vision + Core ML · Thumbs · Ink",
         layer: "Interactive Commitment",
-        invariant:
-          "Enforces real dual commitment: Apple Vision adult+child verification, simultaneous two-thumb progress, or dual signature boxes.",
-        failurePrevented:
-          "Prevents accidental one-sided deal sealing without both parent and child present.",
+        designChoice:
+          "Pairs Vision face detection (2 faces) with a custom 6.7 KB FairFace Core ML classifier (0.8 confidence bar), alongside dual-thumb hold and dual signature pads.",
+        guardrail:
+          "Runs 100% on-device; 0.8 threshold keeps false seals low (3.8% children, 5.5% adults) at the cost of higher retakes on darker-skinned adults.",
         accent: "blue",
       },
       {
@@ -246,10 +161,10 @@ const DIAGRAMS: Record<ProjectSlug, DiagramSpec> = {
         title: "SwiftData Store",
         subtitle: "v0 -> v1 Migration",
         layer: "Local Persistence Boundary",
-        invariant:
-          "Verified via SchemaTests & FamilyStoreTests: unversioned stores migrate cleanly to v1 and failed saves leave zero orphan state.",
-        failurePrevented:
-          "Stops app-launch crashes on schema upgrades and eliminates duplicate/partial deal records on save failure.",
+        designChoice:
+          "Automated Swift Testing migration and rollback suites verify unversioned stores migrate cleanly to v1 and failed saves leave zero orphan state.",
+        guardrail:
+          "Prevents launch crashes on schema evolution and stops partial deal records on failed writes.",
         accent: "emerald",
       },
       {
@@ -261,9 +176,9 @@ const DIAGRAMS: Record<ProjectSlug, DiagramSpec> = {
         title: "Private CloudKit",
         subtitle: "Sync + KVS Settings",
         layer: "Family iCloud Sync",
-        invariant:
-          "Watches sync state from launch, preserves downloaded records across transient outages, and syncs settings via iCloud KVS.",
-        failurePrevented:
+        designChoice:
+          "Watches sync state from launch, preserves downloaded records across transient outages, and syncs settings via iCloud key-value storage.",
+        guardrail:
           "Keeps family deals reliable across offline transitions without wiping UI download progress.",
         accent: "emerald",
       },
@@ -276,10 +191,10 @@ const DIAGRAMS: Record<ProjectSlug, DiagramSpec> = {
         title: "Local Fallback & CI",
         subtitle: "check.sh · Guardrails",
         layer: "Build & Release Safety",
-        invariant:
-          "Falls back gracefully to local-only storage without entitlements; CI & check.sh reject personal DEVELOPMENT_TEAM overrides.",
-        failurePrevented:
-          "Unblocks developer builds without paid team profiles and prevents signing regressions on shared PRs.",
+        designChoice:
+          "Falls back gracefully to local-only storage without iCloud entitlements; pre-merge CI rejects personal signing overrides.",
+        guardrail:
+          "Unblocks local builds without paid team profiles and prevents signing regressions in a 6-developer repo.",
         accent: "amber",
       },
     ],
@@ -290,143 +205,89 @@ const DIAGRAMS: Record<ProjectSlug, DiagramSpec> = {
       { from: "store", to: "ci", dashed: true, label: "Fallback" },
     ],
   },
-  "security-assessment": {
+  sortla: {
     caption:
-      "Read-only black-box trust-boundary map across ingress, authentication, API serialization, and verified remediation.",
+      "Hybrid on-device perception + log-only Private Cloud Compute judge architecture.",
     nodes: [
       {
-        id: "surface",
-        x: 20,
+        id: "camera",
+        x: 18,
         y: 92,
-        w: 170,
+        w: 156,
         h: 92,
-        title: "External Surface",
-        subtitle: "JS Bundle · DNS · CSP",
-        layer: "Public Reconnaissance",
-        invariant:
-          "Inspected public client bundles, permissive CSP headers, browser JWT storage, and incomplete SPF/DMARC domain authentication.",
-        failurePrevented:
-          "Surfaces leaked role maps, portal routes, and spoofing risks without running intrusive scanners.",
+        title: "Kiosk Camera",
+        subtitle: "448px Shared Crop",
+        layer: "Image Preprocessing",
+        designChoice:
+          "Diagnostic and live pipelines share identical 448px 8-bit sRGB JPEG crop constants (~1.3s diagnostic PCC round-trip vs. 6–8s at 1,024px).",
+        guardrail:
+          "Eliminates the ~80% diagnostic round-trip slowdown and near-10s timeouts caused by oversized test crops.",
       },
       {
-        id: "nginx",
-        x: 280,
+        id: "yolo",
+        x: 256,
         y: 92,
-        w: 170,
+        w: 156,
         h: 92,
-        title: "NGINX Edge",
-        subtitle: "IP-Keyed limit_req",
-        layer: "Ingress & Rate-Limiting",
-        invariant:
-          "Identified IP-only login throttling alongside unthrottled phone-lookup & password-reset endpoints leaking user registration status.",
-        failurePrevented:
-          "Pinpointed distributed stuffing bypasses and false-positive lockouts affecting shared mobile CGNAT subscribers.",
+        title: "Core ML YOLOv8",
+        subtitle: "On-Device Detector",
+        layer: "Edge Perception",
+        designChoice:
+          "Runs real-time segmentation locally on iPadOS trained by teammates on Academy waste captures with zero external egress.",
+        guardrail:
+          "Keeps kiosk responsiveness instant even when cloud judging is unavailable or gated off.",
+      },
+      {
+        id: "belief",
+        x: 494,
+        y: 92,
+        w: 166,
+        h: 92,
+        title: "BeliefEngine",
+        subtitle: "Recency & Lid Gates",
+        layer: "Decision & Trigger Policy",
+        designChoice:
+          "Aggregates frame detections with recency weighting, enforces fail-closed AprilTag lid gating, and triggers silent second-opinions on uncertain items.",
+        guardrail:
+          "Stops single-frame flicker on boundary items, while trading off sensitivity to 3-second hand occlusions documented in replay tests.",
+        accent: "blue",
+      },
+      {
+        id: "afm",
+        x: 754,
+        y: 18,
+        w: 206,
+        h: 86,
+        title: "On-Device AFM",
+        subtitle: "5/13 Policy (n=13)",
+        layer: "Local Reasoning Baseline",
+        designChoice:
+          "Compared head-to-head across 13 real waste photos on object (61.5%), material (46.2%), and Bali sorting policy (38.5%).",
+        guardrail:
+          "Empirical testing proved small on-device models failed regional contamination rules before shipping to users.",
         accent: "amber",
       },
       {
-        id: "api",
-        x: 540,
-        y: 92,
-        w: 170,
-        h: 92,
-        title: "REST API Surface",
-        subtitle: "BOLA · Session DTOs",
-        layer: "Authorization & Serialization",
-        invariant:
-          "Audited authenticated responses on a self-held account: flagged student/parent PII leakage and displayed vs. recorded rate mismatches.",
-        failurePrevented:
-          "Demonstrated real over-fetching exposures using zero production writes or unauthorized modifications.",
-        accent: "blue",
-      },
-      {
-        id: "retest",
-        x: 800,
-        y: 92,
-        w: 164,
-        h: 92,
-        title: "20-Item Retest",
-        subtitle: "Disclosed & Verified",
-        layer: "Responsible Disclosure",
-        invariant:
-          "Delivered severity-ranked CVSS evidence separating proven exposures from unverified vectors; retest verified field removal.",
-        failurePrevented:
-          "Confirmed exposed email, meeting-link, and rate fields were stripped from public API responses post-fix.",
+        id: "pcc",
+        x: 754,
+        y: 164,
+        w: 206,
+        h: 90,
+        title: "PCCJudge Arbiter",
+        subtitle: "13/13 Policy · Log-Only",
+        layer: "Private Cloud Compute",
+        designChoice:
+          "Protected by an opt-in vision feature gate (default OFF during OS beta drift); logs auditable JSON verdicts and 448px crops for retraining.",
+        guardrail:
+          "Forbids fabricated answers on timeouts and avoids uncatchable beta Mach traps on attachment calls.",
         accent: "emerald",
       },
     ],
     edges: [
-      { from: "surface", to: "nginx", label: "Read-Only" },
-      { from: "nginx", to: "api", label: "Auth & Roles" },
-      { from: "api", to: "retest", label: "Fix & Retest" },
-    ],
-  },
-  "backend-foundations": {
-    caption:
-      "21-month progression from C++ memory & custom DS&A into strict 3-tier C#/.NET + parameterized SQL Server architecture.",
-    nodes: [
-      {
-        id: "cpp",
-        x: 20,
-        y: 92,
-        w: 170,
-        h: 92,
-        title: "C++ & Custom DS&A",
-        subtitle: "1,329 Problems Solved",
-        layer: "21-Month Foundation",
-        invariant:
-          "Implemented linked lists, dynamic arrays, stacks, queues, hash maps, trees, graphs, heaps, and bitwise permissions from scratch.",
-        failurePrevented:
-          "Builds intuitive mastery over memory, algorithmic complexity, and file persistence before reaching for ORMs.",
-      },
-      {
-        id: "pl",
-        x: 280,
-        y: 92,
-        w: 170,
-        h: 92,
-        title: "Presentation Layer",
-        subtitle: "45 WinForms · 0 SQL",
-        layer: "DVLD Tier 1 (UI)",
-        invariant:
-          "Manages driver, application, and test workflows across 45 forms with zero direct database references or inline SQL strings.",
-        failurePrevented:
-          "Prevents UI convenience coupling from leaking data credentials or business invariants into form code-behind.",
-      },
-      {
-        id: "bll",
-        x: 540,
-        y: 92,
-        w: 170,
-        h: 92,
-        title: "Business Layer",
-        subtitle: "Rules · RBAC · State",
-        layer: "DVLD Tier 2 (Domain)",
-        invariant:
-          "Enforces Vision -> Written -> Street test locks, duplicate license checks, detainment/release rules, and fee computation.",
-        failurePrevented:
-          "Centralizes domain invariants so multiple application forms share identical validation and state transitions.",
-        accent: "blue",
-      },
-      {
-        id: "dal",
-        x: 800,
-        y: 92,
-        w: 164,
-        h: 92,
-        title: "Data Access + SQL",
-        subtitle: "92 Sites · 222 Params",
-        layer: "DVLD Tier 3 (ADO.NET)",
-        invariant:
-          "Executes parameterized async ADO.NET queries across normalized SQL Server tables with zero string-concatenated SQL.",
-        failurePrevented:
-          "Eliminates SQL injection surfaces and isolates relational schema evolution behind clean repository methods.",
-        accent: "emerald",
-      },
-    ],
-    edges: [
-      { from: "cpp", to: "pl", dashed: true, label: "25 Courses" },
-      { from: "pl", to: "bll", label: "Typed Models" },
-      { from: "bll", to: "dal", label: "Async Calls" },
+      { from: "camera", to: "yolo", label: "448px Crop" },
+      { from: "yolo", to: "belief", label: "Masks" },
+      { from: "belief", to: "afm", dashed: true, label: "n=13 Eval" },
+      { from: "belief", to: "pcc", label: "Uncertain" },
     ],
   },
 };
@@ -634,7 +495,7 @@ export function CaseStudyDiagram({ slug }: { slug: ProjectSlug }) {
             );
           })}
 
-          {/* Layer 3: Edge Labels (drawn last inside wide gaps so nothing clips) */}
+          {/* Layer 3: Edge Labels */}
           {computedEdges.map(({ edge, highlighted, midX, midY }) => {
             if (!edge.label) return null;
             const pillW = Math.max(58, Math.round(edge.label.length * 6.1 + 14));
@@ -706,19 +567,19 @@ export function CaseStudyDiagram({ slug }: { slug: ProjectSlug }) {
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div className="rounded-lg border border-borderSubtle bg-surface p-3.5">
               <p className="font-mono text-xs uppercase tracking-wider text-accent">
-                Engineering Invariant
+                Design Choice
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-inkSecondary [text-wrap:pretty]">
-                {activeNode.invariant}
+                {activeNode.designChoice}
               </p>
             </div>
             <div className="rounded-lg border border-borderSubtle bg-surface p-3.5">
               <p className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                Failure Mode Prevented
+                Guardrail &amp; Trade-off
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-inkSecondary [text-wrap:pretty]">
-                {activeNode.failurePrevented}
+                {activeNode.guardrail}
               </p>
             </div>
           </div>

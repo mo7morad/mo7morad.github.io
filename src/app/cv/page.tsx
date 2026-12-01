@@ -11,14 +11,14 @@ import { buildCvJsonLd } from "@/lib/structured-data";
 export const metadata: Metadata = {
   title: "Curriculum Vitae",
   description:
-    "Curriculum Vitae for Mohamed Morad: Software Engineer across Cloudflare Workers, PostgreSQL, Swift 6 / iOS, applied AI, C#/.NET, and security. Open to relocation & remote.",
+    "Curriculum Vitae for Mohamed Morad: backend and iOS software engineer (Cloudflare Workers, PostgreSQL, Swift 6, C#/.NET). Available Dec 2026+.",
   alternates: {
     canonical: "/cv/",
   },
   openGraph: {
     title: "Curriculum Vitae · Mohamed Morad",
     description:
-      "Structured CV and downloadable PDF for Mohamed Morad, covering backend architecture, native Apple platforms, applied AI, and security auditing.",
+      "Structured CV and downloadable PDF for Mohamed Morad, covering backend architecture, native Apple platforms, applied AI, and C#/.NET.",
     url: "/cv/",
     type: "profile",
     images: [
@@ -75,10 +75,12 @@ export default function CvPage() {
               {PROFILE.name}
             </h1>
             <p className="font-mono text-xs uppercase tracking-wider text-accent">
-              {PROFILE.location} · {PROFILE.availability}
+              {PROFILE.location} ({PROFILE.timezone}) · {PROFILE.languages}
             </p>
           </div>
-          <p className="mt-1 text-base font-medium text-inkSecondary">{PROFILE.title}</p>
+          <p className="mt-1 text-base font-medium text-inkSecondary">
+            {PROFILE.title} · {PROFILE.availability}
+          </p>
 
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-inkSecondary">
             <a
@@ -91,7 +93,7 @@ export default function CvPage() {
             <a
               href={PROFILE.github}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded px-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <Github className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
@@ -100,7 +102,7 @@ export default function CvPage() {
             <a
               href={PROFILE.linkedin}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded px-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <Linkedin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
@@ -115,12 +117,12 @@ export default function CvPage() {
             Professional Summary
           </h2>
           <p className="text-sm leading-relaxed text-inkSecondary sm:text-base">
-            Backend-focused software engineer and Apple Developer Academy @ BINUS Bali fellow
-            with hands-on experience building edge services, relational data pipelines,
-            C#/.NET systems, and C++ foundations. Sole builder of Trippé (live App Store
-            travel platform backed by Cloudflare Workers and PostgreSQL), contributor to
-            Sortla&apos;s edge-AI decision system and Digitale&apos;s CloudKit persistence layer,
-            and author of an evidence-led independent security assessment.
+            Backend-focused software engineer and Apple Developer Academy @ BINUS Bali learner
+            (Cohort 2026) with hands-on experience building edge services, relational data
+            pipelines, C#/.NET systems, and C++ foundations. Sole builder of Trippé (live App Store
+            travel platform backed by Cloudflare Workers and PostgreSQL), owner of Sortla&apos;s
+            decision engine and PCC benchmarks, contributor to Digitale&apos;s CloudKit persistence
+            layer, and author of a 3-tier C#/.NET + SQL Server licensing system.
           </p>
         </section>
 
@@ -190,9 +192,9 @@ export default function CvPage() {
         {/* Additional Applied Work */}
         <section className="mt-8 space-y-3">
           <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
-            Additional Applied Work & Infrastructure
+            Additional Applied Work &amp; Foundations
           </h2>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2">
             {LAB_PROJECTS.map((item) => (
               <div
                 key={item.id}
@@ -208,7 +210,7 @@ export default function CvPage() {
         {/* Experience */}
         <section className="mt-8 space-y-4">
           <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
-            Experience & Leadership
+            Experience &amp; Leadership
           </h2>
           {PROFILE.experience.map((exp) => (
             <div key={exp.organization} className="space-y-1.5">
@@ -238,7 +240,7 @@ export default function CvPage() {
         {/* Education & Honors */}
         <section className="mt-8 space-y-3 border-t border-borderSubtle pt-6">
           <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
-            Education & Recognition
+            Education &amp; Recognition
           </h2>
           {PROFILE.education.map((edu) => (
             <div key={edu.institution} className="space-y-1">
@@ -257,8 +259,16 @@ export default function CvPage() {
           <p className="pt-1 text-sm text-inkSecondary">
             <strong className="text-inkPrimary">Recognition:</strong> UII Informatics Expo 2025:
             2nd Place, Web Development (2024 Finalist) · Gold Prize, Passage to ASEAN (2025) ·
-            McKinsey Forward Fellow (2026) · 25 course certificates &amp; 1,329 algorithmic
-            problems solved.
+            McKinsey Forward Program (2026) ·{" "}
+            <a
+              href={PROFILE.certificatesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent hover:underline"
+            >
+              25 course certificates
+            </a>{" "}
+            &amp; 1,329 algorithmic problems solved.
           </p>
         </section>
       </div>

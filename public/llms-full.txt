@@ -1,17 +1,17 @@
 # Mohamed Morad · Full Engineering Dossier
 
 - Canonical URL: https://moemorad.vercel.app/
-- Role: Software Engineer (Backend, Full-Product, Native Apple Platforms, Applied AI, Application Security)
-- Current Location: Bali, Indonesia (Origin: Cairo, Egypt)
-- Availability: Open to remote software engineering roles and international relocation (UII Informatics degree completes Aug 2027; Apple Developer Academy @ BINUS Bali ends Dec 2026)
+- Role: Software Engineer (Backend, Full-Product, Native Apple Platforms, Applied AI)
+- Current Location: Bali, Indonesia (UTC+8) · Origin: Cairo, Egypt
+- Languages: Arabic (Native), English (Fluent)
+- Availability: Seeking backend or full-product software engineering internships or junior full-time roles starting Dec 2026 (remote or international relocation; B.Sc. Informatics completes Aug 2027; Apple Developer Academy @ BINUS Bali ends Dec 2026)
 - Email: moe.morad@icloud.com
 - GitHub: https://github.com/mo7morad
 - LinkedIn: https://www.linkedin.com/in/momorad/
-- Languages: Arabic (Native), English (Fluent)
 
 ## Summary
 
-Backend-grounded software engineer who ships the whole product, from SQL schemas and edge APIs to native Apple apps and applied AI. Before shipping a single app, Mohamed spent 21 months sequentially working through C++, hand-built data structures, 1,329 algorithmic problems, SQL Server, and C#/.NET (25 courses, 18 working projects). At Apple Developer Academy @ BINUS Bali (selected 1 of 220 from 5,000+ applicants; first Egyptian participant in the Bali cohort), he shipped Trippé solo to the App Store, co-built the Sortla edge-AI waste-sorting kiosk, and hardened Digitale's SwiftData + CloudKit persistence layer.
+Backend-grounded software engineer who ships the whole product, from SQL schemas and edge APIs to native Apple apps and applied AI. Before shipping a single app, Mohamed spent 21 months sequentially working through C++, hand-built data structures, 1,329 algorithmic problems, SQL Server, and C#/.NET (25 courses, 18 working projects). At Apple Developer Academy @ BINUS Bali (Cohort 2026 learner; selected 1 of 220 from 5,000+ applicants; first Egyptian participant in the Bali cohort), he shipped Trippé solo to the App Store, owned Sortla's decision engine and PCC benchmarks, and hardened Digitale's SwiftData + CloudKit persistence layer.
 
 ---
 
@@ -20,86 +20,63 @@ Backend-grounded software engineer who ships the whole product, from SQL schemas
 - **Backend, APIs & Data:** TypeScript, Cloudflare Workers, App Attest & WebCrypto, PostgreSQL / Supabase, C# / .NET, ASP.NET Core, SQL Server, ADO.NET, REST & SSE, OpenAPI
 - **Apple Platforms & Native:** Swift 6.4, SwiftUI, SwiftData, CloudKit, Core ML, Apple Vision, Swift Testing, iOS & iPadOS
 - **Systems & Applied AI:** C++, Python, Apple Foundation Models, Private Cloud Compute, YOLOv8, Claude Vision API, Debian Linux, NGINX & DNS
-- **Reliability & Security:** Property-Based Testing, Vitest, Data Provenance, Black-Box API Auditing, BOLA & Auth Review, Threat Modeling, CI Guardrails, Git & Linux SSH
+- **Reliability & Security:** App Attest & Turnstile, PostgreSQL RLS, Rate Limiting & Auth, CI Guardrails, Property-Based Testing, Vitest, Data Provenance, Git & Linux SSH
 
 ---
 
 ## Selected Engineering Case Studies
 
-### 01. Trippé · Travel Recommendation Engine, Provenance Ledger & 'The Window' iOS 2.0
+### 01. Trippé · Source-Verified Travel Engine & 'The Window' iOS 2.0
 - URL: https://moemorad.vercel.app/work/trippe/
 - App Store: https://apps.apple.com/app/id6766072256
 - Website: https://trippe.tech
 - Category: Backend · Edge Compute · Shipped iOS 2.0
 - Role: Solo Builder (Architecture, Backend, Pricing Engine & iOS)
 - Key Metrics:
-  - Live iOS 2.0 release on the App Store (free, no ads)
-  - Lifted verified source-backed price coverage from 9.3% to 92.5% across 2,539 audited rows
-  - ~51% reduction in upfront AI completion tokens (3,220 to 1,588 tokens) via lazy alternative elaboration
-  - 1,280+ backend Vitest checks (including $500–$20,000 property-based budget sweeps proving zero unit-price leakage) and 117 Swift test suites
+  - Live iOS 2.0 release on the App Store (free, no ads; Aug 2026 baseline: 43 30-day active devices, 33% save rate)
+  - Audited 2,539 legacy price rows (9.3% held a verbatim source quote) and added PostgreSQL constraints raising newly harvested observations to 92.5% verbatim quotes (remaining 7.5% are midpoints of quoted ranges)
+  - 51% reduction in median upfront completion tokens (3,220 to 1,588) and 25% lower median LLM time (31.1s to 23.4s) across 5 paired test trips via lazy runner-up elaboration
+  - 1,280+ backend Vitest checks (including $500–$20,000 property-based budget sweeps proving budget-independent unit pricing) and 117 Swift test suites
 - Architecture Highlights:
-  - Zero-framework Cloudflare Worker (`trippy-proxy`) with 21 routed endpoints and 31 Supabase/PostgreSQL migrations enforcing non-empty source quotes.
-  - 3-tier edge security boundary: Apple App Attest (`X-Trippy-Session`, `sha256(keyId)` native rate limits), Turnstile sessions, and fallback daily safety caps.
-  - Hybrid private intelligence: Apple Private Cloud Compute (`TripGrounding` + `GeneratedContentGuard`) for grounded trip Q&A, plus on-device Apple Foundation Models for helper copy.
-  - SwiftUI 2.0 ('The Window'): Daylight (#F6F0E9) & Dusk (#17130F) rooms, 43 custom 3D clay signifiers, synchronized haptics + 25-cue soundscape, Spotlight/Siri AppIntents, SwiftData sync, and automated WCAG ContrastAuditTests.
+  - Zero-framework Cloudflare Worker (`trippy-proxy`) with 21 routes and 31 Supabase/PostgreSQL migrations enforcing non-empty `source_quote` checks.
+  - 3-tier edge auth gate: Apple App Attest (`X-Trippy-Session`, `sha256(keyId)` native rate limits), Turnstile sessions, and daily spend caps.
+  - Hybrid private intelligence: Apple Private Cloud Compute for grounded trip Q&A, plus on-device Apple Foundation Models for helper copy.
+  - SwiftUI 2.0 ('The Window'): Daylight (#F6F0E9) & Dusk (#17130F) tokens, 43 custom 3D clay signifiers, synchronized haptics + 25-cue soundscape respecting the silent switch, Spotlight/Siri AppIntents, SwiftData sync, and automated WCAG contrast tests.
 
 ### 02. Digitale · Family Digital-Habit Deal App (Swift 6.4 & CloudKit)
 - URL: https://moemorad.vercel.app/work/digitale/
 - Website: https://digitaleapp.vercel.app
 - Video Demo: https://moemorad.vercel.app/videos/digitale-stories.mp4
 - Category: iPadOS / iOS · Persistence · Sync Hardening (6-person team, Oct – Nov 2026)
-- Role: Backend/Persistence, CloudKit Sync, CI Guardrails & Sealing Polish
+- Role: Persistence, CloudKit Sync, CI Guardrails & Sealing Polish
 - Key Metrics:
   - Swift 6.4 strict concurrency (`@MainActor` isolation) with zero third-party SDKs
-  - Verified `v0 -> v1` SwiftData schema migrations via automated `SchemaTests`, `FamilyStoreTests`, and `StoreTests`
-  - 3 interactive sealing modes: Apple Vision adult+child photo verification, simultaneous dual-thumb hold, and dual signature pads
+  - Verified `v0 -> v1` SwiftData schema migrations and atomic save rollback via Swift Testing suites
+  - 3 interactive sealing modes: Vision face detection + custom 6.7 KB FairFace Core ML classifier (0.8 confidence threshold, 100% on-device), simultaneous dual-thumb hold, and dual signature pads
 - Architecture Highlights:
   - Hardened CloudKit + `NSUbiquitousKeyValueStore` sync from launch with graceful local-only fallback when entitlements or network are absent.
-  - Added `scripts/check.sh` and GitHub Actions CI guardrails blocking accidental personal `DEVELOPMENT_TEAM` signing diffs in `project.pbxproj`.
+  - Added pre-merge CI guardrails blocking accidental personal signing diffs in `project.pbxproj`.
   - Audited VoiceOver accessibility, Dynamic Type scaling, and balanced narration/SFX audio across stories and check-ins.
 
 ### 03. Sortla (ECOdyssey) · Edge-AI Waste-Sorting Kiosk & Hybrid Cloud Judge
 - URL: https://moemorad.vercel.app/work/sortla/
 - GitHub: https://github.com/JavohirMX/waste-sort
 - Website: https://sortla-org.github.io/Sortla-Website/
+- Video Demo: https://moemorad.vercel.app/videos/sortla-demo.mp4
 - Category: Applied AI · Systems Benchmarking · iPadOS (5-person team, 2026)
-- Role: Decision Engine, Cloud Judge & Empirical Benchmark Owner
+- Role: Decision Engine, Cloud Judge & Benchmark Author
 - Key Metrics:
-  - ~81% latency reduction: 6–8s down to ~1.3s after unifying a 1,024px vs. 448px preprocessing crop mismatch
-  - 38.5% (on-device Apple Foundation Models) vs. 100% (Private Cloud Compute Judge) Bali sorting policy accuracy in `BinDecisionBakeOffTests`
+  - ~80% faster diagnostic PCC round-trip: 6–8s down to ~1.3s after aligning the diagnostic screen's 1,024px crop with the live 448px crop
+  - 5/13 (38.5%) on-device Apple Foundation Models vs. 13/13 (100%) Private Cloud Compute Judge on Bali sorting policy across 13 real waste captures (AFM scored 61.5% object, 46.2% material, 38.5% policy)
 - Architecture Highlights:
-  - Paired on-device Core ML YOLOv8 segmentation with a multi-frame `BeliefEngine` and log-only `PCCJudge` second-opinion arbiter.
-  - Bisected an uncatchable OS beta Mach trap (`EXC_BAD_ACCESS`) inside FoundationModels vision attachment construction and isolated it behind `PCCVisionGate` (default OFF).
-
-### 04. Independent Security Assessment · External Review of a Production EdTech Platform
-- URL: https://moemorad.vercel.app/work/security-assessment/
-- Category: Application Security · API Trust Boundaries · Responsible Disclosure (Solo, Oct – Nov 2026)
-- Key Metrics:
-  - 20 severity-ranked findings (4 High, 8 Medium, 8 Low/Hardening)
-  - 0 production writes (100% read-only external assessment on public surfaces + one self-held account)
-  - Verified remediation via post-disclosure retesting
-- Findings Summary:
-  - Identified IP-only NGINX `limit_req` login throttling vulnerable to distributed stuffing while falsely locking shared CGNAT mobile users.
-  - Flagged unthrottled account-check/password-reset enumeration leaks, BOLA/over-fetched PII in authenticated session/earnings DTOs, UI vs. payout rate discrepancies, and public directory leaks of emails, meeting links, and hourly rates.
-  - Follow-up retest confirmed sensitive fields were stripped from public API responses.
-
-### 05. DVLD & Backend Fundamentals · 3-Tier Licensing System & 21-Month Systems Foundation
-- URL: https://moemorad.vercel.app/work/backend-foundations/
-- GitHub: https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap
-- Video Walkthrough: https://www.youtube.com/watch?v=h2-xbE6Wk3k
-- Category: C# / .NET · SQL Server · C++ & DS&A (Solo, 2024 – Feb 2026)
-- Key Metrics:
-  - 45 WinForms UI views with 0 SQL in Presentation or Business Logic layers
-  - 92 async ADO.NET query sites with 222 parameterized SQL bindings
-  - 1,329 algorithmic problems solved across 25 courses and 18 working projects
-- Architecture Highlights:
-  - Hand-wrote core C++ data structures (linked lists, dynamic arrays, stacks, queues, hash maps, trees, graphs, heaps) and console banking/ATM systems before adopting higher-level frameworks.
-  - Enforced strict 3-tier isolation in DVLD (`DVLD` UI, `DVLD_Buisness`, `DVLD_DataAccess`) over normalized SQL Server tables.
+  - Owned the multi-frame `BeliefEngine`, fail-closed AprilTag lid gating, log-only `PCCJudge` second-opinion arbiter/exporter, and deterministic multi-frame replay harness.
+  - Enforced zero fabricated fallback answers on timeouts and isolated an OS beta Mach trap (`EXC_BAD_ACCESS`) behind an opt-in vision feature gate defaulting OFF.
 
 ---
 
-## Engineering Lab & Infrastructure
+## Engineering Lab & Foundations
 
+- **DVLD · 3-Tier C#/.NET & SQL Server** (2024 – Feb 2026): Capstone of a 21-month C++, hand-built data structures, SQL, and C#/.NET roadmap (25 courses, 18 projects, 1,329 algorithmic problems). 45 WinForms views with 0 SQL in UI or business logic and 92 async parameterized ADO.NET query sites (222 bound parameters); includes an inline workflow speed-run demo alongside the normalized SQL Server ER schema. Repo: https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap | Certificates: https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap/tree/main/Fundamentals/Certificates | Walkthrough: https://www.youtube.com/watch?v=h2-xbE6Wk3k
 - **Numo · Multimodal Nutrition Tracker** (2026): Modular SwiftUI nutrition tracker integrating Claude Vision API with strictly typed macro decoding and fast manual correction UX. Repo: https://github.com/mo7morad/Ch03---Gym-Nutrition
 - **PCC Tester · AFM & Private Cloud Compute Probe** (2026): Dual Python CLI (`pcc check`, `pcc compare`, `pcc context-probe`) and SwiftUI/SwiftPM diagnostic harness probing Apple Foundation Models and Private Cloud Compute timeouts, capabilities, and context limits.
 - **Headless Debian Homelab** (Ongoing): Closed-lid laptop running headless Debian Linux over SSH with NGINX reverse proxy, Pi-hole DNS sinkhole, Immich photo backup, and n8n automations.
@@ -108,7 +85,7 @@ Backend-grounded software engineer who ships the whole product, from SQL schemas
 
 ## Experience, Education & Recognition
 
-- **Apple Developer Academy @ BINUS (Bali, Indonesia):** Software Engineering & Applied AI Fellow (Mar 2026 – Dec 2026). Selected 1 of 220 from 5,000+ applicants; first Egyptian participant in the Bali cohort.
+- **Apple Developer Academy @ BINUS (Bali, Indonesia):** Learner, Cohort 2026 (Mar 2026 – Dec 2026). Selected 1 of 220 from 5,000+ applicants; first Egyptian participant in the Bali cohort.
 - **Passage to ASEAN (P2A) Hybrid Mobility Challenge:** Team Leader & Gold Prize Winner (Mar 2025 – May 2025). Led an 8-member multinational team (Indonesia, Vietnam, Philippines) to 1st Place among 17 international university teams.
 - **Universitas Islam Indonesia (UII, Yogyakarta, Indonesia):** B.Sc. in Informatics (Computer Science), International Program (Aug 2023 – Aug 2027 Expected), GPA: 3.85 / 4.00, 100% Fully Funded Overseas International Merit Scholarship.
-- **Honors:** Gold Prize (1st Place) Passage to ASEAN (2025); 2nd Place UII Informatics Expo Web Development (2025, 2024 Finalist); McKinsey Forward Fellow (2026); 21-Month Self-Directed Engineering Roadmap (25 certificates, 18 projects, 1,329 problems solved).
+- **Honors:** Gold Prize (1st Place) Passage to ASEAN (2025); 2nd Place UII Informatics Expo Web Development (2025, 2024 Finalist); McKinsey Forward Program (2026); 21-Month Self-Directed Engineering Roadmap (25 certificates, 18 projects, 1,329 problems solved).

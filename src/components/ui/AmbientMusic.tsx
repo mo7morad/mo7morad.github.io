@@ -1,57 +1,22 @@
 "use client";
 
-import { Volume2, VolumeX } from "lucide-react";
+import { Volume2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const MUTE_STORAGE_KEY = "portfolio-music-muted";
 const TARGET_VOLUME = 0.28;
 const FADE_INTERVAL_MS = 25;
 
-type MusicStatus = "playing" | "armed" | "muted";
-
-function readStoredMuted(): boolean {
-  try {
-    return localStorage.getItem(MUTE_STORAGE_KEY) === "true";
-  } catch {
-    return false;
-  }
-}
-
-function writeStoredMuted(muted: boolean) {
-  try {
-    localStorage.setItem(MUTE_STORAGE_KEY, muted ? "true" : "false");
-  } catch {
-    // Ignore storage access errors
-  }
-}
-
 export function AmbientMusic() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const buttonRef = useRef<HTMLButtonElement | null>(null);
   const fadeTimerRef = useRef<number | null>(null);
-  const unlockCleanupRef = useRef<(() => void) | null>(null);
   const mountedRef = useRef(false);
   const attemptIdRef = useRef(0);
-  const unlockInFlightRef = useRef(false);
-  const statusRef = useRef<MusicStatus>("armed");
-  const [status, setStatusState] = useState<MusicStatus>("armed");
-
-  const setStatus = useCallback((next: MusicStatus) => {
-    statusRef.current = next;
-    setStatusState(next);
-  }, []);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   const cancelFade = useCallback(() => {
     if (fadeTimerRef.current !== null) {
       window.clearInterval(fadeTimerRef.current);
       fadeTimerRef.current = null;
-    }
-  }, []);
-
-  const clearUnlockListeners = useCallback(() => {
-    if (unlockCleanupRef.current) {
-      unlockCleanupRef.current();
-      unlockCleanupRef.current = null;
     }
   }, []);
 
@@ -78,7 +43,6 @@ export function AmbientMusic() {
         }
         const elapsed = performance.now() - startTime;
         const progress = Math.min(1, elapsed / durationMs);
-        // Smooth ease-out quadratic fade curve
         const eased = 1 - (1 - progress) * (1 - progress);
         currentAudio.volume = Math.max(
           0,
@@ -94,120 +58,17 @@ export function AmbientMusic() {
     [cancelFade]
   );
 
-  const startPlayback = useCallback(
-    async (fadeDurationMs: number): Promise<boolean> => {
-      const audio = audioRef.current;
-      if (!audio || !mountedRef.current) return false;
-
-      const attemptId = ++attemptIdRef.current;
-      cancelFade();
-      audio.muted = false;
-      audio.volume = 0.01;
-
-      try {
-        // Call play() synchronously before any await so user-activation tokens remain valid
-        const playPromise = audio.play();
-        if (playPromise !== undefined) {
-          await playPromise;
-        }
-      } catch {
-        return false;
-      }
-
-      if (!mountedRef.current || attemptId !== attemptIdRef.current) {
-        if (!audio.paused) {
-          audio.pause();
-        }
-        return false;
-      }
-
-      if (audio.paused) {
-        return false;
-      }
-
-      setStatus("playing");
-      fadeToVolume(TARGET_VOLUME, fadeDurationMs);
-      return true;
-    },
-    [cancelFade, fadeToVolume, setStatus]
-  );
-
   useEffect(() => {
     mountedRef.current = true;
     const audio = audioRef.current;
 
-    const armGestureUnlock = () => {
-      if (unlockCleanupRef.current || readStoredMuted()) return;
-
-      const events: Array<keyof WindowEventMap> = [
-        "click",
-        "touchend",
-        "pointerdown",
-        "keydown",
-      ];
-
-      const handleGesture = (event: Event) => {
-        if (
-          buttonRef.current &&
-          event.target instanceof Node &&
-          buttonRef.current.contains(event.target)
-        ) {
-          return;
-        }
-        if (readStoredMuted() || unlockInFlightRef.current) {
-          return;
-        }
-
-        unlockInFlightRef.current = true;
-        void startPlayback(2200).then((started) => {
-          unlockInFlightRef.current = false;
-          if (started && mountedRef.current) {
-            clearUnlockListeners();
-          }
-        });
-      };
-
-      events.forEach((evt) =>
-        window.addEventListener(evt, handleGesture, { capture: true, passive: true })
-      );
-
-      unlockCleanupRef.current = () => {
-        events.forEach((evt) =>
-          window.removeEventListener(evt, handleGesture, { capture: true })
-        );
-      };
-    };
-
     const handlePlaying = () => {
-      if (!mountedRef.current || !audio || audio.paused) return;
-      clearUnlockListeners();
-      setStatus("playing");
+      if (mountedRef.current) setIsPlaying(true);
     };
-
     const handlePauseOrEnded = () => {
       if (!mountedRef.current) return;
       cancelFade();
-      if (readStoredMuted()) {
-        setStatus("muted");
-      } else {
-        setStatus("armed");
-        armGestureUnlock();
-      }
-    };
-
-    const handleVisibilityChange = () => {
-      if (
-        document.visibilityState === "visible" &&
-        mountedRef.current &&
-        statusRef.current === "armed" &&
-        !readStoredMuted()
-      ) {
-        void startPlayback(2200).then((started) => {
-          if (started && mountedRef.current) {
-            clearUnlockListeners();
-          }
-        });
-      }
+      setIsPlaying(false);
     };
 
     if (audio) {
@@ -215,43 +76,11 @@ export function AmbientMusic() {
       audio.addEventListener("pause", handlePauseOrEnded);
       audio.addEventListener("ended", handlePauseOrEnded);
     }
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-
-    if (readStoredMuted()) {
-      const rafId = window.requestAnimationFrame(() => {
-        if (mountedRef.current) setStatus("muted");
-      });
-      return () => {
-        mountedRef.current = false;
-        attemptIdRef.current += 1;
-        window.cancelAnimationFrame(rafId);
-        cancelFade();
-        clearUnlockListeners();
-        document.removeEventListener("visibilitychange", handleVisibilityChange);
-        if (audio) {
-          audio.removeEventListener("playing", handlePlaying);
-          audio.removeEventListener("pause", handlePauseOrEnded);
-          audio.removeEventListener("ended", handlePauseOrEnded);
-        }
-      };
-    }
-
-    void startPlayback(2200).then((started) => {
-      if (!mountedRef.current) return;
-      if (started) {
-        clearUnlockListeners();
-      } else {
-        setStatus("armed");
-        armGestureUnlock();
-      }
-    });
 
     return () => {
       mountedRef.current = false;
       attemptIdRef.current += 1;
       cancelFade();
-      clearUnlockListeners();
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
       if (audio) {
         audio.removeEventListener("playing", handlePlaying);
         audio.removeEventListener("pause", handlePauseOrEnded);
@@ -259,35 +88,44 @@ export function AmbientMusic() {
         audio.pause();
       }
     };
-  }, [cancelFade, clearUnlockListeners, setStatus, startPlayback]);
+  }, [cancelFade]);
 
-  const handleToggle = () => {
+  const handleToggle = async () => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    if (status === "playing") {
-      attemptIdRef.current += 1;
-      clearUnlockListeners();
-      writeStoredMuted(true);
-      setStatus("muted");
-      fadeToVolume(0, 600, () => {
-        if (statusRef.current === "muted") {
+    if (isPlaying) {
+      const attemptId = ++attemptIdRef.current;
+      setIsPlaying(false);
+      fadeToVolume(0, 450, () => {
+        if (attemptId === attemptIdRef.current) {
           audio.pause();
         }
       });
       return;
     }
 
-    clearUnlockListeners();
-    writeStoredMuted(false);
-    void startPlayback(800).then((started) => {
-      if (!started && mountedRef.current) {
-        setStatus("armed");
-      }
-    });
-  };
+    const attemptId = ++attemptIdRef.current;
+    cancelFade();
+    audio.muted = false;
+    audio.volume = 0.01;
 
-  const isPlaying = status === "playing";
+    try {
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        await playPromise;
+      }
+      if (!mountedRef.current || attemptId !== attemptIdRef.current || audio.paused) {
+        audio.pause();
+        setIsPlaying(false);
+        return;
+      }
+      setIsPlaying(true);
+      fadeToVolume(TARGET_VOLUME, 800);
+    } catch {
+      setIsPlaying(false);
+    }
+  };
 
   return (
     <>
@@ -295,22 +133,23 @@ export function AmbientMusic() {
         ref={audioRef}
         src="/audio/gymnopedie-no1.mp3"
         loop
-        preload="auto"
+        preload="none"
         aria-hidden="true"
       />
       <button
-        ref={buttonRef}
         type="button"
-        onClick={handleToggle}
+        onClick={() => void handleToggle()}
         aria-pressed={isPlaying}
-        aria-label={isPlaying ? "Mute background music" : "Play background music"}
-        title={isPlaying ? "Mute · Gymnopédie No. 1" : "Play · Gymnopédie No. 1"}
-        className={`relative inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-[transform,background-color,color,border-color] duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+        aria-label={
+          isPlaying
+            ? "Pause ambient music: Gymnopédie No. 1"
+            : "Play ambient music: Gymnopédie No. 1"
+        }
+        title={isPlaying ? "Pause · Gymnopédie No. 1" : "Play · Gymnopédie No. 1"}
+        className={`relative inline-flex h-10 items-center gap-2 rounded-lg border px-2.5 transition-[transform,background-color,color,border-color] duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
           isPlaying
             ? "border-accent/30 bg-accentSoft text-inkPrimary"
-            : status === "armed"
-            ? "border-transparent text-inkSecondary hover:bg-elevated hover:text-inkPrimary"
-            : "border-transparent text-inkMuted hover:bg-elevated hover:text-inkPrimary"
+            : "border-transparent text-inkSecondary hover:bg-elevated hover:text-inkPrimary"
         }`}
       >
         {isPlaying ? (
@@ -319,11 +158,12 @@ export function AmbientMusic() {
             <span className="animate-sound-bar-2 h-3.5 w-[2px] rounded-full bg-accent" />
             <span className="animate-sound-bar-3 h-2.5 w-[2px] rounded-full bg-accent" />
           </span>
-        ) : status === "armed" ? (
-          <Volume2 className="h-4 w-4" aria-hidden="true" />
         ) : (
-          <VolumeX className="h-4 w-4" aria-hidden="true" />
+          <Volume2 className="h-4 w-4 shrink-0" aria-hidden="true" />
         )}
+        <span className="hidden text-xs font-medium sm:inline">
+          {isPlaying ? "Pause" : "Music"}
+        </span>
       </button>
     </>
   );

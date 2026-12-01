@@ -1,9 +1,4 @@
-export type ProjectSlug =
-  | "trippe"
-  | "sortla"
-  | "digitale"
-  | "security-assessment"
-  | "backend-foundations";
+export type ProjectSlug = "trippe" | "digitale" | "sortla";
 
 export interface ProjectMetric {
   label: string;
@@ -24,11 +19,19 @@ export interface ProjectLink {
   kind: "live" | "github" | "video" | "site";
 }
 
+export interface TradeoffAndNext {
+  tradeoff: string;
+  doDifferently: string;
+  next: string;
+}
+
 export interface CaseStudy {
   slug: ProjectSlug;
   index: string;
   title: string;
   subtitle: string;
+  seoTitle: string;
+  seoDescription: string;
   category: string;
   period: string;
   role: string;
@@ -41,12 +44,12 @@ export interface CaseStudy {
   problem: string;
   architectureSummary: string;
   deepDives: ProjectSection[];
-  takeaways: string[];
+  tradeoffAndNext: TradeoffAndNext;
   links: ProjectLink[];
   cardVisual: {
     image: string;
     alt: string;
-    aspect: "phone" | "square" | "landscape" | "diagram" | "ledger";
+    aspect: "phone" | "square" | "landscape";
   };
 }
 
@@ -60,8 +63,13 @@ export interface LabProject {
   stack: string[];
   image?: string;
   imageAlt?: string;
-  imageAspect?: "landscape" | "phone" | "terminal";
+  imageAspect?: "landscape" | "phone" | "terminal" | "diagram";
   githubUrl?: string;
+  secondaryLink?: {
+    label: string;
+    href: string;
+    kind: "video" | "github" | "site";
+  };
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -69,15 +77,18 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "trippe",
     index: "01",
     title: "Trippé",
-    subtitle: "Travel Recommendation Engine, Provenance Ledger & 'The Window' iOS 2.0",
+    subtitle: "Source-Verified Travel Engine & 'The Window' iOS 2.0",
+    seoTitle: "Trippé: Source-Verified Travel Pricing",
+    seoDescription:
+      "Solo-built iOS 2.0 travel app and Cloudflare Worker backend with 92.5% verbatim price quotes across PostgreSQL, App Attest, and Private Cloud Compute.",
     category: "Backend · Edge Compute · Shipped iOS 2.0",
     period: "2026 – Ongoing",
     role: "Solo Builder (Architecture, Backend, Pricing Engine & iOS)",
     team: "Solo",
     tagline:
-      "A shipped App Store travel app (v2.0) whose backend refuses to invent a price. Every estimate ties back to a 92.5% source-verified cost ledger, paired with Apple Private Cloud Compute and a warm cream-and-dusk SwiftUI interface.",
+      "A shipped App Store travel app (v2.0) whose backend refuses to invent a price: every figure ties to a 92.5% verbatim-quoted PostgreSQL ledger.",
     summary:
-      "Built end to end from a zero-framework Cloudflare Worker (trippy-proxy) and 31 Supabase/PostgreSQL migrations to 'The Window' v2.0 SwiftUI iOS client. Instead of letting an LLM guess trip budgets, Trippé separates creative destination discovery from a source-backed observation ledger verified by 1,280+ backend Vitest checks and 117 Swift test suites, protected by Apple App Attest and enriched by a grounded Private Cloud Compute concierge.",
+      "Built solo from a zero-framework Cloudflare Worker (trippy-proxy, 21 endpoints) and 31 Supabase PostgreSQL migrations to 'The Window' v2.0 SwiftUI iOS client. Instead of letting an LLM guess trip budgets, Trippé isolates destination matching from deterministic pricing verified by 1,280+ Vitest checks and 117 Swift test suites.",
     stack: [
       "TypeScript",
       "Cloudflare Workers",
@@ -89,69 +100,76 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Vitest & Property Testing",
     ],
     metrics: [
-      { value: "App Store", label: "Live iOS 2.0 release", note: "Free, no ads, built solo end to end" },
-      { value: "9.3% → 92.5%", label: "Verified price coverage", note: "Every figure traced to real data" },
-      { value: "-51%", label: "Leaner AI responses", note: "Faster results via lazy detail loading" },
-      { value: "Zero bias", label: "Budget-proof pricing", note: "Your budget filters trips, never fakes prices" },
+      {
+        value: "App Store",
+        label: "Live iOS 2.0 release",
+        note: "Free, no ads · 43 30-day active devices, 33% save rate (Aug 2026 baseline)",
+      },
+      {
+        value: "9.3% → 92.5%",
+        label: "Verbatim price quotes",
+        note: "2,539 legacy rows audited -> rebuilt harvest (7.5% range midpoints)",
+      },
+      {
+        value: "-51% tokens",
+        label: "Upfront AI output",
+        note: "3,220 → 1,588 median completion tokens (-25% median LLM time)",
+      },
+      {
+        value: "Budget-independent",
+        label: "Invariant unit pricing",
+        note: "Budget filters trips, never alters city prices",
+      },
     ],
     highlights: [
-      "Rebuilt observation ingestion and PostgreSQL constraints, lifting source-backed prices from 9.3% to 92.5% across 2,539 rows while sweeping $500–$20,000 budgets to prove zero leakage into unit pricing.",
-      "Hardened a 3-tier edge security boundary with Apple App Attest (X-Trippy-Session, sha256(keyId) native rate limits), Turnstile sessions, and lazy alternative elaboration cutting upfront completion tokens by ~51%.",
-      "Shipped Trippé 2.0 ('The Window'): warm Cream & Dusk rooms with 43 custom clay signifiers, synchronized haptics & vibe selection sounds, mood-matched ambient music on the recommendation reveal, a Private Cloud Compute trip concierge, and Spotlight/Siri AppIntents.",
+      "Audited 2,539 legacy price rows (only 9.3% contained a verbatim quote) and added PostgreSQL constraints lifting newly harvested rows to 92.5% verbatim quotes (7.5% range midpoints).",
+      "Hardened a 3-tier edge gate with Apple App Attest sessions, Turnstile checks, and lazy backup-option copy cutting median completion tokens by 51% (3,220 to 1,588).",
+      "Shipped Trippé 2.0 ('The Window'): Daylight & Dusk surfaces, 43 clay signifiers, synchronized haptics and soundscapes, an Apple Private Cloud Compute Q&A concierge, and Siri AppIntents.",
     ],
     problem:
-      "Travel planners powered directly by LLMs routinely make up flight fares and hotel ranges, or worse, echo the user's input budget back as if it were the real cost of visiting a city. Meanwhile, traditional travel apps bury destinations under dark overlays, red urgency badges, and cluttered screens.",
+      "LLM-driven trip planners routinely invent airfare and hotel prices, or echo a traveler's input budget back as the true cost of visiting a city. Traditional booking apps bury discovery under cluttered overlays and urgency badges.",
     architectureSummary:
-      "Trippé isolates creative destination matching from deterministic pricing. The iOS 26 SwiftUI client streams progress over SSE from a zero-framework Cloudflare Worker (trippy-proxy) across 21 routed endpoints, backed by 31 PostgreSQL migrations in Supabase, an Apple App Attest / session trust boundary, on-device Apple Foundation Models, and an Apple Private Cloud Compute trip Q&A service.",
+      "Trippé separates LLM destination discovery from deterministic pricing. The iOS 26 SwiftUI app streams SSE progress from a zero-framework Cloudflare Worker across 21 routes, backed by 31 PostgreSQL migrations, Apple App Attest session verification, on-device Foundation Models helpers, and Private Cloud Compute Q&A.",
     deepDives: [
       {
-        title: "Real-World Pricing (9.3% → 92.5%) & Budget-Proof Math",
+        title: "Verbatim Price Provenance (9.3% → 92.5%) & Invariant Math",
         summary:
-          "Made sure every price shown in the app traces back to real collected data, and never changes just because a traveler enters a higher or lower budget.",
+          "Enforced database-level provenance so displayed figures trace to harvested quotes and never shift with a user's budget.",
         bullets: [
-          "Audited 2,539 existing price records and found only 9.3% had verifiable sources. Added PostgreSQL database rules that reject any price missing a real source quote or clear pricing method.",
-          "Rebuilt the flight and stay data pipelines to raise verified price coverage to 92.5%. When real data is missing, the app hides the number instead of guessing ('estimates, never quotes').",
-          "Tested user budgets from $500 to $20,000 across 1,280+ automated Vitest checks to prove a city's estimated cost stays identical no matter how much someone says they want to spend.",
+          "Audited 2,539 rows from the legacy harvest and found only 9.3% held a source quote containing the stored number (page titles and cookie banners satisfied NOT NULL). Added PostgreSQL check constraints rejecting empty quotes and unverified methods.",
+          "Rebuilt extraction so 92.5% of newly harvested rows quote their stored amount verbatim, with the remaining 7.5% recorded as midpoints of quoted ranges. Missing categories are omitted rather than estimated.",
+          "Swept $500–$20,000 budgets across 1,280+ Vitest checks to verify destination unit costs stay identical regardless of the traveler's budget.",
         ],
         codeNote:
-          "Rule: estimate(city, budgetA) === estimate(city, budgetB): your budget only filters what fits, never bends the price",
+          "Invariant: estimate(city, budgetA) === estimate(city, budgetB): budget filters what fits, never bends unit prices",
       },
       {
-        title: "App Security, Abuse Protection & 51% Leaner AI Calls",
+        title: "Edge Auth Boundary & 51% Leaner Upfront AI Calls",
         summary:
-          "Protected paid AI endpoints against fake requests and bots while cutting upfront AI token usage in half so recommendations arrive faster.",
+          "Protected paid inference routes without requiring user accounts while trimming upfront completion tokens for backup options.",
         bullets: [
-          "Verified genuine iOS installs with Apple App Attest so only real copies of the app can open short 10-minute sessions, blocking API abuse without forcing users to create an account.",
-          "Layered Cloudflare device-level rate limits, Turnstile bot checks on web requests, and a daily safety cap on fallback access so operating costs stay predictable.",
-          "Loaded full details for backup destinations only when tapped (lazy loading), cutting upfront AI token output by ~51% (3,220 down to 1,588 tokens) while still pricing all 3 options upfront.",
+          "Verified genuine iOS binaries with Apple App Attest to issue short 10-minute sessions alongside sha256(keyId) native rate limits, Turnstile browser sessions, and daily spend caps.",
+          "Deferred full narrative cards for the two runner-up destinations until opened (POST /v1/recommendation/elaborate), cutting median upfront completion tokens 51% (3,220 → 1,588) and median LLM time 25% (31.1s → 23.4s) across 5 paired trips.",
         ],
       },
       {
-        title: "Hybrid Private Intelligence: Apple PCC Concierge & On-Device AFM",
+        title: "Hybrid Private Intelligence & 'The Window' 2.0 Craft",
         summary:
-          "Split AI responsibilities cleanly by privacy, latency, and grounding requirements instead of pushing every prompt to a third-party cloud endpoint.",
+          "Matched each AI task to the right privacy boundary while building a tactile Daylight and Dusk SwiftUI experience.",
         bullets: [
-          "Added 'Ask anything about <city>' powered by Apple Private Cloud Compute (TripGrounding + GeneratedContentGuard), answering neighborhood, weather, and itinerary questions by quoting the trip's own estimates with zero provider retention.",
-          "Delegated lightweight helper tasks (interest suggestions, packing reasons, and weather copy rewrites) to on-device Apple Foundation Models with zero network egress.",
-          "Shipped ecosystem integrations including Spotlight & Siri AppIntents indexing, SwiftData + /v1/trips/sync cloud continuity, date holds, shareable reveals, and APNs price watches (/v1/watches).",
-        ],
-      },
-      {
-        title: "'The Window' 2.0: Tactile Haptics, Soundscape & Visual Craft",
-        summary:
-          "Designed Trippé to feel like stepping into a place before you pack, pairing warm Cream and Dusk rooms and custom clay art with responsive haptics, subtle selection sounds, and ambient music on the final reveal.",
-        bullets: [
-          "Built the 60-30-10 Daylight (#F6F0E9 cream) and Dusk (#17130F warm charcoal) WindowColors system with unscrimmed full-bleed photography and 43 custom 3D clay signifiers.",
-          "Crafted an immersive 25-cue sensory layer (-16 to -18 LUFS): picking a vibe plays a 1-second portal whisper paired with synchronized tactile haptics, arrival and save moments fire matched audio+haptic cues, and the final recommendation page gently fades in an ambient musical soundscape tuned to the destination's mood, while always respecting the silent switch and never interrupting the user's own music.",
-          "Backed the experience with automated WCAG contrast checks (ContrastAuditTests), Reduce Motion support, 117 Swift test suites, and strict TypeScript-to-Swift payload validation so UI and backend stay in sync.",
+          "Added 'Ask anything about <city>' via Apple Private Cloud Compute, answering follow-up questions strictly from grounded trip estimates with zero provider retention, while on-device Apple Foundation Models handle helper copy locally.",
+          "Shipped Daylight (#F6F0E9) and Dusk (#17130F) color tokens, 43 clay signifiers, a 25-cue audio and haptic layer that respects the silent switch, Spotlight/Siri AppIntents, and automated WCAG contrast tests across 117 Swift suites.",
         ],
       },
     ],
-    takeaways: [
-      "Refusing to display unverified numbers turns AI outputs into trustworthy engineering systems.",
-      "Schema constraints in PostgreSQL and off-main-thread contrast/contract tests catch regressions long before users see them.",
-      "Separating creative discovery, deterministic pricing, on-device AFM helpers, and Private Cloud Compute Q&A keeps cost, latency, and privacy aligned.",
-    ],
+    tradeoffAndNext: {
+      tradeoff:
+        "When budget-fit selection promotes a stub alternative inline (2 of 5 test trips), on-demand elaboration adds latency and resends the ~4.3k-token base prompt, raising total token spend on promoted sessions.",
+      doDifferently:
+        "Write a dedicated short prompt for /v1/recommendation/elaborate from day one instead of appending a rule to the main system prompt, and validate literal numeric quotes before running the first 2,539-row harvest.",
+      next:
+        "Ship the short elaboration prompt to production, publish a sanitized OpenAPI spec for trippy-proxy, and expand verified city coverage from demand logs.",
+    },
     links: [
       {
         label: "View on App Store",
@@ -175,75 +193,78 @@ export const CASE_STUDIES: CaseStudy[] = [
     index: "02",
     title: "Digitale",
     subtitle: "Family Digital-Habit Deal App (Swift 6.4 & CloudKit)",
+    seoTitle: "Digitale: Swift 6.4 Family Sync App",
+    seoDescription:
+      "iPad-first family habit agreement app in Swift 6.4 with zero third-party SDKs, tested SwiftData v0-to-v1 migrations, CloudKit sync, and Core ML sealing.",
     category: "iPadOS / iOS · Persistence · Sync Hardening",
     period: "Oct – Nov 2026",
-    role: "Backend/Persistence, CloudKit Sync, CI Guardrails & Sealing Polish",
+    role: "Persistence, CloudKit Sync, CI Guardrails & Sealing Polish",
     team: "6-person team (Sunrise Challenge)",
     tagline:
-      "An iPad-first family app guiding parents and children from story-based conversations to sealed digital-habit agreements synced privately via CloudKit.",
+      "An iPad-first family app guiding parents and children from illustrated stories to sealed habit agreements synced privately via CloudKit.",
     summary:
-      "Built in Swift 6.4 with zero third-party packages. Owned the persistence and sync reliability layer: hardening CloudKit + iCloud key-value synchronization from launch, proving v0-to-v1 SwiftData schema migrations, enforcing CI build guardrails, and polishing multi-modal deal sealing and accessibility.",
+      "Built in Swift 6.4 with zero third-party packages. Owned persistence and sync reliability: hardening CloudKit + iCloud key-value sync from launch, proving v0-to-v1 SwiftData migrations, enforcing CI signing guardrails, and polishing on-device photo sealing and VoiceOver.",
     stack: [
       "Swift 6.4",
       "SwiftUI",
       "SwiftData",
       "CloudKit",
       "NSUbiquitousKeyValueStore",
-      "Apple Vision",
+      "Apple Vision & Core ML",
       "Swift Testing",
       "GitHub Actions",
     ],
     metrics: [
       { value: "Swift 6.4", label: "Strict concurrency", note: "Default @MainActor isolation" },
       { value: "v0 → v1", label: "Verified migration", note: "Automated SwiftData store tests" },
-      { value: "3 modes", label: "Deal sealing UX", note: "Vision photo · Dual-thumb · Ink" },
+      { value: "3 modes", label: "Deal sealing UX", note: "Vision + Core ML · Thumbs · Ink" },
       { value: "0", label: "Third-party SDKs", note: "Pure Apple frameworks" },
     ],
     highlights: [
-      "Hardened CloudKit + iCloud KVS sync from app launch with graceful local-only fallback when entitlements or network are absent.",
-      "Proved via Swift Testing that unversioned stores migrate cleanly to Schema v1 and failed saves leave zero partial state.",
-      "Built CI & scripts/check.sh guardrails stripping personal signing overrides while polishing Vision photo sealing and VoiceOver accessibility.",
+      "Hardened CloudKit + iCloud KVS sync from launch with automatic local-only fallback when iCloud entitlements or network are absent.",
+      "Proved via automated Swift Testing suites that unversioned local stores migrate cleanly to Schema v1 and failed saves leave zero partial state.",
+      "Built CI guardrails stripping personal signing overrides while pairing Vision face detection with a 6.7 KB FairFace Core ML classifier for photo sealing.",
     ],
     problem:
-      "Building an offline-first family app with private iCloud sync across parent and child devices creates subtle failure modes: unversioned local SwiftData stores crashing on schema evolution, temporary iCloud outages wiping download UI state, and multi-developer Xcode signing overrides breaking CI.",
+      "Offline-first family apps fail at storage boundaries: unversioned SwiftData stores crash when schemas evolve, transient iCloud drops clear download UI state, and shared Xcode signing settings break team CI.",
     architectureSummary:
-      "Designed for iPad landscape first on iOS 27 with zero external dependencies. Local child profiles and deals live in SwiftData backed by a private family CloudKit container, while onboarding and settings sync via NSUbiquitousKeyValueStore. Bundled JSON drives stories, quizzes, sorting games, and leveled audio narration.",
+      "iPad landscape-first app with zero external dependencies. Child profiles and deals live in SwiftData backed by a private family CloudKit container, onboarding state syncs via NSUbiquitousKeyValueStore, and all sealing runs locally on device.",
     deepDives: [
       {
-        title: "CloudKit Hardening & Zero-Data-Loss Persistence Tests",
+        title: "CloudKit Hardening & Atomic Persistence Tests",
         summary:
-          "Made local storage and private iCloud sync resilient across offline states, temporary outages, and schema upgrades.",
+          "Kept local storage and private iCloud sync predictable across offline transitions and schema upgrades.",
         bullets: [
-          "Watched CloudKit sync state from launch while preserving downloaded state across transient network failures.",
-          "Implemented automatic local-only store fallback so debug builds and non-entitled environments boot without crashing.",
-          "Wrote deterministic SchemaTests, FamilyStoreTests, and StoreTests proving unversioned stores open cleanly under v1 and failed saves leave no orphan records.",
+          "Tracked CloudKit sync state from launch while preserving downloaded records across temporary network failures and falling back to local-only storage when unentitled.",
+          "Wrote deterministic Swift Testing migration and rollback suites proving unversioned stores upgrade cleanly to v1 and failed saves leave zero orphan records.",
         ],
       },
       {
-        title: "Multi-Modal Deal Sealing & Accessibility Polish",
+        title: "On-Device Photo Sealing (Vision + Core ML) & Accessibility",
         summary:
-          "Refined the interactive sealing climax where parent and child commit together on screen.",
+          "Required verified two-person participation before committing a family agreement on screen.",
         bullets: [
-          "Polished on-device Apple Vision family-photo sealing (requiring detected adult + child faces before sealing, with clear actionable feedback).",
-          "Tuned simultaneous dual-thumb fingerprint sealing (requiring both thumbs held together to fill the canvas) and dual signature capture.",
-          "Audited VoiceOver labels, Dynamic Type scaling, and leveled story narration/SFX audio balances across onboarding tour, profiles, and check-ins.",
+          "Paired Apple Vision face detection (requiring exactly 2 faces) with a custom 6.7 KB Create ML / Core ML classifier trained on 8,000 FairFace crops over Apple's built-in scenePrint v2 extractor (0.8 confidence threshold, 100% on-device).",
+          "Tuned simultaneous dual-thumb sealing, dual signature pads, VoiceOver labels, Dynamic Type scaling, and balanced story narration/SFX audio.",
         ],
       },
       {
         title: "Multi-Developer CI & Xcode Project Hygiene",
         summary:
-          "Eliminated common team friction in a 6-contributor Xcode repository.",
+          "Stopped personal Xcode signing profiles from breaking a 6-contributor repository.",
         bullets: [
-          "Removed hardcoded DEVELOPMENT_TEAM identifiers from project.pbxproj and wired Config/Local.xcconfig overrides for local bundle/container testing.",
-          "Added automated checks in scripts/check.sh and GitHub Actions CI rejecting accidental personal signing diffs before merge.",
+          "Removed hardcoded DEVELOPMENT_TEAM values from project.pbxproj, added local xcconfig overrides, and enforced automated pre-merge CI checks rejecting accidental signing diffs.",
         ],
       },
     ],
-    takeaways: [
-      "Sync bugs happen at boundaries: schema upgrades, partial saves, and temporary offline transitions.",
-      "Zero third-party dependencies keeps Swift 6.4 strict-concurrency builds fast, auditable, and privacy-clean for children's apps.",
-      "Automated repo guardrails protect multi-developer velocity far better than team reminders.",
-    ],
+    tradeoffAndNext: {
+      tradeoff:
+        "Gating family-photo sealing at 0.8 confidence keeps false seals low (3.8% children, 5.5% adults across 10,954 unseen FairFace faces), but raises retake rates for Black, East Asian, and Southeast Asian adults (~25–27% unsure), a gap that persisted even after ethnic-group balancing.",
+      doDifferently:
+        "Benchmark the classifier on real two-person iPad front-camera selfies earlier rather than relying solely on single-face FairFace validation crops, and design a clear fallback path after repeated retakes.",
+      next:
+        "Measure on-device two-person latency and accuracy on iPad hardware and finalize FairFace dataset attribution ahead of TestFlight.",
+    },
     links: [
       {
         label: "Visit Digitale Website",
@@ -262,14 +283,17 @@ export const CASE_STUDIES: CaseStudy[] = [
     index: "03",
     title: "Sortla (ECOdyssey)",
     subtitle: "Edge-AI Waste-Sorting Kiosk & Hybrid Cloud Judge",
+    seoTitle: "Sortla: Edge-AI Waste-Sorting Kiosk",
+    seoDescription:
+      "Edge-AI recycling kiosk pairing Core ML YOLOv8 with a log-only Private Cloud Compute judge, 13-photo policy benchmark, and 448px crop latency fix.",
     category: "Applied AI · Systems Benchmarking · iPadOS",
     period: "2026",
-    role: "Decision Engine, Cloud Judge & Empirical Benchmark Owner",
+    role: "Decision Engine, Cloud Judge & Benchmark Author",
     team: "5-person team (Apple Developer Academy)",
     tagline:
-      "A smart recycling kiosk where the real engineering breakthrough was measuring our own on-device model honestly enough to stop trusting it blindly.",
+      "A smart recycling kiosk where measuring our on-device LLM honestly proved it couldn't handle local sorting rules, leading to a log-only cloud judge.",
     summary:
-      "Built for Bali-specific waste sorting categories (Organic, Residual, Recyclable) pairing an on-device Core ML YOLOv8 detector with a confidence BeliefEngine and an auditable Private Cloud Compute (PCC) arbiter, cutting image inference latency by ~81% along the way.",
+      "Built for Bali waste categories (Organic, Residual, Recyclable). I wrote the multi-frame belief engine, fail-closed AprilTag lid gating, the log-only Private Cloud Compute (PCC) judge and dataset exporter, and the 13-photo evaluation benchmark; teammates owned YOLOv8 dataset training and kiosk hardware/UI.",
     stack: [
       "Swift",
       "SwiftUI",
@@ -278,58 +302,76 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Apple Vision",
       "Apple Foundation Models",
       "Private Cloud Compute",
-      "XCTest",
+      "Swift Testing",
     ],
     metrics: [
-      { value: "~81%", label: "Latency reduction", note: "6–8s down to ~1.3s" },
-      { value: "38.5% → 100%", label: "Policy reasoning accuracy", note: "On-device AFM vs. PCC Judge" },
-      { value: "3-axis", label: "Benchmark harness", note: "Object · Material · Policy" },
-      { value: "448px", label: "Unified crop size", note: "Resolved 1,024px mismatch" },
+      {
+        value: "6–8s → ~1.3s",
+        label: "Diagnostic PCC round-trip",
+        note: "~80% faster after matching live 448px crop",
+      },
+      {
+        value: "5/13 vs 13/13",
+        label: "Bali policy accuracy (n=13)",
+        note: "On-device AFM (38.5%) vs. PCC Judge (100%)",
+      },
+      {
+        value: "3-axis",
+        label: "13-photo evaluation",
+        note: "Object (61.5%) · Material (46.2%) · Policy (38.5%) vs. 13/13 PCC",
+      },
+      {
+        value: "448px",
+        label: "Shared crop pipeline",
+        note: "Aligned diagnostic screen with live pipeline",
+      },
     ],
     highlights: [
-      "Engineered the BeliefEngine and PCCJudge trigger policy routing uncertain residual classifications for silent cloud second-opinions.",
-      "Built a 3-axis bake-off harness proving on-device Apple Foundation Models collapsed to 38.5% on local sorting policy vs. 100% on Private Cloud Compute.",
-      "Profiled and resolved a 1,024px vs. 448px preprocessing crop mismatch (cutting inference from 6–8s to ~1.3s) and isolated an iOS beta Mach trap.",
+      "Owned the multi-frame BeliefEngine, fail-closed AprilTag lid gating, and log-only PCC second-opinion judge/exporter without adding latency to the live kiosk.",
+      "Ran a 13-photo 3-axis evaluation showing on-device Apple Foundation Models scored 5/13 (38.5%) on local sorting policy vs. 13/13 (100%) on Private Cloud Compute.",
+      "Found and fixed a 1,024px vs. 448px crop mismatch in the diagnostic screen (cutting PCC round-trip from 6–8s to ~1.3s) and gated an OS beta Mach trap behind an opt-in switch.",
     ],
     problem:
-      "Waste-sorting rules in Bali depend on local contamination and material policy (e.g., soiled wrappers vs. clean recyclables), not just object labels. Running raw object detection or an unchecked small on-device language model produced silent misclassifications and 6–8 second stalls.",
+      "Bali sorting rules depend on local contamination and material policy (e.g., soiled wrappers vs. clean recyclables), not just object names. Unchecked on-device LLM reasoning misclassified boundary items, and the diagnostic screen stalled near the 10-second timeout.",
     architectureSummary:
-      "The kiosk runs an on-device YOLOv8 segmentation pipeline fed through a multi-frame BeliefEngine. When confidence drops or items route toward residual waste, an explicit trigger policy invokes Apple's Private Cloud Compute as a log-only second-opinion judge for human audit and training-data mining.",
+      "On-device Core ML YOLOv8 segmentation feeds a multi-frame BeliefEngine. When deposits are uncertain or fail-closed lid gates trigger, a log-only Private Cloud Compute judge records auditable verdicts and 448px crops for retraining without blocking live kiosk feedback.",
     deepDives: [
       {
-        title: "Empirical Benchmark: On-Device AFM vs. Private Cloud Compute",
+        title: "Two Distinct Evaluations: 13-Photo Model Check & Multi-Frame Replay",
         summary:
-          "Designed a controlled bake-off (BinDecisionBakeOffTests) scoring candidate bin-decision strategies across identical real Academy waste captures.",
+          "Measured both model policy accuracy and frame-smoothing trade-offs before shipping.",
         bullets: [
-          "Evaluated models independently on three axes: object recognition, material identification, and Bali-specific sorting policy compliance.",
-          "Observed on-device Apple Foundation Models achieve only 38.5% policy accuracy under local sorting rules, whereas Private Cloud Compute hit 100%.",
-          "Kept the PCC judge strictly log-only (never altering live kiosk latency) while preserving auditable JSON verdicts (Constitution III: zero fabricated answers on timeouts).",
+          "13-photo real-waste evaluation: scored on-device Apple Foundation Models at 61.5% object, 46.2% material, and 38.5% (5/13) Bali sorting policy, vs. 13/13 (100%) on Private Cloud Compute.",
+          "Kept the PCC judge strictly log-only (never altering live kiosk speed) and enforced a strict rule forbidding fabricated fallback answers when PCC is unavailable or times out.",
+          "Deterministic multi-frame replay harness: compared recency-weighted belief tracking against legacy lifetime confidence voting across flipping detections, including an intentional occlusion scenario where legacy wins.",
         ],
       },
       {
-        title: "81% Latency Drop: The 1,024px vs. 448px Crop Mismatch",
+        title: "80% Faster Diagnostic Round-Trip: 1,024px vs. 448px Crops",
         summary:
-          "Tracked down why diagnostic vision sessions stalled near the 10-second timeout while production specs targeted interactive kiosk speeds.",
+          "Aligned the diagnostic screen's image preprocessing with the live kiosk pipeline.",
         bullets: [
-          "Discovered the evaluation smoke screen (PhotoSortView) was dispatching 1,024px crops to PCC (6–8s, timing out under load) while the live pipeline expected 448px crops.",
-          "Unified both pipelines on shared preprocessing constants and normalized 8-bit sRGB JPEG encoding, dropping round-trip judge latency to ~1.3s.",
+          "Traced diagnostic PCC stalls (6–8s with timeouts near 10s) to the test screen sending 1,024px crops while the live pipeline used 448px.",
+          "Unified both paths on shared 448px 8-bit sRGB JPEG encoding constants, dropping diagnostic PCC round-trips to ~1.3s.",
         ],
       },
       {
-        title: "Hardening Beta Framework Traps (PCCVisionGate)",
+        title: "Isolating OS Beta Vision Attachment Crashes",
         summary:
-          "Bisected a reproducible uncatchable Mach trap (EXC_BAD_ACCESS) inside FoundationModels attachment construction during early OS betas.",
+          "Prevented uncatchable native traps inside early OS beta FoundationModels attachment APIs from crashing the kiosk.",
         bullets: [
-          "Isolated text probes vs. image attachments, verified binary entitlements and .vision runtime capabilities, and traced the trap to Xcode/OS beta SDK drift.",
-          "Added an opt-in PCCVisionGate defaulting OFF so unstable attachment paths cannot crash live kiosks, keeping failures observable and recoverable.",
+          "Bisected text probes vs. image attachments, verified provisioning entitlements, and placed vision attachments behind an opt-in feature gate defaulting OFF so failures stay observable and recoverable.",
         ],
       },
     ],
-    takeaways: [
-      "On-device models are great for perception, but policy reasoning often needs larger models backed by empirical measurement.",
-      "Diagnostic tools must share the exact preprocessing constants of production paths or benchmarks lie.",
-      "Unrecoverable native traps require architectural gates at the boundary, not wishful try/catch blocks.",
-    ],
+    tradeoffAndNext: {
+      tradeoff:
+        "Recency-weighted belief tracking stops single-frame flickering on ambiguous waste, but deliberately loses to lifetime voting when an item is occluded for 3 seconds and misread on return.",
+      doDifferently:
+        "Share one preprocessing module between the live camera pipeline and every diagnostic screen from commit one so test tooling cannot drift to 1,024px crops while production uses 448px.",
+      next:
+        "Retrain the on-device YOLOv8 model on exported 448px crops + log-only PCC judge records, and expand the policy evaluation set well beyond the initial 13 photos.",
+    },
     links: [
       {
         label: "Team Production Repo",
@@ -348,173 +390,31 @@ export const CASE_STUDIES: CaseStudy[] = [
       aspect: "square",
     },
   },
-  {
-    slug: "security-assessment",
-    index: "04",
-    title: "Independent Security Assessment",
-    subtitle: "Evidence-Led External Review of a Production EdTech Platform",
-    category: "Application Security · API Trust Boundaries · Responsible Disclosure",
-    period: "Oct – Nov 2026",
-    role: "Solo Independent Security Researcher",
-    team: "Solo (Read-only external assessment & retest)",
-    tagline:
-      "A read-only external security audit uncovering 20 severity-ranked flaws across login rate limiting, BOLA trust boundaries, and PII exposure, ending in verified fixes.",
-    summary:
-      "Audited the public Next.js bundle, NGINX reverse proxy, ASP.NET Core JSON API surface, DNS/email authentication, and one self-held authenticated account. Delivered a 20-item CVSS-ranked report separating reproduced exposures from unverified hypotheses, then retested to verify sensitive field removal.",
-    stack: [
-      "HTTP API Auditing",
-      "NGINX Rate-Limiting",
-      "ASP.NET Core Surface",
-      "BOLA / IDOR Review",
-      "JWT & CSP Analysis",
-      "DNS / SPF / DMARC",
-      "CVSS Threat Modeling",
-    ],
-    metrics: [
-      { value: "20", label: "Ranked findings", note: "Evidence separated from unverified risks" },
-      { value: "0", label: "Production writes", note: "100% read-only external probes" },
-      { value: "BOLA", label: "Critical exposure class", note: "Cross-boundary session & PII fields" },
-      { value: "Verified", label: "Retest remediation", note: "Email, link & rate fields stripped" },
-    ],
-    highlights: [
-      "Flagged IP-keyed-only NGINX login throttling vulnerable to distributed stuffing while locking out legitimate mobile CGNAT users.",
-      "Identified unthrottled account-lookup endpoints leaking first names and roles alongside over-fetched PII in authenticated responses.",
-      "Delivered a 20-item severity-ranked disclosure report and verified in retesting that exposed emails, meeting links, and pay rates were removed.",
-    ],
-    problem:
-      "A production education platform serving students, parents, and educators had weak boundaries between client bundles, edge rate-limiting, and API response serialization. That left it open to credential stuffing, mass user enumeration, and unintended data leakage.",
-    architectureSummary:
-      "Using strictly non-destructive, read-only requests against public endpoints, client JavaScript chunks, DNS records, and a single user-owned account, I mapped the trust boundary from NGINX ingress down through ASP.NET Core JWT authorization and response DTO serialization. Every finding below is anonymized.",
-    deepDives: [
-      {
-        title: "Ingress & Authentication Surface Gaps",
-        summary:
-          "Mapped how edge rate limits and unauthenticated auth endpoints interacted under realistic threat models.",
-        bullets: [
-          "Observed NGINX limit_req login throttling keyed solely on client IP: easily bypassed by distributing guesses across IPs while triggering false lockouts for users sharing carrier-grade NAT.",
-          "Identified unthrottled pre-login account-check and password-reset endpoints leaking registration status, first names, and role identifiers across predictable phone-number ranges.",
-          "Reviewed legacy weak numeric passwords, non-changeable password flows, browser-side JWT storage, permissive Content-Security-Policy headers, and incomplete email authentication.",
-        ],
-      },
-      {
-        title: "BOLA, Over-Fetched DTOs & Rate Discrepancies",
-        summary:
-          "Audited authenticated API responses for tenant-boundary enforcement and principle-of-least-privilege serialization.",
-        bullets: [
-          "Flagged student/parent personal data exposed inside authenticated session and earnings history payloads beyond what the UI required.",
-          "Detected silent discrepancies between educator teaching rates displayed in the interface and underlying payout records returned by the API.",
-          "Verified public directory responses unnecessarily serialized private email addresses, meeting-room URLs, and compensation metadata.",
-        ],
-      },
-      {
-        title: "Evidence Discipline & Verified Remediation",
-        summary:
-          "Structured the disclosure so engineering leadership could triage high-leverage fixes immediately without noise.",
-        bullets: [
-          "Strictly separated reproduced findings with raw HTTP proof from unverified architectural risks requiring white-box verification.",
-          "Delivered a 20-item CVSS-ranked report with concrete NGINX, DTO-projection, and account-lockout remediation patches.",
-          "Platform leadership acknowledged the report and rolled out fixes; follow-up retesting confirmed exposed email, meeting-link, and rate fields were stripped from public responses.",
-        ],
-      },
-    ],
-    takeaways: [
-      "Per-IP rate limiting without account-level velocity controls fails both security and mobile UX.",
-      "API serializers (DTOs) must explicitly whitelist fields rather than leaking ORM entities or internal pricing.",
-      "Responsible disclosure works best when every report item pairs minimal proof with actionable, drop-in fixes.",
-    ],
-    links: [],
-    cardVisual: {
-      image: "ledger",
-      alt: "Anonymized 20-finding security severity breakdown and verified post-retest payload diff",
-      aspect: "ledger",
-    },
-  },
-  {
-    slug: "backend-foundations",
-    index: "05",
-    title: "DVLD & Backend Fundamentals",
-    subtitle: "3-Tier Licensing System & 21-Month Systems Engineering Foundation",
-    category: "C# / .NET · SQL Server · C++ & DS&A",
-    period: "2024 – Feb 2026",
-    role: "Solo Developer & Author",
-    team: "Solo",
-    tagline:
-      "Twenty-one months of C++, hand-built data structures, SQL, and C#/.NET before shipping a single app, culminating in a strict 3-tier licensing management system.",
-    summary:
-      "Instead of skipping straight to frameworks, I spent nearly two years working through 25 structured courses, 1,329 algorithmic problems, and hand-built data structures, documenting every stage in one public repository capped by DVLD: a 45-view C#/.NET + SQL Server system with zero SQL injection and strict tier boundaries.",
-    stack: [
-      "C#",
-      ".NET Framework",
-      "SQL Server",
-      "Asynchronous ADO.NET",
-      "WinForms",
-      "C++",
-      "Data Structures",
-      "SOLID & Unit Testing",
-    ],
-    metrics: [
-      { value: "45 · 0", label: "UI views & leaked SQL", note: "Zero SQL in Presentation or BLL" },
-      { value: "92 · 222", label: "Query sites & bound params", note: "100% parameterized async ADO.NET" },
-      { value: "1,329", label: "Algorithmic problems", note: "Across C++ & C# fundamentals" },
-      { value: "25 · 18", label: "Courses & working projects", note: "21 months of public commits" },
-    ],
-    highlights: [
-      "Built DVLD across strictly isolated Presentation, Business Logic, and Data Access layers with 92 async query sites and 222 bound SQL parameters.",
-      "Implemented Vision → Written → Street test gating, license renewals, replacements, detainment/release workflows, and RBAC.",
-      "Hand-wrote core C++ data structures from scratch: linked lists, dynamic arrays, stacks, queues, hash maps, trees, graphs, and heaps.",
-    ],
-    problem:
-      "Jumping straight into high-level web ORMs often leaves engineers unable to answer why a query locks, why an abstraction leaks, or how memory and data structures behave underneath. I wanted rock-solid procedural, relational, and architectural instincts first.",
-    architectureSummary:
-      "The 21-month roadmap progresses systematically from C++ memory, bitwise permissions, and custom data structures into SQL Server schema design, ADO.NET, SOLID principles, and REST APIs. Its capstone, DVLD, enforces a strict 3-tier boundary where WinForms never touches SQL and ADO.NET never embeds business rules.",
-    deepDives: [
-      {
-        title: "DVLD: Strict 3-Tier Architecture & Parameterized Data Access",
-        summary:
-          "Architected a full government-style licensing department workflow backed by a normalized SQL Server schema.",
-        bullets: [
-          "Separated 45 WinForms views (DVLD) from domain validation (DVLD_Buisness) and database operations (DVLD_DataAccess).",
-          "Audited the Data Access layer across 92 async ADO.NET command sites using 222 parameterized bindings, with zero raw string interpolation and zero SQL inside UI or business classes.",
-          "Enforced real-world domain invariants: sequential test progression (Vision → Written → Street), active-license deduplication, detainment/release fee tracking, and international permit issuance.",
-        ],
-      },
-      {
-        title: "C++ & Hand-Built Data Structures Foundation",
-        summary:
-          "Solved 1,329 problems and wrote reusable libraries before leaning on managed collections.",
-        bullets: [
-          "Built custom C++ string/date libraries, bitwise permission masks, and multi-iteration console banking/ATM persistence workflows.",
-          "Implemented linked lists, dynamic arrays, stacks, queues, hash maps, trees, graphs, and heaps from scratch to internalize time/space trade-offs.",
-          "Recorded a 10-minute technical YouTube walkthrough breaking down DVLD's 3-tier isolation, async patterns, and relational schema.",
-        ],
-      },
-    ],
-    takeaways: [
-      "Understanding memory, relational normalization, and SQL binding firsthand makes every modern framework trivial to pick up.",
-      "Strict tier boundaries prevent UI convenience shortcuts from turning into unmaintainable business logic.",
-      "Public commit consistency over 21 months built the discipline required to ship complex products later.",
-    ],
-    links: [
-      {
-        label: "Roadmap & DVLD Repo",
-        href: "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap",
-        kind: "github",
-      },
-      {
-        label: "DVLD 10-Min Walkthrough",
-        href: "https://www.youtube.com/watch?v=h2-xbE6Wk3k",
-        kind: "video",
-      },
-    ],
-    cardVisual: {
-      image: "/images/dvld/db-schema.png",
-      alt: "Normalized SQL Server relational database schema diagram for the DVLD licensing system",
-      aspect: "diagram",
-    },
-  },
 ];
 
 export const LAB_PROJECTS: LabProject[] = [
+  {
+    id: "dvld-fundamentals",
+    title: "DVLD · 3-Tier C#/.NET & SQL Server",
+    category: "Backend Foundations · 21-Month Roadmap",
+    period: "2024 – Feb 2026",
+    summary:
+      "Capstone of a 21-month C++, custom data structures, SQL, and C#/.NET roadmap (25 courses, 18 projects): a 45-view licensing system enforcing strict 3-tier isolation with zero SQL in UI or business logic.",
+    details: [
+      "92 asynchronous parameterized ADO.NET query sites with 222 bound parameters and normalized SQL Server tables.",
+      "Preceded by hand-written C++ data structures (linked lists, hash maps, trees, graphs, heaps) and console banking systems.",
+    ],
+    stack: ["C# / .NET", "SQL Server", "Async ADO.NET", "3-Tier Architecture", "C++ & DS&A"],
+    image: "/images/dvld/db-schema.png",
+    imageAlt: "Normalized SQL Server relational schema diagram for the DVLD licensing system",
+    imageAspect: "diagram",
+    githubUrl: "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap",
+    secondaryLink: {
+      label: "10-Min Walkthrough",
+      href: "https://www.youtube.com/watch?v=h2-xbE6Wk3k",
+      kind: "video",
+    },
+  },
   {
     id: "numo",
     title: "Numo · Multimodal Nutrition Tracker",
@@ -535,7 +435,7 @@ export const LAB_PROJECTS: LabProject[] = [
   {
     id: "pcc-tester",
     title: "PCC Tester · AFM & Private Cloud Compute Probe",
-    category: "Developer Tooling · CLI & iOS",
+    category: "Developer Tooling · Python CLI & iOS",
     period: "2026",
     summary:
       "Built a dual Python CLI (pcc) and native SwiftUI diagnostic harness to probe Apple Foundation Models and Private Cloud Compute capabilities, timeouts, and context limits.",

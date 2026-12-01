@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00.000 --> 00:03.750
+Admin login opens the DVLD SYSTEM dashboard and Manage People grid.
+
+00:03.750 --> 00:08.000
+Creating a New Local Driving License Application validates applicant eligibility and fee tier.
+
+00:08.000 --> 00:12.125
+Issuing a license transitions the application to Completed and displays Driver License Info.
+
+00:12.125 --> 00:15.875
+Detain License looks up an active license, calculates fine fees, and locks status.
+
+00:15.875 --> 00:20.500
+Visual Studio walkthrough of strict 3-tier PL, BLL, and async ADO.NET DAL isolation before returning to the dashboard.

@@ -100,17 +100,15 @@ function getSignifier(label: string): ReactNode {
     return (
       <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
         <rect x="1" y="1" width="14" height="14" rx="3" fill="#6D28D9" />
-        <text
-          x="8"
-          y="10.7"
-          textAnchor="middle"
-          fill="#FFFFFF"
-          fontSize="6.5"
-          fontWeight="700"
-          fontFamily="ui-monospace, monospace"
-        >
-          .NET
-        </text>
+        <circle cx="4.3" cy="10.8" r="0.95" fill="#FFFFFF" />
+        <path
+          d="M6.4 11.4V4.8L11.3 11.4V4.8"
+          stroke="#FFFFFF"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          fill="none"
+        />
       </svg>
     );
   }
@@ -120,17 +118,19 @@ function getSignifier(label: string): ReactNode {
     return (
       <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
         <polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" fill="#00599C" />
-        <text
-          x="8"
-          y="10.3"
-          textAnchor="middle"
-          fill="#FFFFFF"
-          fontSize="6.2"
-          fontWeight="700"
-          fontFamily="ui-sans-serif, system-ui, sans-serif"
-        >
-          C++
-        </text>
+        <path
+          d="M7.8 5.9A2.4 2.4 0 1 0 7.8 10.1"
+          stroke="#FFFFFF"
+          strokeWidth="1.45"
+          strokeLinecap="round"
+          fill="none"
+        />
+        <path
+          d="M9.6 7.1V8.9M8.7 8H10.5M12.2 7.1V8.9M11.3 8H13.1"
+          stroke="#FFFFFF"
+          strokeWidth="1.15"
+          strokeLinecap="round"
+        />
       </svg>
     );
   }

@@ -34,6 +34,7 @@ export interface HonorItem {
   issuer: string;
   year: string;
   detail: string;
+  href?: string;
 }
 
 export interface ProofStripItem {
@@ -47,39 +48,43 @@ export const PROFILE = {
   name: "Mohamed Morad",
   title: "Software Engineer",
   location: "Bali, Indonesia",
-  availability: "Open to Relocation & Remote",
+  timezone: "UTC+8",
+  languages: "Arabic (Native) · English (Fluent)",
+  availability: "Backend & Full-Product Roles · Remote (UTC+8) or Relocation",
   availabilityNote:
-    "Based in Bali, Indonesia (UII Informatics degree completes Aug 2027, Academy ends Dec 2026). Open to remote software engineering roles and international relocation.",
+    "Based in Bali, Indonesia (UTC+8) · Native Arabic & Fluent English. Seeking backend or full-product software engineering internships or junior full-time roles starting Dec 2026 (remote or international relocation; B.Sc. Informatics completes Aug 2027).",
   email: "moe.morad@icloud.com",
   github: "https://github.com/mo7morad",
   githubHandle: "mo7morad",
   linkedin: "https://www.linkedin.com/in/momorad/",
   linkedinHandle: "in/momorad",
   academyJourneyUrl: "https://github.com/mo7morad/My_Apple-Developer-Academy_Journey",
+  certificatesUrl:
+    "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap/tree/main/Fundamentals/Certificates",
   headline:
     "Backend-grounded engineer who ships the whole product, from SQL schemas and edge APIs to native Apple apps and applied AI.",
   subheadline:
-    "Before shipping my first app, I spent 21 months deep in C++, data structures, SQL, and C#/.NET. Currently an Apple Developer Academy fellow in Bali, building systems that stay honest and predictable in production.",
+    "Before shipping my first app, I spent 21 months deep in C++, data structures, SQL, and C#/.NET. Currently an Apple Developer Academy @ BINUS learner in Bali, building systems that stay honest and predictable in production.",
   proofStrip: [
     {
       value: "App Store",
       label: "Trippé 2.0, shipped solo",
-      detail: "Live iOS app + cloud API",
+      detail: "Live iOS app + cloud edge API",
+    },
+    {
+      value: "21 routes · 31 migrations",
+      label: "Trippé edge backend",
+      detail: "Cloudflare Workers · Supabase PostgreSQL",
     },
     {
       value: "9.3% → 92.5%",
-      label: "Prices backed by real sources",
-      detail: "2,539 rows · 1,280+ backend tests",
+      label: "Verbatim price quotes",
+      detail: "2,539 legacy rows audited · 1,280+ backend tests",
     },
     {
-      value: "6s → 1.3s",
-      label: "Live vision speed in Sortla",
-      detail: "81% faster after fixing crop size",
-    },
-    {
-      value: "1,329",
-      label: "Algorithm problems solved",
-      detail: "21-month C++, SQL & .NET roadmap",
+      value: "6–8s → ~1.3s",
+      label: "Diagnostic PCC round-trip",
+      detail: "Sortla · ~80% faster after matching 448px crop",
     },
   ] satisfies ProofStripItem[],
   skillGroups: [
@@ -101,7 +106,7 @@ export const PROFILE = {
       ],
       proofLinks: [
         { label: "Trippé", href: "/work/trippe/" },
-        { label: "DVLD", href: "/work/backend-foundations/" },
+        { label: "DVLD (Lab)", href: "/#lab" },
       ],
     },
     {
@@ -145,33 +150,33 @@ export const PROFILE = {
     {
       id: "security",
       category: "Reliability & Security",
-      summary: "Verification beyond happy-path unit tests.",
+      summary: "Verification, data provenance, and boundary enforcement.",
       items: [
+        "App Attest & Turnstile",
+        "PostgreSQL RLS",
+        "Rate Limiting & Auth",
+        "CI Guardrails",
         "Property-Based Testing",
         "Vitest",
         "Data Provenance",
-        "Black-Box API Auditing",
-        "BOLA & Auth Review",
-        "Threat Modeling",
-        "CI Guardrails",
         "Git & Linux SSH",
       ],
       proofLinks: [
-        { label: "Security Audit", href: "/work/security-assessment/" },
+        { label: "Trippé", href: "/work/trippe/" },
         { label: "Digitale", href: "/work/digitale/" },
       ],
     },
   ] satisfies SkillGroup[],
   experience: [
     {
-      role: "Software Engineering & Applied AI Fellow",
+      role: "Learner (Cohort 2026)",
       organization: "Apple Developer Academy @ BINUS",
       location: "Bali, Indonesia",
       period: "Mar 2026 – Dec 2026",
       highlight: "Selected 1 of 220 from 5,000+ applicants · First Egyptian participant in Bali cohort",
       bullets: [
-        "Shipped production iOS/iPadOS and edge-AI systems across international cross-functional teams of engineers, designers, and researchers.",
-        "Architected Trippé solo end-to-end (App Store), co-built the Sortla edge-AI waste-sorting kiosk, and hardened Digitale's SwiftData + CloudKit architecture.",
+        "Built and shipped iOS/iPadOS and edge-AI products in international teams of engineers, designers, and researchers.",
+        "Architected Trippé solo end-to-end (App Store), owned Sortla's decision engine and PCC judge/benchmarks, and hardened Digitale's SwiftData + CloudKit sync.",
       ],
     },
     {
@@ -213,7 +218,7 @@ export const PROFILE = {
       detail: "Recognized for technical execution in web engineering (following 2024 Informatics Expo Finalist).",
     },
     {
-      title: "McKinsey Forward Fellow",
+      title: "McKinsey Forward Program",
       issuer: "McKinsey & Company",
       year: "2026",
       detail: "Completed structured problem-solving, communication, and adaptability leadership curriculum.",
@@ -223,6 +228,7 @@ export const PROFILE = {
       issuer: "Independent Study",
       year: "2024 – 2026",
       detail: "25 course certificates, 18 working software projects, and 1,329 algorithmic problems solved.",
+      href: "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap/tree/main/Fundamentals/Certificates",
     },
   ] satisfies HonorItem[],
 };

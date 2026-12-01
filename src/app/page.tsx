@@ -18,6 +18,8 @@ import { HashLink } from "@/components/ui/HashLink";
 import { PhoneFrame } from "@/components/ui/PhoneFrame";
 import { TechBadge } from "@/components/ui/TechBadge";
 import { DigitaleStoryVideo } from "@/components/work/DigitaleStoryVideo";
+import { DvldLabVisual } from "@/components/work/DvldLabVisual";
+import { SortlaHomeCardVisual } from "@/components/work/SortlaDemoVideo";
 import { TrippeHomeCardVisual } from "@/components/work/TrippeDemoVideo";
 import { PROFILE, type SkillGroup } from "@/data/profile";
 import { CASE_STUDIES, LAB_PROJECTS, type CaseStudy } from "@/data/projects";
@@ -28,33 +30,6 @@ export const metadata: Metadata = {
     canonical: "/",
   },
 };
-
-function SecurityPreviewVisual() {
-  return (
-    <div className="rounded-2xl border border-borderSubtle bg-elevatedSoft p-4 sm:p-5">
-      <div className="overflow-hidden rounded-xl border border-borderSubtle bg-[#0D1119] p-4 font-mono text-xs text-zinc-200">
-        <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5 text-xs text-zinc-400">
-          <span className="truncate">GET /api/v1/educators/[id]</span>
-          <span className="shrink-0 text-emerald-400">Retest OK</span>
-        </div>
-        <pre className="mt-3 whitespace-pre-wrap break-words leading-relaxed">
-{`{
-  "id": "edu_8412",
-  "name": "Instructor A",
-- "email": "a@example.edu",
-- "meet": "meet.edu/r/902",
-- "hourlyRate": 240,
-  "status": "active"
-}`}
-        </pre>
-      </div>
-      <div className="mt-3 flex items-center justify-between gap-2 font-mono text-xs text-inkMuted">
-        <span>20 ranked findings</span>
-        <span>Read-only · 0 writes</span>
-      </div>
-    </div>
-  );
-}
 
 function CaseCardVisual({ study }: { study: CaseStudy }) {
   const wrapWithLink = (content: React.ReactNode) => (
@@ -92,28 +67,6 @@ function CaseCardVisual({ study }: { study: CaseStudy }) {
     );
   }
 
-  if (study.cardVisual.aspect === "ledger") {
-    return wrapWithLink(<SecurityPreviewVisual />);
-  }
-
-  if (study.cardVisual.aspect === "diagram") {
-    return wrapWithLink(
-      <div className="flex flex-col justify-between rounded-2xl border border-borderSubtle bg-elevatedSoft p-4 sm:p-5">
-        <div className="overflow-hidden rounded-xl border border-borderSubtle bg-white p-2">
-          <img
-            src={study.cardVisual.image}
-            alt={study.cardVisual.alt}
-            className="aspect-[16/11] w-full object-contain transition-transform duration-150 ease-out group-hover/visual:scale-[1.015]"
-          />
-        </div>
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-inkMuted">
-          <span>3-Tier Isolation · PL · BLL · DAL</span>
-          <span>92 sites · 222 params</span>
-        </div>
-      </div>
-    );
-  }
-
   if (study.slug === "digitale") {
     return (
       <div className="flex flex-col justify-between rounded-2xl border border-borderSubtle bg-elevatedSoft p-4 sm:p-5">
@@ -132,6 +85,10 @@ function CaseCardVisual({ study }: { study: CaseStudy }) {
     );
   }
 
+  if (study.slug === "sortla") {
+    return <SortlaHomeCardVisual />;
+  }
+
   return wrapWithLink(
     <div className="rounded-2xl border border-borderSubtle bg-elevatedSoft p-4 sm:p-5">
       <div className="overflow-hidden rounded-xl border border-borderSubtle bg-surface">
@@ -143,7 +100,7 @@ function CaseCardVisual({ study }: { study: CaseStudy }) {
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-inkMuted">
         <span>YOLOv8 + Private Cloud Compute</span>
-        <span className="tabular-nums">6–8s → ~1.3s (-81%)</span>
+        <span className="tabular-nums">Diagnostic PCC: 6–8s → ~1.3s</span>
       </div>
     </div>
   );
@@ -191,16 +148,22 @@ export default function HomePage() {
                 <span className="text-inkMuted" aria-hidden="true">
                   ·
                 </span>
-                <span>{PROFILE.location}</span>
-                <span className="hidden text-inkMuted sm:inline" aria-hidden="true">
+                <span>
+                  {PROFILE.location} ({PROFILE.timezone})
+                </span>
+                <span className="text-inkMuted" aria-hidden="true">
                   ·
                 </span>
-                <span className="inline-flex basis-full items-center gap-1.5 text-inkMuted sm:basis-auto">
-                  <span
-                    className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400"
-                    aria-hidden="true"
-                  />
-                  <span>Open to relocation &amp; remote</span>
+                <span>Arabic &amp; English</span>
+              </p>
+              <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-inkMuted sm:text-sm">
+                <span
+                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400"
+                  aria-hidden="true"
+                />
+                <span>
+                  Seeking backend &amp; full-product internships or junior roles · Remote or
+                  relocation (Dec 2026+)
                 </span>
               </p>
             </div>
@@ -246,7 +209,7 @@ export default function HomePage() {
             <a
               href={PROFILE.github}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
               className="inline-flex min-h-[40px] items-center gap-1 rounded-md px-1 text-sm font-medium text-inkSecondary transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <span>GitHub</span>
@@ -255,7 +218,7 @@ export default function HomePage() {
             <a
               href={PROFILE.linkedin}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
               className="inline-flex min-h-[40px] items-center gap-1 rounded-md px-1 text-sm font-medium text-inkSecondary transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <span>LinkedIn</span>
@@ -292,8 +255,8 @@ export default function HomePage() {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-inkSecondary [text-wrap:pretty]">
-            Five case studies across edge APIs, private iCloud sync, applied AI benchmarks,
-            security audits, and 3-tier .NET architecture.
+            Three case studies across edge APIs and PostgreSQL provenance, SwiftData/CloudKit
+            sync, and edge-AI benchmarking.
           </p>
         </div>
 
@@ -403,10 +366,10 @@ export default function HomePage() {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-accent">
-                Engineering Lab &amp; Infrastructure
+                Engineering Lab &amp; Foundations
               </p>
               <h2 className="mt-2 font-serif text-2xl font-normal tracking-[-0.015em] text-inkPrimary [text-wrap:balance] sm:text-3xl">
-                Side tools, prototypes, and my home server
+                Foundations, tools, prototypes, and home server
               </h2>
             </div>
             <a
@@ -420,13 +383,28 @@ export default function HomePage() {
             </a>
           </div>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
             {LAB_PROJECTS.map((item, idx) => (
               <CalmReveal key={item.id} delayMs={idx * 60} className="h-full">
                 <div className="surface-card surface-card-interactive flex h-full flex-col justify-between rounded-2xl p-5 sm:p-6">
                   <div>
+                    {item.id === "dvld-fundamentals" ? (
+                      <DvldLabVisual />
+                    ) : (
+                      item.imageAspect === "diagram" &&
+                      item.image && (
+                        <div className="mb-5 h-48 overflow-hidden rounded-xl border border-borderSubtle bg-white p-2">
+                          <img
+                            src={item.image}
+                            alt={item.imageAlt ?? item.title}
+                            className="h-full w-full object-contain"
+                          />
+                        </div>
+                      )
+                    )}
+
                     {item.imageAspect === "landscape" && item.image && (
-                      <div className="mb-5 h-44 overflow-hidden rounded-xl border border-borderSubtle bg-elevated">
+                      <div className="mb-5 h-48 overflow-hidden rounded-xl border border-borderSubtle bg-elevated">
                         <img
                           src={item.image}
                           alt={item.imageAlt ?? item.title}
@@ -436,10 +414,10 @@ export default function HomePage() {
                     )}
 
                     {item.imageAspect === "phone" && item.image && (
-                      <div className="mb-5 flex h-44 items-center justify-center rounded-xl border border-borderSubtle bg-elevatedSoft py-3">
+                      <div className="mb-5 flex h-48 items-center justify-center rounded-xl border border-borderSubtle bg-elevatedSoft py-3">
                         <PhoneFrame
                           size="xs"
-                          className="h-full max-w-[78px]"
+                          className="h-full max-w-[84px]"
                           screenClassName="h-full"
                         >
                           <img
@@ -452,7 +430,7 @@ export default function HomePage() {
                     )}
 
                     {item.imageAspect === "terminal" && (
-                      <div className="mb-5 flex h-44 flex-col justify-center overflow-x-auto rounded-xl border border-borderSubtle bg-[#0D1119] p-4 font-mono text-xs leading-relaxed text-zinc-300">
+                      <div className="mb-5 flex h-48 flex-col justify-center overflow-x-auto rounded-xl border border-borderSubtle bg-[#0D1119] p-4 font-mono text-xs leading-relaxed text-zinc-300">
                         <div className="mb-2 flex items-center gap-1.5 text-zinc-400">
                           <Terminal className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
                           <span>ssh debian@homelab</span>
@@ -481,17 +459,33 @@ export default function HomePage() {
                     <p className="font-mono text-xs leading-relaxed text-inkMuted">
                       {item.stack.join(" · ")}
                     </p>
-                    {item.githubUrl && (
-                      <a
-                        href={item.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-3 inline-flex min-h-[38px] items-center gap-1.5 rounded-md font-mono text-xs font-medium text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                      >
-                        <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>View Source on GitHub</span>
-                        <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                      </a>
+                    {(item.githubUrl || item.secondaryLink) && (
+                      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                        {item.githubUrl && (
+                          <a
+                            href={item.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md font-mono text-xs font-medium text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                          >
+                            <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>View Source on GitHub</span>
+                            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                          </a>
+                        )}
+                        {item.secondaryLink && (
+                          <a
+                            href={item.secondaryLink.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md font-mono text-xs font-medium text-inkSecondary hover:text-inkPrimary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                          >
+                            <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>{item.secondaryLink.label}</span>
+                            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
                     )}
                   </div>
                 </div>
@@ -517,7 +511,7 @@ export default function HomePage() {
           </div>
           <p className="max-w-md text-sm leading-relaxed text-inkSecondary [text-wrap:pretty]">
             Four core layers used in production across shipped apps, cloud pipelines, and
-            security audits.
+            reliability guardrails.
           </p>
         </div>
 
@@ -666,6 +660,17 @@ export default function HomePage() {
                       <p className="mt-1.5 text-sm leading-relaxed text-inkSecondary">
                         {honor.detail}
                       </p>
+                      {honor.href && (
+                        <a
+                          href={honor.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2 inline-flex items-center gap-1 font-mono text-xs font-medium text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                        >
+                          <span>Verify 25 course certificates on GitHub</span>
+                          <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                        </a>
+                      )}
                     </div>
                   ))}
                 </div>

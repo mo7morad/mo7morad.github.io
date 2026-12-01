@@ -37,7 +37,7 @@ export function Footer() {
                 <a
                   href={PROFILE.github}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-borderSubtle bg-surface px-3.5 text-sm font-medium text-inkSecondary transition-[transform,border-color,color] duration-150 hover:border-borderStrong hover:text-inkPrimary active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <Github className="h-4 w-4" aria-hidden="true" />
@@ -47,7 +47,7 @@ export function Footer() {
                 <a
                   href={PROFILE.linkedin}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-borderSubtle bg-surface px-3.5 text-sm font-medium text-inkSecondary transition-[transform,border-color,color] duration-150 hover:border-borderStrong hover:text-inkPrimary active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <Linkedin className="h-4 w-4" aria-hidden="true" />
@@ -60,7 +60,7 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-borderSubtle pt-6 text-xs text-inkMuted sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Mohamed Morad · Bali, Indonesia · Take your time</p>
+          <p>© {new Date().getFullYear()} Mohamed Morad · Bali, Indonesia (UTC+8)</p>
           <div className="flex flex-wrap items-center gap-5">
             <HashLink
               href="/#work"

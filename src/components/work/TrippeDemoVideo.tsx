@@ -78,9 +78,7 @@ export const TrippeDemoVideo = forwardRef<
   },
   ref
 ) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const userPausedRef = useRef(false);
   const onTimeUpdateRef = useRef(onTimeUpdate);
   const onPlayingChangeRef = useRef(onPlayingChange);
 
@@ -96,17 +94,14 @@ export const TrippeDemoVideo = forwardRef<
         const video = videoRef.current;
         if (!video) return;
         if (video.paused) {
-          userPausedRef.current = false;
           void video.play().catch(() => {});
         } else {
-          userPausedRef.current = true;
           video.pause();
         }
       },
       seekTo(seconds: number) {
         const video = videoRef.current;
         if (!video) return;
-        userPausedRef.current = false;
         video.currentTime = seconds;
         void video.play().catch(() => {});
       },
@@ -116,12 +111,7 @@ export const TrippeDemoVideo = forwardRef<
 
   useEffect(() => {
     const video = videoRef.current;
-    const container = containerRef.current;
-    if (!video || !container) return;
-
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!video) return;
 
     const handlePlay = () => onPlayingChangeRef.current?.(true);
     const handlePause = () => onPlayingChangeRef.current?.(false);
@@ -132,31 +122,7 @@ export const TrippeDemoVideo = forwardRef<
     video.addEventListener("pause", handlePause);
     video.addEventListener("timeupdate", handleTimeUpdate);
 
-    if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
-      return () => {
-        video.removeEventListener("play", handlePlay);
-        video.removeEventListener("pause", handlePause);
-        video.removeEventListener("timeupdate", handleTimeUpdate);
-      };
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting && !userPausedRef.current) {
-            void video.play().catch(() => {});
-          } else if (!entry.isIntersecting && !video.paused) {
-            video.pause();
-          }
-        }
-      },
-      { threshold: 0.35 }
-    );
-
-    observer.observe(container);
-
     return () => {
-      observer.disconnect();
       video.removeEventListener("play", handlePlay);
       video.removeEventListener("pause", handlePause);
       video.removeEventListener("timeupdate", handleTimeUpdate);
@@ -164,7 +130,7 @@ export const TrippeDemoVideo = forwardRef<
   }, []);
 
   return (
-    <div ref={containerRef} className={className}>
+    <div className={className}>
       <video
         ref={videoRef}
         src="/videos/trippe-demo.mp4"
@@ -172,10 +138,17 @@ export const TrippeDemoVideo = forwardRef<
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         aria-label="Trippé 2.0 iOS app walkthrough showing the Rio de Janeiro gateway, clay preference funnel, live Cartagena reveal, and verified Estimated spending ledger"
         className={`${aspectClassName} block w-full bg-[#F6F0E9] object-cover`}
-      />
+      >
+        <track
+          kind="captions"
+          srcLang="en"
+          label="English descriptions"
+          src="/videos/trippe-demo.vtt"
+        />
+      </video>
     </div>
   );
 });
@@ -194,12 +167,12 @@ export function TrippeHomeCardVisual() {
           isPlaying ? "Pause Trippé app walkthrough" : "Play Trippé app walkthrough"
         }
         title={isPlaying ? "Pause walkthrough" : "Play walkthrough"}
-        className="absolute top-3.5 right-3.5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-borderSubtle bg-surface/90 text-inkPrimary shadow-sm backdrop-blur-sm transition-[transform,background-color,border-color] duration-150 hover:border-borderStrong hover:bg-surface active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="absolute top-3.5 right-3.5 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-borderSubtle bg-surface/95 text-inkPrimary shadow-sm backdrop-blur-sm transition-[transform,background-color,border-color] duration-150 hover:border-borderStrong hover:bg-surface active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         {isPlaying ? (
-          <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+          <Pause className="h-4 w-4" aria-hidden="true" />
         ) : (
-          <Play className="h-3.5 w-3.5 translate-x-[0.5px]" aria-hidden="true" />
+          <Play className="h-4 w-4 translate-x-[0.5px]" aria-hidden="true" />
         )}
       </button>
 
