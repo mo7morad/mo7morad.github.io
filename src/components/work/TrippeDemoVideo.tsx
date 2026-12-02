@@ -1,6 +1,5 @@
 "use client";
 
-import { Pause, Play } from "lucide-react";
 import Link from "next/link";
 import {
   forwardRef,
@@ -10,6 +9,10 @@ import {
   useState,
 } from "react";
 import { PhoneFrame } from "@/components/ui/PhoneFrame";
+import {
+  useAutoPlayInView,
+  VideoOverlayPlayButton,
+} from "@/components/work/VideoControls";
 
 export interface TrippeDemoChapter {
   id: string;
@@ -81,6 +84,7 @@ export const TrippeDemoVideo = forwardRef<
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const onTimeUpdateRef = useRef(onTimeUpdate);
   const onPlayingChangeRef = useRef(onPlayingChange);
+  const { togglePlayback, resetUserPaused } = useAutoPlayInView(videoRef);
 
   useEffect(() => {
     onTimeUpdateRef.current = onTimeUpdate;
@@ -90,23 +94,16 @@ export const TrippeDemoVideo = forwardRef<
   useImperativeHandle(
     ref,
     () => ({
-      togglePlayback() {
-        const video = videoRef.current;
-        if (!video) return;
-        if (video.paused) {
-          void video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      },
+      togglePlayback,
       seekTo(seconds: number) {
         const video = videoRef.current;
         if (!video) return;
+        resetUserPaused();
         video.currentTime = seconds;
         void video.play().catch(() => {});
       },
     }),
-    []
+    [togglePlayback, resetUserPaused]
   );
 
   useEffect(() => {
@@ -159,22 +156,14 @@ export function TrippeHomeCardVisual() {
 
   return (
     <div className="relative flex flex-col items-center justify-center rounded-2xl border border-borderSubtle bg-elevatedSoft p-5 sm:p-6">
-      <button
-        type="button"
-        onClick={() => videoRef.current?.togglePlayback()}
-        aria-pressed={isPlaying}
-        aria-label={
+      <VideoOverlayPlayButton
+        isPlaying={isPlaying}
+        onToggle={() => videoRef.current?.togglePlayback()}
+        ariaLabel={
           isPlaying ? "Pause Trippé app walkthrough" : "Play Trippé app walkthrough"
         }
         title={isPlaying ? "Pause walkthrough" : "Play walkthrough"}
-        className="absolute top-3.5 right-3.5 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-borderSubtle bg-surface/95 text-inkPrimary shadow-sm backdrop-blur-sm transition-[transform,background-color,border-color] duration-150 hover:border-borderStrong hover:bg-surface active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-      >
-        {isPlaying ? (
-          <Pause className="h-4 w-4" aria-hidden="true" />
-        ) : (
-          <Play className="h-4 w-4 translate-x-[0.5px]" aria-hidden="true" />
-        )}
-      </button>
+      />
 
       <Link
         href="/work/trippe/"

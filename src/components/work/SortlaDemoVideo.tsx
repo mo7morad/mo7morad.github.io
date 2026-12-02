@@ -1,6 +1,5 @@
 "use client";
 
-import { Pause, Play } from "lucide-react";
 import Link from "next/link";
 import {
   forwardRef,
@@ -9,6 +8,10 @@ import {
   useRef,
   useState,
 } from "react";
+import {
+  useAutoPlayInView,
+  VideoOverlayPlayButton,
+} from "@/components/work/VideoControls";
 
 export interface SortlaDemoChapter {
   id: string;
@@ -85,6 +88,7 @@ export const SortlaDemoVideo = forwardRef<
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const onTimeUpdateRef = useRef(onTimeUpdate);
   const onPlayingChangeRef = useRef(onPlayingChange);
+  const { togglePlayback, resetUserPaused } = useAutoPlayInView(videoRef);
 
   useEffect(() => {
     onTimeUpdateRef.current = onTimeUpdate;
@@ -94,23 +98,16 @@ export const SortlaDemoVideo = forwardRef<
   useImperativeHandle(
     ref,
     () => ({
-      togglePlayback() {
-        const video = videoRef.current;
-        if (!video) return;
-        if (video.paused) {
-          void video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      },
+      togglePlayback,
       seekTo(seconds: number) {
         const video = videoRef.current;
         if (!video) return;
+        resetUserPaused();
         video.currentTime = seconds;
         void video.play().catch(() => {});
       },
     }),
-    []
+    [togglePlayback, resetUserPaused]
   );
 
   useEffect(() => {
@@ -164,22 +161,14 @@ export function SortlaHomeCardVisual() {
   return (
     <div className="rounded-2xl border border-borderSubtle bg-elevatedSoft p-4 sm:p-5">
       <div className="relative overflow-hidden rounded-xl border-2 border-zinc-800 bg-zinc-950 shadow-device dark:border-zinc-700">
-        <button
-          type="button"
-          onClick={() => videoRef.current?.togglePlayback()}
-          aria-pressed={isPlaying}
-          aria-label={
+        <VideoOverlayPlayButton
+          isPlaying={isPlaying}
+          onToggle={() => videoRef.current?.togglePlayback()}
+          ariaLabel={
             isPlaying ? "Pause Sortla CV feed" : "Play Sortla CV feed"
           }
           title={isPlaying ? "Pause CV feed" : "Play CV feed"}
-          className="absolute top-3 right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-zinc-900/80 text-white shadow-sm backdrop-blur-sm transition-[transform,background-color] duration-150 hover:bg-zinc-900 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-        >
-          {isPlaying ? (
-            <Pause className="h-4 w-4" aria-hidden="true" />
-          ) : (
-            <Play className="h-4 w-4 translate-x-[0.5px]" aria-hidden="true" />
-          )}
-        </button>
+        />
 
         <Link
           href="/work/sortla/"

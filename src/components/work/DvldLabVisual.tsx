@@ -1,12 +1,17 @@
 "use client";
 
-import { Database, Pause, Play } from "lucide-react";
+import { Database, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import {
+  useAutoPlayInView,
+  VideoOverlayPlayButton,
+} from "@/components/work/VideoControls";
 
 export function DvldLabVisual() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [mode, setMode] = useState<"demo" | "schema">("demo");
   const [isPlaying, setIsPlaying] = useState(false);
+  const { togglePlayback } = useAutoPlayInView(videoRef, mode === "demo");
 
   useEffect(() => {
     const video = videoRef.current;
@@ -24,16 +29,6 @@ export function DvldLabVisual() {
     };
   }, []);
 
-  const handleTogglePlayback = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      void video.play().catch(() => {});
-    } else {
-      video.pause();
-    }
-  };
-
   const switchMode = (nextMode: "demo" | "schema") => {
     if (nextMode === "schema" && videoRef.current && !videoRef.current.paused) {
       videoRef.current.pause();
@@ -47,7 +42,7 @@ export function DvldLabVisual() {
       <div
         role="group"
         aria-label="DVLD visual mode"
-        className="absolute top-2.5 left-2.5 z-10 inline-flex rounded-lg border border-white/15 bg-zinc-950/80 p-0.5 backdrop-blur-sm"
+        className="absolute top-3 left-3 z-10 inline-flex rounded-lg border border-white/15 bg-zinc-950/80 p-0.5 backdrop-blur-sm"
       >
         <button
           type="button"
@@ -98,20 +93,12 @@ export function DvldLabVisual() {
           />
         </video>
 
-        <button
-          type="button"
-          onClick={handleTogglePlayback}
-          aria-pressed={isPlaying}
-          aria-label={isPlaying ? "Pause DVLD workflow preview" : "Play DVLD workflow preview"}
+        <VideoOverlayPlayButton
+          isPlaying={isPlaying}
+          onToggle={togglePlayback}
+          ariaLabel={isPlaying ? "Pause DVLD workflow preview" : "Play DVLD workflow preview"}
           title={isPlaying ? "Pause preview" : "Play preview"}
-          className="absolute top-2.5 right-2.5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-zinc-950/80 text-white shadow-sm backdrop-blur-sm transition-[transform,background-color] duration-150 hover:bg-zinc-900 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-        >
-          {isPlaying ? (
-            <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-          ) : (
-            <Play className="h-3.5 w-3.5 translate-x-[0.5px]" aria-hidden="true" />
-          )}
-        </button>
+        />
       </div>
 
       {/* Normalized SQL Server ER Schema View */}

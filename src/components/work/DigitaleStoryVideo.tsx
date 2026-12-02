@@ -1,8 +1,11 @@
 "use client";
 
-import { Pause, Play } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import {
+  useAutoPlayInView,
+  VideoOverlayPlayButton,
+} from "@/components/work/VideoControls";
 
 interface DigitaleStoryVideoProps {
   className?: string;
@@ -15,12 +18,13 @@ interface DigitaleStoryVideoProps {
 export function DigitaleStoryVideo({
   className = "",
   aspectClassName = "aspect-[1566/1080]",
-  controlsPosition = "bottom-right",
+  controlsPosition = "top-right",
   href,
   linkLabel = "Open Digitale case study",
 }: DigitaleStoryVideoProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const { togglePlayback } = useAutoPlayInView(videoRef);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -38,19 +42,8 @@ export function DigitaleStoryVideo({
     };
   }, []);
 
-  const handleTogglePlayback = () => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    if (video.paused) {
-      void video.play().catch(() => {});
-    } else {
-      video.pause();
-    }
-  };
-
   const positionClass =
-    controlsPosition === "top-right" ? "top-3 right-3" : "bottom-3 right-3";
+    controlsPosition === "bottom-right" ? "bottom-3 right-3" : "top-3 right-3";
 
   const videoElement = (
     <video
@@ -87,22 +80,15 @@ export function DigitaleStoryVideo({
         videoElement
       )}
 
-      <button
-        type="button"
-        onClick={handleTogglePlayback}
-        aria-pressed={isPlaying}
-        aria-label={
+      <VideoOverlayPlayButton
+        isPlaying={isPlaying}
+        onToggle={togglePlayback}
+        positionClassName={positionClass}
+        ariaLabel={
           isPlaying ? "Pause Digitale story preview" : "Play Digitale story preview"
         }
         title={isPlaying ? "Pause preview" : "Play preview"}
-        className={`absolute ${positionClass} z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-zinc-900/80 text-white shadow-sm backdrop-blur-sm transition-[transform,background-color] duration-150 hover:bg-zinc-900 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent`}
-      >
-        {isPlaying ? (
-          <Pause className="h-4 w-4" aria-hidden="true" />
-        ) : (
-          <Play className="h-4 w-4 translate-x-[0.5px]" aria-hidden="true" />
-        )}
-      </button>
+      />
     </div>
   );
 }
