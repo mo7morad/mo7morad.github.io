@@ -74,7 +74,7 @@ function CaseCardVisual({ study }: { study: CaseStudy }) {
   if (study.slug === "digitale") {
     return (
       <div className="flex flex-col justify-between rounded-2xl border border-borderSubtle bg-elevatedSoft p-4 sm:p-5">
-        <div className="overflow-hidden rounded-2xl border-4 border-zinc-800 bg-sky-50 shadow-device dark:border-zinc-700">
+        <div className="overflow-hidden rounded-2xl border-4 border-zinc-800 bg-sky-50 shadow-device">
           <DigitaleStoryVideo
             href={`/work/${study.slug}/`}
             linkLabel={`Open ${study.title} case study`}
@@ -166,7 +166,7 @@ export default function HomePage() {
               </p>
               <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-inkMuted sm:text-sm">
                 <span
-                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600"
                   aria-hidden="true"
                 />
                 <span>Open to Backend &amp; Software Engineering roles · Remote or relocation</span>

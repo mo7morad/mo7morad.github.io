@@ -567,7 +567,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                         </p>
                       </div>
                       <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3">
-                        <p className="font-mono text-xs text-emerald-700 dark:text-emerald-400">
+                        <p className="font-mono text-xs text-emerald-700">
                           Rebuilt Pipeline
                         </p>
                         <p className="mt-1 text-lg font-semibold text-inkPrimary">92.5% verbatim quotes</p>
@@ -682,7 +682,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                         </p>
                       </div>
                       <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3">
-                        <p className="font-mono text-xs text-emerald-700 dark:text-emerald-400">
+                        <p className="font-mono text-xs text-emerald-700">
                           Rebuilt Pipeline
                         </p>
                         <p className="mt-1 text-lg font-semibold text-inkPrimary">92.5% verbatim quotes</p>
@@ -801,11 +801,11 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
     const badgeToneClass = (tone: (typeof SORTLA_FRAME_EVIDENCE)[number]["tone"]) => {
       switch (tone) {
         case "emerald":
-          return "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400";
+          return "border-emerald-500/30 bg-emerald-500/10 text-emerald-700";
         case "amber":
-          return "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300";
+          return "border-amber-500/30 bg-amber-500/10 text-amber-700";
         case "warning":
-          return "border-amber-500/40 bg-amber-500/15 text-amber-800 dark:text-amber-300";
+          return "border-amber-500/40 bg-amber-500/15 text-amber-800";
         default:
           return "border-borderSubtle bg-elevated text-inkSecondary";
       }
@@ -828,7 +828,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
         <div>
           <div className="flex justify-between text-xs font-medium">
             <span className="text-inkSecondary">Private Cloud Compute Judge (n=13)</span>
-            <span className="font-mono text-emerald-700 dark:text-emerald-400">13/13 · 100%</span>
+            <span className="font-mono text-emerald-700">13/13 · 100%</span>
           </div>
           <div className="mt-1.5 h-2 rounded-full bg-borderSubtle">
             <div className="h-full rounded-full bg-emerald-500" style={{ width: "100%" }} />
@@ -840,7 +840,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
             <p className="mt-0.5 text-sm font-semibold text-inkPrimary">6–8s PCC round-trip</p>
           </div>
           <div>
-            <span className="font-mono text-emerald-700 dark:text-emerald-400">
+            <span className="font-mono text-emerald-700">
               448px unified crop
             </span>
             <p className="mt-0.5 text-sm font-semibold text-inkPrimary">~1.3s (~80% faster)</p>
@@ -938,7 +938,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                 </div>
 
                 <div className="mt-6 grid items-center gap-6 lg:grid-cols-[1.25fr_1fr]">
-                  <div className="overflow-hidden rounded-2xl border-4 border-zinc-800 bg-zinc-950 shadow-device dark:border-zinc-700">
+                  <div className="overflow-hidden rounded-2xl border-4 border-zinc-800 bg-zinc-950 shadow-device">
                     <SortlaDemoVideo
                       ref={sortlaVideoRef}
                       onTimeUpdate={handleSortlaTimeUpdate}
@@ -1160,7 +1160,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
       </div>
 
       <div className="mt-6 grid items-center gap-6 lg:grid-cols-[1.2fr_1fr]">
-        <div className="overflow-hidden rounded-2xl border-4 border-zinc-800 bg-sky-50 shadow-device dark:border-zinc-700">
+        <div className="overflow-hidden rounded-2xl border-4 border-zinc-800 bg-sky-50 shadow-device">
           <DigitaleStoryVideo aspectClassName="aspect-[1566/1080]" />
           <div className="flex items-center justify-between gap-2 bg-surface px-4 py-2.5 text-xs">
             <span className="font-medium text-inkPrimary">
@@ -1231,19 +1231,19 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
 
         {digitaleTab === "sync" && (
           <div className="space-y-2.5 rounded-xl border border-borderSubtle bg-elevatedSoft p-4 font-mono text-xs text-inkSecondary">
-            <p className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
+            <p className="flex items-center gap-2 text-emerald-700">
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               Swift Testing: unversioned -&gt; v1 store migration verified
             </p>
-            <p className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
+            <p className="flex items-center gap-2 text-emerald-700">
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               Atomic save rollback: failed writes leave 0 orphan rows
             </p>
-            <p className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
+            <p className="flex items-center gap-2 text-emerald-700">
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               Local-only fallback when CloudKit unentitled
             </p>
-            <p className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
+            <p className="flex items-center gap-2 text-emerald-700">
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               Pre-merge CI blocks personal signing overrides
             </p>

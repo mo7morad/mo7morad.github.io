@@ -8,7 +8,6 @@ import { AmbientMusic } from "@/components/ui/AmbientMusic";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { HashLink } from "@/components/ui/HashLink";
 import { ReadingProgress } from "@/components/ui/ReadingProgress";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const NAV_LINKS = [
   { label: "Work", href: "/#work", sectionId: "work" },
@@ -152,7 +151,6 @@ export function Navbar() {
 
           <div className="flex items-center gap-1">
             <AmbientMusic />
-            <ThemeToggle />
             <button
               ref={menuButtonRef}
               type="button"

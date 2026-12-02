@@ -574,7 +574,7 @@ export function CaseStudyDiagram({ slug }: { slug: ProjectSlug }) {
               </p>
             </div>
             <div className="rounded-lg border border-borderSubtle bg-surface p-3.5">
-              <p className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <p className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-emerald-700">
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                 Guardrail &amp; Trade-off
               </p>

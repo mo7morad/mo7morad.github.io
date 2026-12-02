@@ -29,17 +29,14 @@ const jetbrainsMono = JetBrains_Mono({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F8F5F0" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B0E14" },
-  ],
+  themeColor: "#F8F5F0",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Mohamed (Moe) Morad · Software Engineer | Backend, iOS & AI",
-    template: "%s · Mohamed (Moe) Morad",
+    default: "Mohamed Morad · Software Engineer | Backend, iOS & AI",
+    template: "%s · Mohamed Morad",
   },
   description:
     "Portfolio of Mohamed (Moe) Morad, backend and iOS software engineer at Apple Developer Academy @ BINUS Bali (UII CS). Creator of Trippé, Digitale, and Sortla.",
@@ -87,11 +84,11 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Mohamed (Moe) Morad · Software Engineer | Backend, iOS & AI",
+    title: "Mohamed Morad · Software Engineer | Backend, iOS & AI",
     description:
       "Backend-grounded software intern engineer at Apple Developer Academy @ BINUS Bali shipping cloud APIs, PostgreSQL pipelines, native Apple apps, and applied AI.",
     url: `${SITE_URL}/`,
-    siteName: "Mohamed (Moe) Morad",
+    siteName: "Mohamed Morad",
     type: "website",
     locale: "en_US",
     images: [
@@ -99,34 +96,18 @@ export const metadata: Metadata = {
         url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
-        alt: "Mohamed (Moe) Morad · Software Engineer Portfolio",
+        alt: "Mohamed Morad · Software Engineer Portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohamed (Moe) Morad · Software Engineer | Backend, iOS & AI",
+    title: "Mohamed Morad · Software Engineer | Backend, iOS & AI",
     description:
       "Mohamed (Moe) Morad: software engineer building reliable cloud APIs, PostgreSQL pipelines, native Apple apps, and applied AI systems.",
     images: [OG_IMAGE_PATH],
   },
 };
-
-const themeScript = `
-(function () {
-  try {
-    var saved = localStorage.getItem('portfolio-theme');
-    var useDark = saved === 'dark';
-    if (useDark) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  } catch (e) {
-    document.documentElement.classList.remove('dark');
-  }
-})();
-`;
 
 export default function RootLayout({
   children,
@@ -137,12 +118,10 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${inter.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
-      suppressHydrationWarning
     >
       <head>
         <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
         <link rel="alternate" type="text/plain" title="LLMs Full Dossier" href="/llms-full.txt" />
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-screen bg-canvas font-sans text-inkPrimary antialiased">
         <a

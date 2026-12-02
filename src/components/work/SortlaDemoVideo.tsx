@@ -160,7 +160,7 @@ export function SortlaHomeCardVisual() {
 
   return (
     <div className="rounded-2xl border border-borderSubtle bg-elevatedSoft p-4 sm:p-5">
-      <div className="relative overflow-hidden rounded-xl border-2 border-zinc-800 bg-zinc-950 shadow-device dark:border-zinc-700">
+      <div className="relative overflow-hidden rounded-xl border-2 border-zinc-800 bg-zinc-950 shadow-device">
         <VideoOverlayPlayButton
           isPlaying={isPlaying}
           onToggle={() => videoRef.current?.togglePlayback()}
@@ -193,7 +193,7 @@ export function SortlaHomeCardVisual() {
               Recyclable
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-zinc-600 dark:bg-zinc-400" aria-hidden="true" />
+              <span className="h-2 w-2 rounded-full bg-zinc-600" aria-hidden="true" />
               Residual
             </span>
           </div>

@@ -28,30 +28,6 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-html.dark {
-  --bg-canvas: #0B0E14;
-  --bg-surface: #121722;
-  --bg-elevated: #192030;
-  --bg-elevated-soft: rgba(25, 32, 48, 0.72);
-  --bg-nav: rgba(11, 14, 20, 0.84);
-  --bg-band: #0F141E;
-  --border-subtle: rgba(226, 232, 240, 0.085);
-  --border-strong: rgba(226, 232, 240, 0.18);
-  --text-primary: #F4F6FA;
-  --text-secondary: #A9B4C7;
-  --text-muted: #8E9BB3;
-  --accent: #7DD3FC;
-  --accent-ink: #08121D;
-  --accent-soft: rgba(125, 211, 252, 0.12);
-  --accent-warm: #F6C177;
-  --accent-warm-soft: rgba(246, 193, 119, 0.12);
-  --grid-line: rgba(148, 163, 184, 0.03);
-  --selection-bg: #0369A1;
-  --selection-text: #F8FAFC;
-  --ambient-glow-1: rgba(56, 189, 248, 0.065);
-  --ambient-glow-2: rgba(129, 140, 248, 0.05);
-}
-
 ::selection {
   background-color: var(--selection-bg);
   color: var(--selection-text);
@@ -109,27 +85,10 @@ a {
   box-shadow: 0 1px 2px rgba(44, 36, 28, 0.04), 0 10px 28px -16px rgba(44, 36, 28, 0.09);
 }
 
-html.dark .surface-card {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.028) 0%, rgba(255, 255, 255, 0) 100%),
-    var(--bg-surface);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.06) inset,
-    0 24px 48px -24px rgba(0, 0, 0, 0.8);
-}
-
 .surface-card-featured {
   background:
     radial-gradient(130% 100% at 92% 6%, rgba(184, 109, 64, 0.08), transparent 60%),
     var(--bg-surface);
-}
-
-html.dark .surface-card-featured {
-  background:
-    radial-gradient(120% 95% at 88% 6%, rgba(125, 211, 252, 0.1), transparent 58%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0) 100%),
-    var(--bg-surface);
-  border-color: rgba(125, 211, 252, 0.16);
 }
 
 .surface-card-interactive {
@@ -143,13 +102,6 @@ html.dark .surface-card-featured {
   .surface-card-interactive:hover {
     border-color: var(--border-strong);
     transform: translateY(-2px);
-  }
-
-  html.dark .surface-card-interactive:hover {
-    border-color: rgba(125, 211, 252, 0.28);
-    box-shadow:
-      0 1px 0 rgba(125, 211, 252, 0.14) inset,
-      0 28px 56px -24px rgba(0, 0, 0, 0.86);
   }
 }
 
