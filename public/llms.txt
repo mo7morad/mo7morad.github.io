@@ -1,6 +1,6 @@
 # Mohamed (Moe) Morad
 
-> Also known as Moe Morad. Backend-grounded software engineer at Apple Developer Academy @ BINUS in Bali, Indonesia (UTC+8; selected 1 of 220 from 5,000+ applicants). Arabic (Native), English (Fluent). Open to backend and software engineering roles, remote or international relocation. Grounded in 21 months of C++, data structures, SQL, and C#/.NET fundamentals before shipping cloud APIs, PostgreSQL pipelines, native iOS/iPadOS apps, and edge-AI benchmarks.
+> Also known as Moe Morad. Backend-grounded software engineer intern at Apple Developer Academy @ BINUS in Bali, Indonesia (UTC+8; selected 1 of 220 from 5,000+ applicants). Arabic (Native), English (Fluent). Open to backend and software engineering roles, remote or international relocation. Grounded in 21 months of C++, data structures, SQL, and C#/.NET fundamentals before shipping cloud APIs, PostgreSQL pipelines, native iOS/iPadOS apps, and edge-AI benchmarks.
 
 ## Core Pages
 

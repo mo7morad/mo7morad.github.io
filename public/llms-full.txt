@@ -12,7 +12,7 @@
 
 ## Summary
 
-Mohamed (Moe) Morad is a backend-grounded software engineer at Apple Developer Academy @ BINUS Bali, shipping systems from SQL schemas and edge APIs to native Apple apps and applied AI. Before shipping a single app, he spent 21 months sequentially working through C++, hand-built data structures, 1,329 algorithmic problems, SQL Server, and C#/.NET (25 courses, 18 working projects). At Apple Developer Academy @ BINUS Bali (Cohort 2026 learner; selected 1 of 220 from 5,000+ applicants; first Egyptian participant in the Bali cohort), he shipped Trippé solo to the App Store, owned Sortla's decision engine and PCC benchmarks, and hardened Digitale's SwiftData + CloudKit persistence layer.
+Mohamed (Moe) Morad is a backend-grounded software enginee intern at Apple Developer Academy @ BINUS Bali, shipping systems from SQL schemas and edge APIs to native Apple apps and applied AI. Before shipping a single app, he spent 21 months sequentially working through C++, hand-built data structures, 1,329 algorithmic problems, SQL Server, and C#/.NET (25 courses, 18 working projects). At Apple Developer Academy @ BINUS Bali (Cohort 2026 learner; selected 1 of 220 from 5,000+ applicants; first Egyptian participant in the Bali cohort), he shipped Trippé solo to the App Store, owned Sortla's decision engine and PCC benchmarks, and hardened Digitale's SwiftData + CloudKit persistence layer.
 
 ---
 

@@ -89,7 +89,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Mohamed (Moe) Morad · Software Engineer | Backend, iOS & AI",
     description:
-      "Backend-grounded software engineer at Apple Developer Academy @ BINUS Bali shipping cloud APIs, PostgreSQL pipelines, native Apple apps, and applied AI.",
+      "Backend-grounded software intern engineer at Apple Developer Academy @ BINUS Bali shipping cloud APIs, PostgreSQL pipelines, native Apple apps, and applied AI.",
     url: `${SITE_URL}/`,
     siteName: "Mohamed (Moe) Morad",
     type: "website",

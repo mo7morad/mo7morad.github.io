@@ -62,7 +62,7 @@ export const PROFILE = {
   certificatesUrl:
     "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap/tree/main/Fundamentals/Certificates",
   headline:
-    "Backend-grounded software engineer at Apple Developer Academy, shipping systems from SQL schemas and edge APIs to native Apple apps and applied AI.",
+    "Backend-grounded software engineer intern at Apple Developer Academy, shipping systems from SQL schemas and edge APIs to native Apple apps and applied AI.",
   subheadline:
     "Before shipping my first app, I spent 21 months deep in C++, data structures, SQL, and C#/.NET. Selected 1 of 220 from 5,000+ applicants in Bali, I build products that stay honest and predictable in production.",
   proofStrip: [
