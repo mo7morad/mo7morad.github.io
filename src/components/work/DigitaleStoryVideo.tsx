@@ -49,7 +49,7 @@ export function DigitaleStoryVideo({
     <video
       ref={videoRef}
       src="/videos/digitale-stories.mp4"
-      poster="/images/digitale/story-scene.png"
+      poster="/images/digitale/story-scene.webp"
       muted
       loop
       playsInline

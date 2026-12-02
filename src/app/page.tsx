@@ -56,6 +56,10 @@ function CaseCardVisual({ study }: { study: CaseStudy }) {
           <img
             src={study.cardVisual.image}
             alt={study.cardVisual.alt}
+            width={720}
+            height={1565}
+            loading="lazy"
+            decoding="async"
             className="aspect-[1320/2868] w-full object-cover"
           />
         </PhoneFrame>
@@ -95,6 +99,8 @@ function CaseCardVisual({ study }: { study: CaseStudy }) {
         <img
           src={study.cardVisual.image}
           alt={study.cardVisual.alt}
+          loading="lazy"
+          decoding="async"
           className="aspect-[4/3] w-full object-cover transition-transform duration-150 ease-out group-hover/visual:scale-[1.015]"
         />
       </div>
@@ -134,8 +140,12 @@ export default function HomePage() {
           <div className="flex items-center gap-4 sm:gap-5">
             <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full bg-elevated ring-1 ring-borderStrong/60 sm:h-[72px] sm:w-[72px]">
               <img
-                src="/images/profile-academy.jpg"
-                alt="Portrait of Mohamed Morad"
+                src="/images/profile-academy.webp"
+                alt="Portrait of Mohamed Morad at Apple Developer Academy"
+                width={72}
+                height={72}
+                fetchPriority="high"
+                decoding="async"
                 className="h-full w-full scale-[1.8] object-cover object-[45%_44%]"
               />
             </div>
@@ -148,23 +158,18 @@ export default function HomePage() {
                 <span className="text-inkMuted" aria-hidden="true">
                   ·
                 </span>
-                <span>
-                  {PROFILE.location} ({PROFILE.timezone})
-                </span>
+                <span>Apple Developer Academy @ BINUS</span>
                 <span className="text-inkMuted" aria-hidden="true">
                   ·
                 </span>
-                <span>Arabic &amp; English</span>
+                <span>{PROFILE.location}</span>
               </p>
               <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-inkMuted sm:text-sm">
                 <span
                   className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400"
                   aria-hidden="true"
                 />
-                <span>
-                  Seeking backend &amp; full-product internships or junior roles · Remote or
-                  relocation (Dec 2026+)
-                </span>
+                <span>Open to Backend &amp; Software Engineering roles · Remote or relocation</span>
               </p>
             </div>
           </div>
@@ -266,16 +271,12 @@ export default function HomePage() {
               <article className="surface-card surface-card-interactive group rounded-2xl p-6 sm:rounded-3xl sm:p-8">
                 <div className="grid items-center gap-8 lg:grid-cols-12">
                   <div className="min-w-0 space-y-5 lg:col-span-7">
-                    <p className="font-mono text-xs leading-relaxed text-inkMuted">
-                      <span className="font-medium tabular-nums text-accent">{study.index}</span>
-                      {" · "}
-                      <span className="text-inkSecondary">{study.category}</span>
-                      {" · "}
-                      <span className="tabular-nums">{study.period}</span>
+                    <p className="font-mono text-[11px] tabular-nums text-inkMuted">
+                      {study.index} · {study.category} · {study.period}
                     </p>
 
                     <div>
-                      <h3 className="font-serif text-2xl font-normal leading-[1.15] tracking-[-0.015em] text-inkPrimary [text-wrap:balance] sm:text-[1.75rem]">
+                      <h3 className="font-serif text-2xl font-normal leading-[1.15] tracking-[-0.015em] text-inkPrimary [text-wrap:balance] sm:text-[1.85rem]">
                         <Link
                           href={`/work/${study.slug}/`}
                           className="rounded transition-colors duration-150 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
@@ -283,15 +284,15 @@ export default function HomePage() {
                           {study.title}
                         </Link>
                       </h3>
-                      <p className="mt-1 text-sm text-inkMuted">{study.subtitle}</p>
+                      <p className="mt-1 text-sm font-medium text-inkSecondary">{study.subtitle}</p>
                     </div>
 
-                    <p className="max-w-[56ch] text-[15px] leading-[1.6] text-inkSecondary [text-wrap:pretty]">
+                    <p className="max-w-[56ch] text-[15px] leading-[1.65] text-inkSecondary [text-wrap:pretty]">
                       {study.tagline}
                     </p>
 
                     {/* Clean 3-Metric Row */}
-                    <dl className="grid grid-cols-3 gap-4 border-t border-borderSubtle pt-4">
+                    <dl className="grid grid-cols-3 gap-4 border-t border-borderSubtle/70 pt-4">
                       {study.metrics.slice(0, 3).map((metric) => (
                         <div key={metric.label} className="min-w-0">
                           <dt className="font-mono text-sm font-semibold tabular-nums text-inkPrimary sm:text-base">
@@ -303,10 +304,6 @@ export default function HomePage() {
                         </div>
                       ))}
                     </dl>
-
-                    <p className="font-mono text-xs leading-relaxed text-inkMuted">
-                      {study.stack.slice(0, 5).join(" · ")}
-                    </p>
 
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
                       <Link
@@ -397,6 +394,10 @@ export default function HomePage() {
                           <img
                             src={item.image}
                             alt={item.imageAlt ?? item.title}
+                            width={2000}
+                            height={1451}
+                            loading="lazy"
+                            decoding="async"
                             className="h-full w-full object-contain"
                           />
                         </div>
@@ -408,6 +409,10 @@ export default function HomePage() {
                         <img
                           src={item.image}
                           alt={item.imageAlt ?? item.title}
+                          width={1200}
+                          height={675}
+                          loading="lazy"
+                          decoding="async"
                           className="h-full w-full object-cover"
                         />
                       </div>
@@ -423,6 +428,10 @@ export default function HomePage() {
                           <img
                             src={item.image}
                             alt={item.imageAlt ?? item.title}
+                            width={360}
+                            height={783}
+                            loading="lazy"
+                            decoding="async"
                             className="h-full w-full object-cover"
                           />
                         </PhoneFrame>
@@ -520,23 +529,18 @@ export default function HomePage() {
             <CalmReveal key={group.id} delayMs={idx * 50} className="h-full">
               <div className="surface-card flex h-full flex-col justify-between rounded-2xl p-6">
                 <div>
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-start gap-3.5">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-borderSubtle bg-elevated text-accent">
-                        <StackDomainIcon id={group.id} />
-                      </div>
-                      <div className="min-w-0">
-                        <h3 className="text-base font-semibold tracking-tight text-inkPrimary">
-                          {group.category}
-                        </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-inkMuted">
-                          {group.summary}
-                        </p>
-                      </div>
+                  <div className="flex items-start gap-3.5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-borderSubtle bg-elevated text-accent">
+                      <StackDomainIcon id={group.id} />
                     </div>
-                    <span className="shrink-0 font-mono text-xs tabular-nums text-inkMuted">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
+                    <div className="min-w-0">
+                      <h3 className="text-base font-semibold tracking-tight text-inkPrimary">
+                        {group.category}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-inkMuted">
+                        {group.summary}
+                      </p>
+                    </div>
                   </div>
 
                   <div className="mt-5 flex flex-wrap gap-2">

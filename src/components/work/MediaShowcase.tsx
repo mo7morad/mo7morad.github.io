@@ -122,11 +122,11 @@ const TRIPPE_DUSK_SCREENS = [
 ];
 
 const TRIPPE_SIGNIFIERS = [
-  { src: "/images/trippe/signifiers/vibe-beach.png", label: "Beach Vibe" },
-  { src: "/images/trippe/signifiers/vibe-nature.png", label: "Nature Vibe" },
-  { src: "/images/trippe/signifiers/who-couple.png", label: "Couple" },
-  { src: "/images/trippe/signifiers/timing-month.png", label: "Month Window" },
-  { src: "/images/trippe/signifiers/budget-comfortable.png", label: "Comfortable Tier" },
+  { src: "/images/trippe/signifiers/vibe-beach.webp", label: "Beach Vibe" },
+  { src: "/images/trippe/signifiers/vibe-nature.webp", label: "Nature Vibe" },
+  { src: "/images/trippe/signifiers/who-couple.webp", label: "Couple" },
+  { src: "/images/trippe/signifiers/timing-month.webp", label: "Month Window" },
+  { src: "/images/trippe/signifiers/budget-comfortable.webp", label: "Comfortable Tier" },
 ];
 
 const TRIPPE_BACKEND_ROUTES = [
@@ -181,31 +181,31 @@ const SORTLA_VIEWS = [
   {
     id: "station",
     label: "Kiosk Hardware",
-    src: "/images/sortla/station.jpg",
+    src: "/images/sortla/station.webp",
     caption: "Physical 3-bin Academy kiosk station with overhead mounted iPad.",
   },
   {
     id: "ipad",
     label: "Live Kiosk",
-    src: "/images/sortla/live-kiosk.jpg",
+    src: "/images/sortla/live-kiosk.webp",
     caption: "Live 3-bin Academy kiosk station in action sorting organic, residual, and recyclable waste.",
   },
   {
     id: "custom",
     label: "YOLOv8 Dataset",
-    src: "/images/sortla/yolo-dataset.jpg",
+    src: "/images/sortla/yolo-dataset.webp",
     caption: "Real 448px Academy waste crops pairing YOLOv8s-seg detections with Private Cloud Compute teacher verdicts.",
   },
   {
     id: "private",
     label: "Private Cloud Judge",
-    src: "/images/sortla/pcc-judge.png",
+    src: "/images/sortla/pcc-judge.webp",
     caption: "PCC vs. AFM diagnostic harness benchmarking Private Cloud Compute against on-device Apple Foundation Models.",
   },
   {
     id: "exhibition",
     label: "Exhibition Team",
-    src: "/images/sortla/exhibition-team.jpg",
+    src: "/images/sortla/exhibition-team.webp",
     caption: "Sortla team and Academy mentor at the Apple Developer Academy exhibition beside the live kiosk.",
   },
 ];
@@ -308,13 +308,11 @@ function LightboxModal({
             <X className="h-4 w-4" />
           </button>
         </div>
-        <img src={item.src} alt={item.alt} className="h-auto w-full rounded-xl object-contain" />
+        <img src={item.src} alt={item.alt} decoding="async" className="h-auto w-full rounded-xl object-contain" />
       </div>
     </div>
   );
 }
-
-const TRIPPE_ALL_SCREENS = [...TRIPPE_DAYLIGHT_SCREENS, ...TRIPPE_DUSK_SCREENS];
 
 export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
   const [trippeMode, setTrippeMode] = useState<"demo" | "daylight" | "dusk">("demo");
@@ -332,20 +330,14 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
   const [lightboxItem, setLightboxItem] = useState<LightboxItem | null>(null);
 
   useEffect(() => {
-    if (slug !== "trippe") return;
-    const sources = [
-      ...TRIPPE_ALL_SCREENS.map((s) => s.src),
-      "/images/trippe/icon.png",
-      "/images/trippe/icon-dark.png",
-      "/images/trippe/demo-poster.webp",
-    ];
-    sources.forEach((src) => {
+    if (slug !== "trippe" || trippeMode === "demo") return;
+    const screens = trippeMode === "daylight" ? TRIPPE_DAYLIGHT_SCREENS : TRIPPE_DUSK_SCREENS;
+    screens.forEach((screen) => {
       const img = new window.Image();
       img.decoding = "async";
-      img.src = src;
-      void img.decode?.().catch(() => {});
+      img.src = screen.src;
     });
-  }, [slug]);
+  }, [slug, trippeMode]);
 
   if (slug === "trippe") {
     const screens = trippeMode === "daylight" ? TRIPPE_DAYLIGHT_SCREENS : TRIPPE_DUSK_SCREENS;
@@ -370,14 +362,17 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-borderSubtle pb-4">
               <div className="flex items-center gap-3">
                 <img
-                  src={trippeMode === "dusk" ? "/images/trippe/icon-dark.png" : "/images/trippe/icon.png"}
+                  src={trippeMode === "dusk" ? "/images/trippe/icon-dark.webp" : "/images/trippe/icon.webp"}
                   alt={`Trippé 2.0 ${trippeMode === "dusk" ? "dusk" : "daylight"} app icon`}
+                  width={40}
+                  height={40}
+                  decoding="async"
                   className="h-10 w-10 rounded-xl border border-borderSubtle object-cover"
                 />
                 <div>
                   <p className="text-sm font-semibold text-inkPrimary">
-                    Trippé 2.0 (&quot;The Window&quot;) ·{" "}
-                    {trippeMode === "demo" ? "Live App Walkthrough" : "iOS Product Screens"}
+                    Trippé 2.0 ·{" "}
+                    {trippeMode === "demo" ? "Live App Walkthrough" : "Daylight & Dusk Screens"}
                   </p>
                   <p className="text-xs text-inkMuted">
                     {trippeMode === "demo"
@@ -534,7 +529,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                     <div className="rounded-xl border border-[#EEB88C] bg-[#F6F0E9] p-3.5 text-[#1E1A16]">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-mono text-[11px] uppercase tracking-wider opacity-80">
-                          The Window · 60-30-10 Tokens &amp; Clay Signifiers
+                          Daylight &amp; Dusk Tokens · Clay Signifiers
                         </span>
                         <span className="font-mono text-[11px] opacity-75">
                           #F6F0E9 Cream · #1E1A16
@@ -549,6 +544,10 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                             <img
                               src={sig.src}
                               alt={sig.label}
+                              width={44}
+                              height={44}
+                              loading="lazy"
+                              decoding="async"
                               className="h-10 w-10 object-contain sm:h-11 sm:w-11"
                             />
                             <span className="mt-1 hidden text-[10px] font-medium leading-tight opacity-85 sm:block">
@@ -608,22 +607,16 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                     className="mx-auto w-full max-w-[240px]"
                     screenClassName="relative aspect-[1320/2868] w-full"
                   >
-                    {TRIPPE_ALL_SCREENS.map((screen) => {
-                      const isActive = screen.id === active.id;
-                      return (
-                        <img
-                          key={screen.id}
-                          src={screen.src}
-                          loading="eager"
-                          decoding="async"
-                          aria-hidden={!isActive}
-                          alt={isActive ? `Trippé 2.0 (${trippeMode}) iOS screen: ${screen.label}` : ""}
-                          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-150 ${
-                            isActive ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0"
-                          }`}
-                        />
-                      );
-                    })}
+                    <img
+                      key={active.id}
+                      src={active.src}
+                      width={720}
+                      height={1565}
+                      loading="eager"
+                      decoding="async"
+                      alt={`Trippé 2.0 (${trippeMode}) iOS screen: ${active.label}`}
+                      className="h-full w-full object-cover"
+                    />
                   </PhoneFrame>
 
                   <div className="min-w-0 space-y-4">
@@ -649,7 +642,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-mono text-[11px] uppercase tracking-wider opacity-80">
-                          The Window · 60-30-10 Tokens &amp; Clay Signifiers
+                          Daylight &amp; Dusk Tokens · Clay Signifiers
                         </span>
                         <span className="font-mono text-[11px] opacity-75">
                           {trippeMode === "daylight" ? "#F6F0E9 Cream · #1E1A16" : "#17130F Dusk · #FFD7A6"}
@@ -666,6 +659,10 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                             <img
                               src={sig.src}
                               alt={sig.label}
+                              width={44}
+                              height={44}
+                              loading="lazy"
+                              decoding="async"
                               className="h-10 w-10 object-contain sm:h-11 sm:w-11"
                             />
                             <span className="mt-1 hidden text-[10px] font-medium leading-tight opacity-85 sm:block">
@@ -859,8 +856,11 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-borderSubtle pb-4">
               <div className="flex items-center gap-3">
                 <img
-                  src="/images/sortla/logo.png"
+                  src="/images/sortla/logo.webp"
                   alt="Sortla Logo"
+                  width={36}
+                  height={36}
+                  decoding="async"
                   className="h-9 w-9 rounded-lg border border-borderSubtle bg-white object-contain p-1"
                 />
                 <div>
@@ -1027,6 +1027,8 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                       <img
                         src={active.src}
                         alt={active.caption}
+                        loading="lazy"
+                        decoding="async"
                         className="mx-auto max-h-[380px] w-full object-contain transition-transform duration-150 group-hover/zoom:scale-[1.01]"
                       />
                       <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg border border-borderSubtle bg-surface/90 px-2.5 py-1.5 font-mono text-[11px] text-inkPrimary shadow-sm backdrop-blur-sm">
@@ -1079,6 +1081,10 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                     <img
                       src={frame.src}
                       alt={frame.lightboxLabel}
+                      width={640}
+                      height={480}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-150 group-hover/frame:scale-[1.03]"
                     />
                     <span className="absolute right-2 bottom-2 inline-flex h-7 w-7 items-center justify-center rounded-md bg-zinc-950/75 text-white opacity-85 backdrop-blur-sm transition-opacity group-hover/frame:opacity-100">
@@ -1113,8 +1119,11 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-borderSubtle pb-4">
         <div className="flex items-center gap-3">
           <img
-            src="/images/digitale/icon.png"
+            src="/images/digitale/icon.webp"
             alt="Digitale App Icon"
+            width={40}
+            height={40}
+            decoding="async"
             className="h-10 w-10 rounded-xl border border-borderSubtle object-cover"
           />
           <div>
@@ -1199,8 +1208,12 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
         {digitaleTab === "story" && (
           <div className="flex flex-col items-start gap-4 rounded-xl border border-borderSubtle bg-elevatedSoft p-4">
             <img
-              src="/images/digitale/koko.png"
+              src="/images/digitale/koko.webp"
               alt="Digitale celebration character Koko"
+              width={80}
+              height={80}
+              loading="lazy"
+              decoding="async"
               className="h-20 w-20 rounded-2xl border border-borderSubtle bg-surface object-contain p-1"
             />
             <div>

@@ -228,6 +228,46 @@ html.dark .surface-card-featured {
   animation: modal-in 180ms var(--ease-out) both;
 }
 
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes page-enter-reduced {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter 220ms var(--ease-out) both;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-old(root) {
+  animation: page-enter-reduced 160ms var(--ease-out) reverse both;
+}
+
+::view-transition-new(root) {
+  animation: page-enter 220ms var(--ease-out) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -241,6 +281,14 @@ html.dark .surface-card-featured {
   .animate-calm-in,
   .animate-modal-in {
     animation: none !important;
+  }
+  .animate-page-enter {
+    animation: page-enter-reduced 120ms ease-out both;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 120ms;
+    animation-name: page-enter-reduced;
   }
   .surface-card-interactive {
     transition: none;

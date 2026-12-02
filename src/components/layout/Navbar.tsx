@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AmbientMusic } from "@/components/ui/AmbientMusic";
+import { BrandMark } from "@/components/ui/BrandMark";
 import { HashLink } from "@/components/ui/HashLink";
 import { ReadingProgress } from "@/components/ui/ReadingProgress";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -99,14 +100,30 @@ export function Navbar() {
     return normalizedPath === item.href ? "page" : undefined;
   };
 
+  const handleBrandClick = () => {
+    setMobileOpen(false);
+    if (pathname === "/") {
+      const prefersReduced =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReduced ? "auto" : "smooth",
+      });
+    }
+  };
+
   return (
-    <header className="no-print sticky top-0 z-50 border-b border-borderSubtle bg-nav backdrop-blur-xl">
+    <header className="no-print site-header sticky top-0 z-50 border-b border-borderSubtle bg-nav backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="rounded-lg py-1 text-[15px] font-semibold tracking-[-0.015em] text-inkPrimary transition-colors duration-150 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          onClick={handleBrandClick}
+          aria-label="Mohamed Morad, go to homepage"
+          className="group inline-flex items-center gap-2.5 rounded-lg py-1 pr-1.5 text-[15px] font-semibold tracking-[-0.015em] text-inkPrimary transition-colors duration-150 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
-          Mohamed Morad
+          <BrandMark className="h-7 w-7 shrink-0 transition-transform duration-150 ease-out group-hover:scale-[1.04] group-active:scale-[0.96]" />
+          <span>Mohamed Morad</span>
         </Link>
 
         <div className="flex items-center gap-1 sm:gap-2">

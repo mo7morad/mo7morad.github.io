@@ -1,17 +1,18 @@
-# Mohamed Morad · Full Engineering Dossier
+# Mohamed (Moe) Morad · Full Engineering Dossier
 
 - Canonical URL: https://moemorad.vercel.app/
-- Role: Software Engineer (Backend, Full-Product, Native Apple Platforms, Applied AI)
+- Alternate / Known As: Moe Morad, Mohamed Morad, mo7morad
+- Role: Software Engineer (Backend, Native Apple Platforms, Applied AI)
 - Current Location: Bali, Indonesia (UTC+8) · Origin: Cairo, Egypt
 - Languages: Arabic (Native), English (Fluent)
-- Availability: Seeking backend or full-product software engineering internships or junior full-time roles starting Dec 2026 (remote or international relocation; B.Sc. Informatics completes Aug 2027; Apple Developer Academy @ BINUS Bali ends Dec 2026)
+- Availability: Open to backend and software engineering roles, remote or international relocation.
 - Email: moe.morad@icloud.com
 - GitHub: https://github.com/mo7morad
 - LinkedIn: https://www.linkedin.com/in/momorad/
 
 ## Summary
 
-Backend-grounded software engineer who ships the whole product, from SQL schemas and edge APIs to native Apple apps and applied AI. Before shipping a single app, Mohamed spent 21 months sequentially working through C++, hand-built data structures, 1,329 algorithmic problems, SQL Server, and C#/.NET (25 courses, 18 working projects). At Apple Developer Academy @ BINUS Bali (Cohort 2026 learner; selected 1 of 220 from 5,000+ applicants; first Egyptian participant in the Bali cohort), he shipped Trippé solo to the App Store, owned Sortla's decision engine and PCC benchmarks, and hardened Digitale's SwiftData + CloudKit persistence layer.
+Mohamed (Moe) Morad is a backend-grounded software engineer at Apple Developer Academy @ BINUS Bali, shipping systems from SQL schemas and edge APIs to native Apple apps and applied AI. Before shipping a single app, he spent 21 months sequentially working through C++, hand-built data structures, 1,329 algorithmic problems, SQL Server, and C#/.NET (25 courses, 18 working projects). At Apple Developer Academy @ BINUS Bali (Cohort 2026 learner; selected 1 of 220 from 5,000+ applicants; first Egyptian participant in the Bali cohort), he shipped Trippé solo to the App Store, owned Sortla's decision engine and PCC benchmarks, and hardened Digitale's SwiftData + CloudKit persistence layer.
 
 ---
 
@@ -26,14 +27,15 @@ Backend-grounded software engineer who ships the whole product, from SQL schemas
 
 ## Selected Engineering Case Studies
 
-### 01. Trippé · Source-Verified Travel Engine & 'The Window' iOS 2.0
+### 01. Trippé · Personal Travel Advisor & Source-Verified Cost Engine
 - URL: https://moemorad.vercel.app/work/trippe/
 - App Store: https://apps.apple.com/app/id6766072256
 - Website: https://trippe.tech
 - Category: Backend · Edge Compute · Shipped iOS 2.0
 - Role: Solo Builder (Architecture, Backend, Pricing Engine & iOS)
+- Problem & Solution: Booking platforms like Booking.com only work once a traveler has already picked a city, while AI planners routinely hallucinate airfare and hotel prices. Inspired by traditional travel offices where families share their budget, group size, timing, and interests to discover the right destination and picture being there, Trippé isolates LLM destination matching from a source-verified PostgreSQL pricing ledger.
 - Key Metrics:
-  - Live iOS 2.0 release on the App Store (free, no ads; Aug 2026 baseline: 43 30-day active devices, 33% save rate)
+  - Live iOS 2.0 release on the App Store (free, no ads; 43 30-day active devices, 33% save rate)
   - Audited 2,539 legacy price rows (9.3% held a verbatim source quote) and added PostgreSQL constraints raising newly harvested observations to 92.5% verbatim quotes (remaining 7.5% are midpoints of quoted ranges)
   - 51% reduction in median upfront completion tokens (3,220 to 1,588) and 25% lower median LLM time (31.1s to 23.4s) across 5 paired test trips via lazy runner-up elaboration
   - 1,280+ backend Vitest checks (including $500–$20,000 property-based budget sweeps proving budget-independent unit pricing) and 117 Swift test suites
@@ -41,14 +43,15 @@ Backend-grounded software engineer who ships the whole product, from SQL schemas
   - Zero-framework Cloudflare Worker (`trippy-proxy`) with 21 routes and 31 Supabase/PostgreSQL migrations enforcing non-empty `source_quote` checks.
   - 3-tier edge auth gate: Apple App Attest (`X-Trippy-Session`, `sha256(keyId)` native rate limits), Turnstile sessions, and daily spend caps.
   - Hybrid private intelligence: Apple Private Cloud Compute for grounded trip Q&A, plus on-device Apple Foundation Models for helper copy.
-  - SwiftUI 2.0 ('The Window'): Daylight (#F6F0E9) & Dusk (#17130F) tokens, 43 custom 3D clay signifiers, synchronized haptics + 25-cue soundscape respecting the silent switch, Spotlight/Siri AppIntents, SwiftData sync, and automated WCAG contrast tests.
+  - SwiftUI 2.0 craft: Daylight (#F6F0E9) & Dusk (#17130F) tokens, 43 custom 3D clay signifiers, synchronized haptics + 25-cue soundscape respecting the silent switch, Spotlight/Siri AppIntents, SwiftData sync, and automated WCAG contrast tests.
 
-### 02. Digitale · Family Digital-Habit Deal App (Swift 6.4 & CloudKit)
+### 02. Digitale · Guided Family Screen-Time Agreements for iPad
 - URL: https://moemorad.vercel.app/work/digitale/
 - Website: https://digitaleapp.vercel.app
 - Video Demo: https://moemorad.vercel.app/videos/digitale-stories.mp4
 - Category: iPadOS / iOS · Persistence · Sync Hardening (6-person team, Oct – Nov 2026)
 - Role: Persistence, CloudKit Sync, CI Guardrails & Sealing Polish
+- Problem & Solution: Screen-time rules fail when parents dictate them one-sidedly, while offline-first family apps fail at storage boundaries. Digitale guides parents and children through illustrated iPad stories to align on the why and co-seal agreements synced privately with CloudKit and zero third-party SDKs.
 - Key Metrics:
   - Swift 6.4 strict concurrency (`@MainActor` isolation) with zero third-party SDKs
   - Verified `v0 -> v1` SwiftData schema migrations and atomic save rollback via Swift Testing suites
@@ -58,13 +61,14 @@ Backend-grounded software engineer who ships the whole product, from SQL schemas
   - Added pre-merge CI guardrails blocking accidental personal signing diffs in `project.pbxproj`.
   - Audited VoiceOver accessibility, Dynamic Type scaling, and balanced narration/SFX audio across stories and check-ins.
 
-### 03. Sortla (ECOdyssey) · Edge-AI Waste-Sorting Kiosk & Hybrid Cloud Judge
+### 03. Sortla (ECOdyssey) · Smart Waste-Sorting Kiosk & Hybrid Vision Judge
 - URL: https://moemorad.vercel.app/work/sortla/
 - GitHub: https://github.com/JavohirMX/waste-sort
 - Website: https://sortla-org.github.io/Sortla-Website/
 - Video Demo: https://moemorad.vercel.app/videos/sortla-demo.mp4
 - Category: Applied AI · Systems Benchmarking · iPadOS (5-person team, 2026)
 - Role: Decision Engine, Cloud Judge & Benchmark Author
+- Problem & Solution: People hesitate in front of three waste bins when Bali sorting depends on local contamination policy. Benchmarking an on-device LLM proved it scored only 5/13 on Bali sorting policy, motivating a hybrid Core ML YOLOv8 + multi-frame BeliefEngine architecture backed by a log-only Private Cloud Compute judge.
 - Key Metrics:
   - ~80% faster diagnostic PCC round-trip: 6–8s down to ~1.3s after aligning the diagnostic screen's 1,024px crop with the live 448px crop
   - 5/13 (38.5%) on-device Apple Foundation Models vs. 13/13 (100%) Private Cloud Compute Judge on Bali sorting policy across 13 real waste captures (AFM scored 61.5% object, 46.2% material, 38.5% policy)
@@ -76,10 +80,10 @@ Backend-grounded software engineer who ships the whole product, from SQL schemas
 
 ## Engineering Lab & Foundations
 
-- **DVLD · 3-Tier C#/.NET & SQL Server** (2024 – Feb 2026): Capstone of a 21-month C++, hand-built data structures, SQL, and C#/.NET roadmap (25 courses, 18 projects, 1,329 algorithmic problems). 45 WinForms views with 0 SQL in UI or business logic and 92 async parameterized ADO.NET query sites (222 bound parameters); includes an inline workflow speed-run demo alongside the normalized SQL Server ER schema. Repo: https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap | Certificates: https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap/tree/main/Fundamentals/Certificates | Walkthrough: https://www.youtube.com/watch?v=h2-xbE6Wk3k
-- **Numo · Multimodal Nutrition Tracker** (2026): Modular SwiftUI nutrition tracker integrating Claude Vision API with strictly typed macro decoding and fast manual correction UX. Repo: https://github.com/mo7morad/Ch03---Gym-Nutrition
-- **PCC Tester · AFM & Private Cloud Compute Probe** (2026): Dual Python CLI (`pcc check`, `pcc compare`, `pcc context-probe`) and SwiftUI/SwiftPM diagnostic harness probing Apple Foundation Models and Private Cloud Compute timeouts, capabilities, and context limits.
-- **Headless Debian Homelab** (Ongoing): Closed-lid laptop running headless Debian Linux over SSH with NGINX reverse proxy, Pi-hole DNS sinkhole, Immich photo backup, and n8n automations.
+- **DVLD · 3-Tier C#/.NET & SQL Server** (2024 – Feb 2026): Licensing workflows collapse when UI forms issue raw SQL directly. Built as the capstone of a 21-month C++, hand-built data structures, SQL, and C#/.NET roadmap (25 courses, 18 projects, 1,329 algorithmic problems), this 45-view system enforces strict 3-tier isolation with 0 SQL in UI or business logic and 92 async parameterized ADO.NET query sites (222 bound parameters). Repo: https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap | Certificates: https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap/tree/main/Fundamentals/Certificates | Walkthrough: https://www.youtube.com/watch?v=h2-xbE6Wk3k
+- **Numo · Multimodal Nutrition Tracker** (2026): Manual calorie logging takes too long, yet single-photo AI estimates miss cooking oils and portion depth. Numo pairs Claude Vision typed macro decoding with instant manual correction UX. Repo: https://github.com/mo7morad/Ch03---Gym-Nutrition
+- **PCC Tester · AFM & Private Cloud Compute Probe** (2026): Dual Python CLI (`pcc check`, `pcc compare`, `pcc context-probe`) and SwiftUI/SwiftPM diagnostic harness built to benchmark Apple Foundation Models and Private Cloud Compute timeouts, capabilities, and context limits outside a full kiosk app.
+- **Headless Debian Homelab** (Ongoing): Repurposed closed-lid laptop running headless Debian Linux over SSH with NGINX reverse proxy, Pi-hole DNS sinkhole, Immich photo backup, and n8n automations for real daily uptime discipline.
 
 ---
 

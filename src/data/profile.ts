@@ -50,9 +50,9 @@ export const PROFILE = {
   location: "Bali, Indonesia",
   timezone: "UTC+8",
   languages: "Arabic (Native) · English (Fluent)",
-  availability: "Backend & Full-Product Roles · Remote (UTC+8) or Relocation",
+  availability: "Backend & Software Engineering Roles · Remote or Relocation",
   availabilityNote:
-    "Based in Bali, Indonesia (UTC+8) · Native Arabic & Fluent English. Seeking backend or full-product software engineering internships or junior full-time roles starting Dec 2026 (remote or international relocation; B.Sc. Informatics completes Aug 2027).",
+    "Based in Bali, Indonesia (UTC+8) · Native Arabic & Fluent English. Open to backend and software engineering roles, remote or international relocation.",
   email: "moe.morad@icloud.com",
   github: "https://github.com/mo7morad",
   githubHandle: "mo7morad",
@@ -62,9 +62,9 @@ export const PROFILE = {
   certificatesUrl:
     "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap/tree/main/Fundamentals/Certificates",
   headline:
-    "Backend-grounded engineer who ships the whole product, from SQL schemas and edge APIs to native Apple apps and applied AI.",
+    "Backend-grounded software engineer at Apple Developer Academy, shipping systems from SQL schemas and edge APIs to native Apple apps and applied AI.",
   subheadline:
-    "Before shipping my first app, I spent 21 months deep in C++, data structures, SQL, and C#/.NET. Currently an Apple Developer Academy @ BINUS learner in Bali, building systems that stay honest and predictable in production.",
+    "Before shipping my first app, I spent 21 months deep in C++, data structures, SQL, and C#/.NET. Selected 1 of 220 from 5,000+ applicants in Bali, I build products that stay honest and predictable in production.",
   proofStrip: [
     {
       value: "App Store",
@@ -72,19 +72,19 @@ export const PROFILE = {
       detail: "Live iOS app + cloud edge API",
     },
     {
-      value: "21 routes · 31 migrations",
-      label: "Trippé edge backend",
-      detail: "Cloudflare Workers · Supabase PostgreSQL",
+      value: "1 of 220",
+      label: "Apple Developer Academy",
+      detail: "Selected from 5,000+ applicants · Bali",
     },
     {
       value: "9.3% → 92.5%",
       label: "Verbatim price quotes",
-      detail: "2,539 legacy rows audited · 1,280+ backend tests",
+      detail: "2,539 rows audited · 1,280+ backend tests",
     },
     {
       value: "6–8s → ~1.3s",
-      label: "Diagnostic PCC round-trip",
-      detail: "Sortla · ~80% faster after matching 448px crop",
+      label: "Diagnostic AI round-trip",
+      detail: "Sortla · ~80% faster via 448px crop",
     },
   ] satisfies ProofStripItem[],
   skillGroups: [

@@ -9,12 +9,12 @@ import { buildAboutJsonLd } from "@/lib/structured-data";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Mohamed Morad: Egyptian software engineer studying CS in Indonesia (3.85 GPA, full scholarship) and training at Apple Developer Academy @ BINUS Bali.",
+    "Mohamed (Moe) Morad: Egyptian software engineer studying CS in Indonesia (3.85 GPA, full scholarship) and training at Apple Developer Academy @ BINUS Bali.",
   alternates: {
     canonical: "/about/",
   },
   openGraph: {
-    title: "About Mohamed Morad · Software Engineer",
+    title: "About Mohamed (Moe) Morad · Software Engineer",
     description:
       "From Cairo and a 21-month C++/SQL/.NET fundamentals roadmap to shipping production cloud APIs, native Apple apps, and applied AI at Apple Developer Academy @ BINUS Bali.",
     url: "/about/",
@@ -24,15 +24,15 @@ export const metadata: Metadata = {
         url: "/images/profile-academy.jpg",
         width: 1160,
         height: 920,
-        alt: "Mohamed Morad at Apple Developer Academy @ BINUS Bali",
+        alt: "Mohamed (Moe) Morad at Apple Developer Academy @ BINUS Bali",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Mohamed Morad · Software Engineer",
+    title: "About Mohamed (Moe) Morad · Software Engineer",
     description:
-      "Egyptian software engineer in Bali, Indonesia (UTC+8). 21 months of systems fundamentals before shipping Trippé, Digitale, and Sortla.",
+      "Mohamed (Moe) Morad: Egyptian software engineer in Bali, Indonesia (UTC+8). 21 months of systems fundamentals before shipping Trippé, Digitale, and Sortla.",
     images: ["/images/profile-academy.jpg"],
   },
 };
@@ -43,7 +43,7 @@ const QUICK_FACTS = [
   { label: "University", value: "UII Informatics (GPA 3.85/4.00)" },
   { label: "Academy", value: "Apple Developer Academy @ BINUS (2026)" },
   { label: "Languages", value: "Arabic (Native) · English (Fluent)" },
-  { label: "Hiring Signal", value: "Internships & Junior Roles · Remote / Relocation (Dec 2026+)" },
+  { label: "Hiring Signal", value: "Backend & Software Engineering · Remote or Relocation" },
 ];
 
 export default function AboutPage() {
@@ -61,7 +61,7 @@ export default function AboutPage() {
             Understand why systems hold before rushing to ship them.
           </h1>
           <p className="mt-5 text-base leading-relaxed text-inkSecondary [text-wrap:pretty] sm:text-lg">
-            I&apos;m Mohamed Morad, an Egyptian software engineer studying Computer Science
+            I&apos;m Mohamed (Moe) Morad, an Egyptian software engineer studying Computer Science
             in Indonesia on a 100% merit scholarship and training in the 2026 Apple Developer
             Academy cohort in Bali.
           </p>
@@ -79,8 +79,12 @@ export default function AboutPage() {
 
         <div className="surface-card overflow-hidden rounded-3xl p-3">
           <img
-            src="/images/profile-academy.jpg"
+            src="/images/profile-academy.webp"
             alt="Mohamed Morad at Apple Developer Academy @ BINUS Bali"
+            width={960}
+            height={762}
+            fetchPriority="high"
+            decoding="async"
             className="aspect-[1160/920] w-full rounded-2xl object-cover"
           />
           <div className="flex items-center justify-between px-2 pt-3 font-mono text-xs text-inkMuted">
@@ -195,9 +199,9 @@ export default function AboutPage() {
           </section>
         </div>
 
-        {/* Sidebar */}
+        {/* Sidebar (De-emphasized relative to narrative) */}
         <aside className="space-y-6">
-          <div className="surface-card rounded-2xl p-6">
+          <div className="rounded-2xl border border-borderSubtle bg-elevatedSoft p-6">
             <p className="font-mono text-xs uppercase tracking-widest text-accent">
               Quick Facts
             </p>

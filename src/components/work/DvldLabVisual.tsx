@@ -105,8 +105,12 @@ export function DvldLabVisual() {
       {mode === "schema" && (
         <div className="h-full w-full bg-white p-2">
           <img
-            src="/images/dvld/db-schema.png"
+            src="/images/dvld/db-schema.webp"
             alt="Normalized SQL Server relational schema diagram for the DVLD licensing system"
+            width={2000}
+            height={1451}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-contain"
           />
         </div>

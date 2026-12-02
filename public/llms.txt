@@ -1,19 +1,19 @@
-# Mohamed Morad
+# Mohamed (Moe) Morad
 
-> Software Engineer based in Bali, Indonesia (UTC+8). Arabic (Native), English (Fluent). Seeking backend or full-product internships and junior roles starting Dec 2026 (remote or international relocation; B.Sc. Informatics completes Aug 2027). Grounded in 21 months of C++, data structures, SQL, and C#/.NET fundamentals before shipping cloud APIs, PostgreSQL pipelines, native iOS/iPadOS apps, and edge-AI benchmarks.
+> Also known as Moe Morad. Backend-grounded software engineer at Apple Developer Academy @ BINUS in Bali, Indonesia (UTC+8; selected 1 of 220 from 5,000+ applicants). Arabic (Native), English (Fluent). Open to backend and software engineering roles, remote or international relocation. Grounded in 21 months of C++, data structures, SQL, and C#/.NET fundamentals before shipping cloud APIs, PostgreSQL pipelines, native iOS/iPadOS apps, and edge-AI benchmarks.
 
 ## Core Pages
 
-- [Portfolio Home](https://moemorad.vercel.app/): Overview of Mohamed Morad, key proof metrics, 3 featured case studies, lab & foundations projects, technical stack, experience, and honors.
+- [Portfolio Home](https://moemorad.vercel.app/): Overview of Mohamed (Moe) Morad, key proof metrics, 3 featured case studies, lab & foundations projects, technical stack, experience, and honors.
 - [About](https://moemorad.vercel.app/about/): Background from Cairo to Yogyakarta (UII, 100% merit scholarship, 3.85/4.00 GPA) and Apple Developer Academy @ BINUS Bali.
 - [Curriculum Vitae](https://moemorad.vercel.app/cv/): Structured web resume covering backend, systems, Apple platforms, and applied AI work.
 - [PDF Resume](https://moemorad.vercel.app/MohamedMorad_CV.pdf): Printable standalone CV PDF.
 
 ## Engineering Case Studies
 
-- [Trippé 2.0](https://moemorad.vercel.app/work/trippe/): Solo-built App Store iOS 26 travel app backed by a 21-route Cloudflare Worker, 31 Supabase/PostgreSQL migrations, Apple App Attest, Private Cloud Compute Q&A, and 92.5% verbatim-quoted pricing (up from 9.3% across 2,539 legacy rows).
-- [Digitale](https://moemorad.vercel.app/work/digitale/): iPad-first family digital-habit agreement app in Swift 6.4 with zero third-party SDKs, tested CloudKit + SwiftData v0-to-v1 migrations, CI guardrails, and Vision + 6.7 KB Core ML photo sealing.
-- [Sortla (ECOdyssey)](https://moemorad.vercel.app/work/sortla/): Smart recycling kiosk where Mohamed built the multi-frame belief engine, fail-closed AprilTag lid gating, log-only Private Cloud Compute judge, and 13-photo evaluation (5/13 vs. 13/13 Bali policy accuracy), cutting diagnostic PCC round-trips from 6–8s to ~1.3s.
+- [Trippé 2.0](https://moemorad.vercel.app/work/trippe/): Solo-built personal travel advisor and App Store iOS 26 app bringing the traditional travel-office experience onto mobile: share group, vibe, timing, and budget, preview destinations, and see 92.5% verbatim-quoted PostgreSQL pricing (up from 9.3% across 2,539 legacy rows) via a 21-route Cloudflare Worker, 31 migrations, Apple App Attest, and Private Cloud Compute Q&A.
+- [Digitale](https://moemorad.vercel.app/work/digitale/): iPad-first family screen-time agreement app in Swift 6.4 with zero third-party SDKs, helping parents and children discuss habits through illustrated stories and co-seal deals synced privately via CloudKit and verified SwiftData v0-to-v1 migrations.
+- [Sortla (ECOdyssey)](https://moemorad.vercel.app/work/sortla/): Smart recycling kiosk solving bin hesitation around Bali contamination rules, where Mohamed built the multi-frame belief engine, fail-closed AprilTag lid gating, log-only Private Cloud Compute judge, and 13-photo evaluation (5/13 vs. 13/13 Bali policy accuracy), cutting diagnostic PCC round-trips from 6–8s to ~1.3s.
 
 ## Profiles & Extended Context
 

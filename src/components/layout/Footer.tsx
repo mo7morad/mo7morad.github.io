@@ -60,7 +60,7 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-borderSubtle pt-6 text-xs text-inkMuted sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Mohamed Morad · Bali, Indonesia (UTC+8)</p>
+          <p>© {new Date().getFullYear()} Mohamed (Moe) Morad · Bali, Indonesia (UTC+8)</p>
           <div className="flex flex-wrap items-center gap-5">
             <HashLink
               href="/#work"

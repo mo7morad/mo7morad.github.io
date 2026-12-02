@@ -1,13 +1,13 @@
 import { PROFILE } from "@/data/profile";
 import { CASE_STUDIES, type CaseStudy, type ProjectSlug } from "@/data/projects";
-import { OG_IMAGE_PATH, SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
+import { OG_IMAGE_PATH, SITE_URL, absoluteUrl } from "@/lib/site";
 
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
 const CASE_STUDY_OG_IMAGES: Record<ProjectSlug, string> = {
-  trippe: "/images/trippe/panorama-preview.webp",
-  digitale: "/images/digitale/story-scene.png",
+  trippe: "/images/trippe/og-trippe.jpg",
+  digitale: "/images/digitale/story-scene-og.jpg",
   sortla: "/images/sortla/station.jpg",
 };
 
@@ -20,15 +20,21 @@ export function buildPersonEntity() {
     "@type": "Person",
     "@id": PERSON_ID,
     name: PROFILE.name,
-    alternateName: ["Moe Morad", "moemorad", "mo7morad"],
+    alternateName: ["Moe Morad", "Mohamed (Moe) Morad", "moemorad", "mo7morad"],
     jobTitle: PROFILE.title,
     description: PROFILE.subheadline,
     disambiguatingDescription:
-      "Egyptian backend and iOS software engineer based in Bali, Indonesia, Informatics student at Universitas Islam Indonesia and Cohort 2026 learner at Apple Developer Academy @ BINUS, creator of Trippé.",
+      "Mohamed (Moe) Morad is an Egyptian backend and iOS software engineer based in Bali, Indonesia, Informatics student at Universitas Islam Indonesia and Cohort 2026 learner at Apple Developer Academy @ BINUS, creator of Trippé.",
     url: `${SITE_URL}/`,
+    mainEntityOfPage: `${SITE_URL}/`,
     image: absoluteUrl("/images/profile-academy.jpg"),
     email: `mailto:${PROFILE.email}`,
-    sameAs: [PROFILE.linkedin, PROFILE.github],
+    sameAs: [PROFILE.linkedin, PROFILE.github, "https://mo7morad.github.io/"],
+    hasOccupation: {
+      "@type": "Occupation",
+      name: "Software Engineer",
+      occupationalCategory: "15-1252.00",
+    },
     address: {
       "@type": "PostalAddress",
       addressLocality: "Bali",
@@ -66,7 +72,8 @@ export function buildHomeJsonLd(): Record<string, unknown> {
         "@type": "WebSite",
         "@id": WEBSITE_ID,
         url: `${SITE_URL}/`,
-        name: `${SITE_NAME} · Software Engineer`,
+        name: "Mohamed (Moe) Morad · Software Engineer",
+        alternateName: ["Moe Morad", "Moe Morad Website", "Mohamed Morad Portfolio"],
         description: PROFILE.headline,
         inLanguage: "en",
         publisher: { "@id": PERSON_ID },
@@ -75,7 +82,9 @@ export function buildHomeJsonLd(): Record<string, unknown> {
         "@type": "ProfilePage",
         "@id": `${SITE_URL}/#profilepage`,
         url: `${SITE_URL}/`,
-        name: `${PROFILE.name} · Backend & Full-Product Software Engineer`,
+        name: "Mohamed (Moe) Morad · Backend & Software Engineer",
+        dateCreated: "2026-11-24",
+        dateModified: "2026-12-02",
         isPartOf: { "@id": WEBSITE_ID },
         mainEntity: { "@id": PERSON_ID },
         inLanguage: "en",
@@ -130,6 +139,7 @@ export function buildCaseStudyJsonLd(study: CaseStudy): Record<string, unknown> 
       url: pageUrl,
       mainEntityOfPage: pageUrl,
       image: imageUrl,
+      dateModified: "2026-12-02",
       author: { "@id": PERSON_ID },
       publisher: { "@id": PERSON_ID },
       inLanguage: "en",
@@ -145,7 +155,7 @@ export function buildCaseStudyJsonLd(study: CaseStudy): Record<string, unknown> 
       description:
         "Interactive iPad landscape parent-child story demo from Digitale built in Swift 6.4, SwiftData, and CloudKit.",
       contentUrl: absoluteUrl("/videos/digitale-stories.mp4"),
-      thumbnailUrl: absoluteUrl("/images/digitale/story-scene.png"),
+      thumbnailUrl: absoluteUrl("/images/digitale/story-scene-og.jpg"),
       uploadDate: "2026-11-01",
       duration: "PT25S",
       encodingFormat: "video/mp4",
@@ -174,7 +184,7 @@ export function buildCaseStudyJsonLd(study: CaseStudy): Record<string, unknown> 
         "@type": "VideoObject",
         name: "Trippé 2.0 · Live iOS App Walkthrough (Gateway to Verified Cost Ledger)",
         description:
-          "Live iPhone simulator walkthrough of Trippé 2.0 ('The Window') from the Rio de Janeiro gateway and clay preference funnel to the Cartagena reveal and source-grounded Estimated spending ledger.",
+          "Live iPhone simulator walkthrough of Trippé 2.0 from the Rio de Janeiro gateway and clay preference funnel to the Cartagena reveal and source-grounded Estimated spending ledger.",
         contentUrl: absoluteUrl("/videos/trippe-demo.mp4"),
         thumbnailUrl: absoluteUrl("/images/trippe/demo-poster.webp"),
         uploadDate: "2026-11-30",
@@ -222,9 +232,9 @@ export function buildAboutJsonLd(): Record<string, unknown> {
       {
         "@type": "ProfilePage",
         url: pageUrl,
-        name: `About ${PROFILE.name}`,
+        name: "About Mohamed (Moe) Morad",
         description:
-          "Egyptian software engineer studying Computer Science in Indonesia and training at Apple Developer Academy @ BINUS Bali.",
+          "Mohamed (Moe) Morad: Egyptian software engineer studying Computer Science in Indonesia and training at Apple Developer Academy @ BINUS Bali.",
         mainEntity: { "@id": PERSON_ID },
         inLanguage: "en",
       },
@@ -248,9 +258,9 @@ export function buildCvJsonLd(): Record<string, unknown> {
       {
         "@type": "WebPage",
         url: pageUrl,
-        name: `Curriculum Vitae · ${PROFILE.name}`,
+        name: "Curriculum Vitae · Mohamed (Moe) Morad",
         description:
-          "Curriculum Vitae for Mohamed Morad: Software Engineer across Cloudflare Workers, PostgreSQL, Swift 6 / iOS, applied AI, and C#/.NET.",
+          "Curriculum Vitae for Mohamed (Moe) Morad: Software Engineer across Cloudflare Workers, PostgreSQL, Swift 6 / iOS, applied AI, and C#/.NET.",
         about: { "@id": PERSON_ID },
         inLanguage: "en",
       },

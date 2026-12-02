@@ -11,14 +11,14 @@ import { buildCvJsonLd } from "@/lib/structured-data";
 export const metadata: Metadata = {
   title: "Curriculum Vitae",
   description:
-    "Curriculum Vitae for Mohamed Morad: backend and iOS software engineer (Cloudflare Workers, PostgreSQL, Swift 6, C#/.NET). Available Dec 2026+.",
+    "Curriculum Vitae for Mohamed (Moe) Morad: backend and iOS software engineer (Cloudflare Workers, PostgreSQL, Swift 6, C#/.NET).",
   alternates: {
     canonical: "/cv/",
   },
   openGraph: {
-    title: "Curriculum Vitae · Mohamed Morad",
+    title: "Curriculum Vitae · Mohamed (Moe) Morad",
     description:
-      "Structured CV and downloadable PDF for Mohamed Morad, covering backend architecture, native Apple platforms, applied AI, and C#/.NET.",
+      "Structured CV and downloadable PDF for Mohamed (Moe) Morad, covering backend architecture, native Apple platforms, applied AI, and C#/.NET.",
     url: "/cv/",
     type: "profile",
     images: [
@@ -26,15 +26,15 @@ export const metadata: Metadata = {
         url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
-        alt: "Mohamed Morad · Curriculum Vitae",
+        alt: "Mohamed (Moe) Morad · Curriculum Vitae",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Curriculum Vitae · Mohamed Morad",
+    title: "Curriculum Vitae · Mohamed (Moe) Morad",
     description:
-      "Backend, systems, Apple platforms, and applied AI engineering CV for Mohamed Morad.",
+      "Backend, systems, Apple platforms, and applied AI engineering CV for Mohamed (Moe) Morad.",
     images: [OG_IMAGE_PATH],
   },
 };
@@ -117,12 +117,12 @@ export default function CvPage() {
             Professional Summary
           </h2>
           <p className="text-sm leading-relaxed text-inkSecondary sm:text-base">
-            Backend-focused software engineer and Apple Developer Academy @ BINUS Bali learner
-            (Cohort 2026) with hands-on experience building edge services, relational data
-            pipelines, C#/.NET systems, and C++ foundations. Sole builder of Trippé (live App Store
-            travel platform backed by Cloudflare Workers and PostgreSQL), owner of Sortla&apos;s
-            decision engine and PCC benchmarks, contributor to Digitale&apos;s CloudKit persistence
-            layer, and author of a 3-tier C#/.NET + SQL Server licensing system.
+            Mohamed (Moe) Morad is a backend-focused software engineer and Apple Developer Academy
+            @ BINUS Bali learner (Cohort 2026) with hands-on experience building edge services,
+            relational data pipelines, C#/.NET systems, and C++ foundations. Sole builder of Trippé
+            (live App Store travel platform backed by Cloudflare Workers and PostgreSQL), owner of
+            Sortla&apos;s decision engine and PCC benchmarks, contributor to Digitale&apos;s CloudKit
+            persistence layer, and author of a 3-tier C#/.NET + SQL Server licensing system.
           </p>
         </section>
 

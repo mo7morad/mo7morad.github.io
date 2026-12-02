@@ -10,7 +10,8 @@ interface CalmRevealProps {
 
 export function CalmReveal({ children, delayMs = 0, className = "" }: CalmRevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState(false);
+  // Default visible=true so SSR HTML and initial crawler DOM never contain opacity-0 blocks.
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     const el = ref.current;
@@ -20,10 +21,16 @@ export function CalmReveal({ children, delayMs = 0, className = "" }: CalmReveal
       typeof IntersectionObserver === "undefined" ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
-      const rafId = window.requestAnimationFrame(() => setVisible(true));
-      return () => window.cancelAnimationFrame(rafId);
+      return;
     }
 
+    const rect = el.getBoundingClientRect();
+    // Only stage a subtle reveal for elements strictly below the initial viewport fold.
+    if (rect.top <= window.innerHeight * 0.95) {
+      return;
+    }
+
+    const rafId = window.requestAnimationFrame(() => setVisible(false));
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -35,25 +42,28 @@ export function CalmReveal({ children, delayMs = 0, className = "" }: CalmReveal
         }
       },
       {
-        threshold: 0.05,
-        rootMargin: "0px 0px -24px 0px",
+        threshold: 0.02,
+        rootMargin: "0px 0px 48px 0px",
       }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
   }, []);
 
   return (
     <div
       ref={ref}
       style={{
-        transitionDuration: "450ms",
+        transitionDuration: "320ms",
         transitionTimingFunction: "cubic-bezier(0.23, 1, 0.32, 1)",
         transitionDelay: `${delayMs}ms`,
       }}
       className={`transition-[transform,opacity] motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-2.5 opacity-0"
+        visible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
       } ${className}`}
     >
       {children}

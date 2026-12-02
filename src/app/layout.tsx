@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { RouteTransition } from "@/components/ui/RouteTransition";
 import { OG_IMAGE_PATH, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -37,11 +38,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Mohamed Morad · Software Engineer | Backend, iOS & AI",
-    template: "%s · Mohamed Morad",
+    default: "Mohamed (Moe) Morad · Software Engineer | Backend, iOS & AI",
+    template: "%s · Mohamed (Moe) Morad",
   },
   description:
-    "Mohamed Morad: backend and iOS software engineer in Bali (UII, Apple Developer Academy @ BINUS). Creator of Trippé, Digitale, and Sortla.",
+    "Portfolio of Mohamed (Moe) Morad, backend and iOS software engineer at Apple Developer Academy @ BINUS Bali (UII CS). Creator of Trippé, Digitale, and Sortla.",
   applicationName: `${SITE_NAME} Portfolio`,
   authors: [{ name: SITE_NAME, url: `${SITE_URL}/` }],
   creator: SITE_NAME,
@@ -50,9 +51,9 @@ export const metadata: Metadata = {
   keywords: [
     "Mohamed Morad",
     "Moe Morad",
+    "Mohamed (Moe) Morad",
     "Software Engineer",
     "Backend Engineer",
-    "Full-Product Software Engineer",
     "iOS Engineer",
     "SwiftUI",
     "Swift 6",
@@ -86,11 +87,11 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Mohamed Morad · Software Engineer | Backend, iOS & AI",
+    title: "Mohamed (Moe) Morad · Software Engineer | Backend, iOS & AI",
     description:
-      "Backend-grounded software engineer shipping cloud APIs, PostgreSQL pipelines, native Apple apps, and edge-AI benchmarks. Seeking remote or relocation roles.",
+      "Backend-grounded software engineer at Apple Developer Academy @ BINUS Bali shipping cloud APIs, PostgreSQL pipelines, native Apple apps, and applied AI.",
     url: `${SITE_URL}/`,
-    siteName: SITE_NAME,
+    siteName: "Mohamed (Moe) Morad",
     type: "website",
     locale: "en_US",
     images: [
@@ -98,15 +99,15 @@ export const metadata: Metadata = {
         url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
-        alt: "Mohamed Morad · Software Engineer Portfolio",
+        alt: "Mohamed (Moe) Morad · Software Engineer Portfolio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohamed Morad · Software Engineer | Backend, iOS & AI",
+    title: "Mohamed (Moe) Morad · Software Engineer | Backend, iOS & AI",
     description:
-      "Software engineer building reliable cloud APIs, PostgreSQL pipelines, native Apple apps, and applied AI systems.",
+      "Mohamed (Moe) Morad: software engineer building reliable cloud APIs, PostgreSQL pipelines, native Apple apps, and applied AI systems.",
     images: [OG_IMAGE_PATH],
   },
 };
@@ -140,6 +141,7 @@ export default function RootLayout({
     >
       <head>
         <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+        <link rel="alternate" type="text/plain" title="LLMs Full Dossier" href="/llms-full.txt" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-screen bg-canvas font-sans text-inkPrimary antialiased">
@@ -152,7 +154,7 @@ export default function RootLayout({
         <div className="flex min-h-screen flex-col">
           <Navbar />
           <main id="main-content" className="flex-1">
-            {children}
+            <RouteTransition>{children}</RouteTransition>
           </main>
           <Footer />
         </div>

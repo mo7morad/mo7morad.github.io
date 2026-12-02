@@ -41,6 +41,7 @@ export interface CaseStudy {
   stack: string[];
   metrics: ProjectMetric[];
   highlights: string[];
+  problemHeadline: string;
   problem: string;
   architectureSummary: string;
   deepDives: ProjectSection[];
@@ -77,18 +78,18 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "trippe",
     index: "01",
     title: "Trippé",
-    subtitle: "Source-Verified Travel Engine & 'The Window' iOS 2.0",
-    seoTitle: "Trippé: Source-Verified Travel Pricing",
+    subtitle: "Personal Travel Advisor & Source-Verified Cost Engine",
+    seoTitle: "Trippé: Personal Travel Advisor & Verified Cost Engine",
     seoDescription:
-      "Solo-built iOS 2.0 travel app and Cloudflare Worker backend with 92.5% verbatim price quotes across PostgreSQL, App Attest, and Private Cloud Compute.",
+      "Solo-built iOS 2.0 travel discovery app and Cloudflare Worker backend that helps travelers decide where to go with 92.5% verbatim-quoted PostgreSQL pricing.",
     category: "Backend · Edge Compute · Shipped iOS 2.0",
     period: "2026 – Ongoing",
     role: "Solo Builder (Architecture, Backend, Pricing Engine & iOS)",
     team: "Solo",
     tagline:
-      "A shipped App Store travel app (v2.0) whose backend refuses to invent a price: every figure ties to a 92.5% verbatim-quoted PostgreSQL ledger.",
+      "Booking sites only help once you already know where to go. Trippé brings back the personal travel advisor: share your budget, group, and vibe, feel what a destination is really like, and see costs backed by real quotes instead of AI guesses.",
     summary:
-      "Built solo from a zero-framework Cloudflare Worker (trippy-proxy, 21 endpoints) and 31 Supabase PostgreSQL migrations to 'The Window' v2.0 SwiftUI iOS client. Instead of letting an LLM guess trip budgets, Trippé isolates destination matching from deterministic pricing verified by 1,280+ Vitest checks and 117 Swift test suites.",
+      "Built solo from a zero-framework Cloudflare Worker and PostgreSQL pricing ledger to a shipped iOS 2.0 app. Trippé brings the experience of walking into a travel office onto your phone, while separating destination discovery from deterministic pricing verified by 1,280+ backend tests and 117 Swift suites.",
     stack: [
       "TypeScript",
       "Cloudflare Workers",
@@ -103,7 +104,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         value: "App Store",
         label: "Live iOS 2.0 release",
-        note: "Free, no ads · 43 30-day active devices, 33% save rate (Aug 2026 baseline)",
+        note: "Free, no ads · 43 30-day active devices, 33% save rate",
       },
       {
         value: "9.3% → 92.5%",
@@ -124,12 +125,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     highlights: [
       "Audited 2,539 legacy price rows (only 9.3% contained a verbatim quote) and added PostgreSQL constraints lifting newly harvested rows to 92.5% verbatim quotes (7.5% range midpoints).",
       "Hardened a 3-tier edge gate with Apple App Attest sessions, Turnstile checks, and lazy backup-option copy cutting median completion tokens by 51% (3,220 to 1,588).",
-      "Shipped Trippé 2.0 ('The Window'): Daylight & Dusk surfaces, 43 clay signifiers, synchronized haptics and soundscapes, an Apple Private Cloud Compute Q&A concierge, and Siri AppIntents.",
+      "Shipped Trippé 2.0: Daylight & Dusk surfaces, 43 clay signifiers, synchronized haptics and soundscapes, an Apple Private Cloud Compute Q&A concierge, and Siri AppIntents.",
     ],
+    problemHeadline:
+      "Booking apps assume you already picked a city. Travel offices used to help you decide.",
     problem:
-      "LLM-driven trip planners routinely invent airfare and hotel prices, or echo a traveler's input budget back as the true cost of visiting a city. Traditional booking apps bury discovery under cluttered overlays and urgency badges.",
+      "Growing up, when my family wanted a vacation, my dad walked into a travel office and shared our budget, family size, timing, and what we loved. They used their experience to suggest places that genuinely fit us and helped us picture being there. Today's platforms like Booking.com only work after you have already made up your mind, while AI trip planners that try to advise you routinely invent airfare and hotel prices or echo your input budget back as the real cost.",
     architectureSummary:
-      "Trippé separates LLM destination discovery from deterministic pricing. The iOS 26 SwiftUI app streams SSE progress from a zero-framework Cloudflare Worker across 21 routes, backed by 31 PostgreSQL migrations, Apple App Attest session verification, on-device Foundation Models helpers, and Private Cloud Compute Q&A.",
+      "Trippé recreates that personal travel advisor in a calm, immersive iOS app: share who is going, your vibe, timing, and budget, preview what the city feels like, and inspect a verified cost breakdown. Under the hood, it separates LLM destination matching from deterministic PostgreSQL pricing across 21 Cloudflare Worker routes, 31 migrations, Apple App Attest sessions, and Private Cloud Compute Q&A.",
     deepDives: [
       {
         title: "Verbatim Price Provenance (9.3% → 92.5%) & Invariant Math",
@@ -153,7 +156,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         ],
       },
       {
-        title: "Hybrid Private Intelligence & 'The Window' 2.0 Craft",
+        title: "Hybrid Private Intelligence & Immersive iOS 2.0 Craft",
         summary:
           "Matched each AI task to the right privacy boundary while building a tactile Daylight and Dusk SwiftUI experience.",
         bullets: [
@@ -192,8 +195,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "digitale",
     index: "02",
     title: "Digitale",
-    subtitle: "Family Digital-Habit Deal App (Swift 6.4 & CloudKit)",
-    seoTitle: "Digitale: Swift 6.4 Family Sync App",
+    subtitle: "Guided Family Screen-Time Agreements for iPad",
+    seoTitle: "Digitale: Family Screen-Time Agreements (Swift 6.4 & CloudKit)",
     seoDescription:
       "iPad-first family habit agreement app in Swift 6.4 with zero third-party SDKs, tested SwiftData v0-to-v1 migrations, CloudKit sync, and Core ML sealing.",
     category: "iPadOS / iOS · Persistence · Sync Hardening",
@@ -201,9 +204,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     role: "Persistence, CloudKit Sync, CI Guardrails & Sealing Polish",
     team: "6-person team (Sunrise Challenge)",
     tagline:
-      "An iPad-first family app guiding parents and children from illustrated stories to sealed habit agreements synced privately via CloudKit.",
+      "Screen-time rules break down when parents dictate them one-sidedly. Digitale turns family digital habits into an interactive iPad story session where parents and kids discuss the why and co-seal a shared deal synced privately with CloudKit.",
     summary:
-      "Built in Swift 6.4 with zero third-party packages. Owned persistence and sync reliability: hardening CloudKit + iCloud key-value sync from launch, proving v0-to-v1 SwiftData migrations, enforcing CI signing guardrails, and polishing on-device photo sealing and VoiceOver.",
+      "An iPad-first family app built in Swift 6.4 with zero third-party SDKs to help parents and children build screen-time deals together. I owned the persistence and sync reliability layer: hardening CloudKit and SwiftData migrations, enforcing multi-developer CI guardrails, and polishing on-device photo sealing and VoiceOver.",
     stack: [
       "Swift 6.4",
       "SwiftUI",
@@ -225,10 +228,12 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Proved via automated Swift Testing suites that unversioned local stores migrate cleanly to Schema v1 and failed saves leave zero partial state.",
       "Built CI guardrails stripping personal signing overrides while pairing Vision face detection with a 6.7 KB FairFace Core ML classifier for photo sealing.",
     ],
+    problemHeadline:
+      "Screen-time limits spark daily arguments when kids never agree on the why.",
     problem:
-      "Offline-first family apps fail at storage boundaries: unversioned SwiftData stores crash when schemas evolve, transient iCloud drops clear download UI state, and shared Xcode signing settings break team CI.",
+      "Most parental-control tools lock screens down without creating conversation, leaving parents and children stuck in recurring friction. Digitale guides families through illustrated stories to talk through online habits and seal an agreement together. Underneath, offline-first family apps quietly break at storage boundaries: unversioned SwiftData stores crash on schema updates, transient iCloud drops wipe sync UI state, and personal Xcode signing overrides break a 6-person team's CI.",
     architectureSummary:
-      "iPad landscape-first app with zero external dependencies. Child profiles and deals live in SwiftData backed by a private family CloudKit container, onboarding state syncs via NSUbiquitousKeyValueStore, and all sealing runs locally on device.",
+      "iPad landscape-first app with zero third-party dependencies. Families read bundled interactive stories and commit to their shared rules using on-device photo verification, simultaneous dual-thumb holds, or dual signature pads. Profiles and agreements live in SwiftData backed by private CloudKit sync, iCloud key-value settings, and automatic local-only fallback.",
     deepDives: [
       {
         title: "CloudKit Hardening & Atomic Persistence Tests",
@@ -273,7 +278,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     cardVisual: {
-      image: "/images/digitale/story-scene.png",
+      image: "/images/digitale/story-scene.webp",
       alt: "Digitale interactive family story illustration used in guided digital-habit discussions",
       aspect: "landscape",
     },
@@ -282,8 +287,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "sortla",
     index: "03",
     title: "Sortla (ECOdyssey)",
-    subtitle: "Edge-AI Waste-Sorting Kiosk & Hybrid Cloud Judge",
-    seoTitle: "Sortla: Edge-AI Waste-Sorting Kiosk",
+    subtitle: "Smart Waste-Sorting Kiosk & Hybrid Vision Judge",
+    seoTitle: "Sortla: Smart Waste-Sorting Kiosk & Hybrid Vision Judge",
     seoDescription:
       "Edge-AI recycling kiosk pairing Core ML YOLOv8 with a log-only Private Cloud Compute judge, 13-photo policy benchmark, and 448px crop latency fix.",
     category: "Applied AI · Systems Benchmarking · iPadOS",
@@ -291,9 +296,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     role: "Decision Engine, Cloud Judge & Benchmark Author",
     team: "5-person team (Apple Developer Academy)",
     tagline:
-      "A smart recycling kiosk where measuring our on-device LLM honestly proved it couldn't handle local sorting rules, leading to a log-only cloud judge.",
+      "Standing in front of three bins in Bali, people constantly hesitate over local contamination rules. Sortla guides deposits in real time on an overhead iPad kiosk, pairing on-device vision with a log-only Private Cloud Compute judge built after benchmarking proved our local LLM failed policy accuracy.",
     summary:
-      "Built for Bali waste categories (Organic, Residual, Recyclable). I wrote the multi-frame belief engine, fail-closed AprilTag lid gating, the log-only Private Cloud Compute (PCC) judge and dataset exporter, and the 13-photo evaluation benchmark; teammates owned YOLOv8 dataset training and kiosk hardware/UI.",
+      "Built in a 5-person Apple Developer Academy team to make Bali's Organic, Residual, and Recyclable rules obvious at the bin. I owned the multi-frame BeliefEngine, fail-closed AprilTag lid gating, the log-only Private Cloud Compute judge and dataset exporter, and the 13-photo evaluation benchmark.",
     stack: [
       "Swift",
       "SwiftUI",
@@ -331,10 +336,12 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Ran a 13-photo 3-axis evaluation showing on-device Apple Foundation Models scored 5/13 (38.5%) on local sorting policy vs. 13/13 (100%) on Private Cloud Compute.",
       "Found and fixed a 1,024px vs. 448px crop mismatch in the diagnostic screen (cutting PCC round-trip from 6–8s to ~1.3s) and gated an OS beta Mach trap behind an opt-in switch.",
     ],
+    problemHeadline:
+      "Three waste bins fail when local contamination rules leave people guessing.",
     problem:
-      "Bali sorting rules depend on local contamination and material policy (e.g., soiled wrappers vs. clean recyclables), not just object names. Unchecked on-device LLM reasoning misclassified boundary items, and the diagnostic screen stalled near the 10-second timeout.",
+      "In Bali, sorting waste into Organic, Residual, and Recyclable depends on contamination and material policy (such as food-soiled wrappers versus clean recyclables), not just naming an object. People hesitate at the kiosk, and when we benchmarked an on-device LLM honestly against real Bali waste photos, it misclassified boundary items (5/13 policy accuracy) while our diagnostic pipeline stalled near the 10-second timeout.",
     architectureSummary:
-      "On-device Core ML YOLOv8 segmentation feeds a multi-frame BeliefEngine. When deposits are uncertain or fail-closed lid gates trigger, a log-only Private Cloud Compute judge records auditable verdicts and 448px crops for retraining without blocking live kiosk feedback.",
+      "On-device Core ML YOLOv8 segmentation feeds a multi-frame BeliefEngine with fail-closed AprilTag lid gating so kiosk feedback stays instant. When a deposit is uncertain, a log-only Private Cloud Compute judge records auditable verdicts and unified 448px crops for retraining without ever blocking the user.",
     deepDives: [
       {
         title: "Two Distinct Evaluations: 13-Photo Model Check & Multi-Frame Replay",
@@ -385,7 +392,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     cardVisual: {
-      image: "/images/sortla/station.jpg",
+      image: "/images/sortla/station.webp",
       alt: "Sortla smart waste-sorting wooden kiosk station with mounted iPad and three sorting bins",
       aspect: "square",
     },
@@ -399,13 +406,13 @@ export const LAB_PROJECTS: LabProject[] = [
     category: "Backend Foundations · 21-Month Roadmap",
     period: "2024 – Feb 2026",
     summary:
-      "Capstone of a 21-month C++, custom data structures, SQL, and C#/.NET roadmap (25 courses, 18 projects): a 45-view licensing system enforcing strict 3-tier isolation with zero SQL in UI or business logic.",
+      "Licensing workflows collapse into spaghetti when UI forms issue raw SQL directly. Built as the capstone of a 21-month C++, custom data structures, SQL, and C#/.NET roadmap (25 courses, 18 projects), this 45-view system enforces strict 3-tier isolation with zero SQL in UI or business logic.",
     details: [
       "92 asynchronous parameterized ADO.NET query sites with 222 bound parameters and normalized SQL Server tables.",
       "Preceded by hand-written C++ data structures (linked lists, hash maps, trees, graphs, heaps) and console banking systems.",
     ],
     stack: ["C# / .NET", "SQL Server", "Async ADO.NET", "3-Tier Architecture", "C++ & DS&A"],
-    image: "/images/dvld/db-schema.png",
+    image: "/images/dvld/db-schema.webp",
     imageAlt: "Normalized SQL Server relational schema diagram for the DVLD licensing system",
     imageAspect: "diagram",
     githubUrl: "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap",
@@ -421,13 +428,13 @@ export const LAB_PROJECTS: LabProject[] = [
     category: "Applied AI · SwiftUI",
     period: "2026",
     summary:
-      "Built in a 6-person Apple Developer Academy team integrating Claude Vision into a modular SwiftUI nutrition tracker, decoding model estimates into strictly typed macro records.",
+      "Manual calorie logging takes too long, yet single-photo AI estimates break on hidden cooking oils and portion depth. In a 6-person Apple Developer Academy team, Numo pairs Claude Vision typed macro decoding with instant manual correction so users never stay stuck with bad estimates.",
     details: [
       "Explored failure modes of single-photo macro estimation where portion depth, hidden cooking oils, and plate geometry break accuracy.",
       "Designed fast manual correction UX alongside AI guesses so users never stay stuck with bad estimates.",
     ],
     stack: ["SwiftUI", "Claude Vision API", "Typed Decoding", "Modular Architecture"],
-    image: "/images/lab/numo-flow.jpg",
+    image: "/images/lab/numo-flow.webp",
     imageAlt: "Numo SwiftUI app flow showing meal capture, macro breakdown, and user correction screens",
     imageAspect: "landscape",
     githubUrl: "https://github.com/mo7morad/Ch03---Gym-Nutrition",
@@ -438,13 +445,13 @@ export const LAB_PROJECTS: LabProject[] = [
     category: "Developer Tooling · Python CLI & iOS",
     period: "2026",
     summary:
-      "Built a dual Python CLI (pcc) and native SwiftUI diagnostic harness to probe Apple Foundation Models and Private Cloud Compute capabilities, timeouts, and context limits.",
+      "Debugging Apple Foundation Models and Private Cloud Compute inside a full kiosk app slowed every experiment down. I built a dual Python CLI and SwiftUI probe to isolate model capabilities, timeouts, and context limits directly.",
     details: [
       "Supports pcc check, pcc compare, and pcc context-probe alongside a SwiftPM executable and iOS device test runner.",
       "Used directly to isolate crop-size latency bottlenecks and OS beta vision attachment behavior during Sortla development.",
     ],
     stack: ["Python CLI", "SwiftUI", "SwiftPM", "Private Cloud Compute", "AFM"],
-    image: "/images/lab/pcc-tester.png",
+    image: "/images/lab/pcc-tester.webp",
     imageAlt: "PCC Tester iOS diagnostic application interface running live model probes",
     imageAspect: "phone",
   },
@@ -454,7 +461,7 @@ export const LAB_PROJECTS: LabProject[] = [
     category: "Systems & Self-Hosting",
     period: "Ongoing",
     summary:
-      "Repurposed an old closed-lid laptop into a headless Debian Linux server managed exclusively over SSH, serving daily infrastructure for my living space.",
+      "Cloud sandboxes hide real networking and uptime discipline until you rely on your own services daily. I repurposed an old closed-lid laptop into a headless Debian server over SSH for local DNS, photo backups, and workflow automation.",
     details: [
       "Runs NGINX reverse proxying, Pi-hole network-wide DNS filtering, Immich self-hosted photo backup, and n8n workflow automations.",
       "Provides hands-on Linux networking, systemd service debugging, and real uptime discipline outside cloud sandboxes.",

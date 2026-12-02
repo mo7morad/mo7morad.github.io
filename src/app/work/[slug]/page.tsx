@@ -119,35 +119,29 @@ export default async function CaseStudyPage({
 
       {/* Header */}
       <header className="space-y-6 border-b border-borderSubtle pb-10">
-        <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-          <span className="font-semibold tabular-nums text-accent">
-            Case Study {study.index}
-          </span>
-          <span className="text-inkMuted" aria-hidden="true">
-            ·
-          </span>
-          <span className="text-inkSecondary">{study.category}</span>
-          <span className="text-inkMuted" aria-hidden="true">
-            ·
-          </span>
-          <span className="tabular-nums text-inkMuted">{study.period}</span>
-        </div>
+        <p className="font-mono text-xs tabular-nums text-inkMuted">
+          <span className="font-semibold text-accent">Case Study {study.index}</span>
+          {" · "}
+          <span>{study.category}</span>
+          {" · "}
+          <span>{study.period}</span>
+        </p>
 
         <div>
           <h1 className="font-serif text-3xl font-normal tracking-[-0.02em] text-inkPrimary [text-wrap:balance] sm:text-5xl">
             {study.title}
           </h1>
-          <p className="mt-2 text-lg font-medium text-inkMuted [text-wrap:pretty] sm:text-xl">
+          <p className="mt-2 text-lg font-medium text-inkSecondary [text-wrap:pretty] sm:text-xl">
             {study.subtitle}
           </p>
         </div>
 
-        <p className="max-w-3xl text-base leading-relaxed text-inkSecondary [text-wrap:pretty] sm:text-lg">
+        <p className="max-w-[64ch] text-base leading-[1.68] text-inkSecondary [text-wrap:pretty] sm:text-lg">
           {study.summary}
         </p>
 
         {/* Quiet Structured Metadata */}
-        <dl className="grid gap-4 border-t border-borderSubtle pt-5 text-sm sm:grid-cols-3">
+        <dl className="grid gap-4 border-t border-borderSubtle/70 pt-5 text-sm sm:grid-cols-3">
           <div>
             <dt className="font-mono text-xs uppercase tracking-wider text-inkMuted">Role</dt>
             <dd className="mt-1 font-medium text-inkPrimary">{study.role}</dd>
@@ -165,18 +159,18 @@ export default async function CaseStudyPage({
         </dl>
 
         {study.links.length > 0 && (
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 pt-1">
             {study.links.map((ext, idx) => (
               <a
                 key={ext.href}
                 href={ext.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-4 text-sm font-medium transition-[transform,opacity,background-color,border-color] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                className={
                   idx === 0
-                    ? "bg-inkPrimary text-canvas hover:opacity-90"
-                    : "border border-borderSubtle bg-surface text-inkPrimary hover:border-borderStrong hover:bg-elevated"
-                }`}
+                    ? "group inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-inkPrimary px-5 text-sm font-medium text-canvas transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    : "group inline-flex min-h-[40px] items-center gap-1.5 rounded-md px-1 text-sm font-medium text-inkSecondary transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                }
               >
                 {ext.kind === "github" && <Github className="h-4 w-4" aria-hidden="true" />}
                 {ext.kind === "video" && <Play className="h-4 w-4" aria-hidden="true" />}
@@ -184,66 +178,79 @@ export default async function CaseStudyPage({
                 {ext.kind === "live" && <Smartphone className="h-4 w-4" aria-hidden="true" />}
                 <span>{ext.label}</span>
                 <ArrowUpRight
-                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  className="h-3.5 w-3.5 opacity-75 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </a>
             ))}
           </div>
         )}
-
-        <div className="flex flex-wrap gap-2 pt-1">
-          {study.stack.map((tech) => (
-            <TechBadge key={tech} label={tech} size="md" />
-          ))}
-        </div>
       </header>
 
-      {/* Metrics Strip */}
-      <section aria-label="Key metrics" className="my-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
-        {study.metrics.map((metric) => (
-          <div key={metric.label} className="surface-card rounded-2xl p-4 sm:p-5">
-            <p className="font-mono text-xl font-semibold tabular-nums text-inkPrimary sm:text-2xl">
-              {metric.value}
+      {/* Section 1: Story-First Asymmetric Hierarchy (Problem Emphasized, Architecture De-emphasized) */}
+      <section aria-labelledby="story-heading" className="my-10 grid gap-8 sm:my-12 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-7">
+          <p className="font-mono text-xs uppercase tracking-widest text-accent">
+            01 · The Problem &amp; Why I Built It
+          </p>
+          <h2
+            id="story-heading"
+            className="mt-2 font-serif text-2xl font-normal leading-[1.25] tracking-[-0.015em] text-inkPrimary [text-wrap:balance] sm:text-[1.8rem]"
+          >
+            {study.problemHeadline}
+          </h2>
+          <p className="mt-4 max-w-[58ch] text-[15px] leading-[1.72] text-inkSecondary [text-wrap:pretty] sm:text-base">
+            {study.problem}
+          </p>
+        </div>
+
+        <aside className="rounded-2xl border border-borderSubtle bg-elevatedSoft p-5 sm:p-6 lg:col-span-5">
+          <p className="font-mono text-xs uppercase tracking-widest text-inkMuted">
+            02 · Solution &amp; Architecture
+          </p>
+          <p className="mt-2.5 text-sm leading-relaxed text-inkSecondary [text-wrap:pretty]">
+            {study.architectureSummary}
+          </p>
+          <div className="mt-4 border-t border-borderSubtle pt-4">
+            <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-inkMuted">
+              Built with
             </p>
-            <p className="mt-1 text-xs font-medium text-inkSecondary">{metric.label}</p>
-            {metric.note && <p className="mt-1 text-xs text-inkMuted">{metric.note}</p>}
+            <div className="flex flex-wrap gap-1.5">
+              {study.stack.map((tech) => (
+                <TechBadge key={tech} label={tech} size="sm" />
+              ))}
+            </div>
           </div>
-        ))}
+        </aside>
       </section>
 
-      {/* Product / Evidence Showcase */}
+      {/* Section 2: Product / Evidence Showcase */}
       <section className="my-10">
         <MediaShowcase slug={study.slug} />
       </section>
 
-      {/* Problem & Architecture */}
-      <section className="my-12 grid gap-6 md:grid-cols-2">
-        <div className="surface-card rounded-2xl p-6">
-          <p className="font-mono text-xs uppercase tracking-widest text-accent">
-            01 · Problem &amp; Constraints
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-inkSecondary [text-wrap:pretty] sm:text-base">
-            {study.problem}
-          </p>
-        </div>
-        <div className="surface-card rounded-2xl p-6">
-          <p className="font-mono text-xs uppercase tracking-widest text-accent">
-            02 · System Architecture
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-inkSecondary [text-wrap:pretty] sm:text-base">
-            {study.architectureSummary}
-          </p>
-        </div>
+      {/* Section 3: Measured Outcomes (Quiet Typographic Strip) */}
+      <section aria-label="Measured outcomes" className="my-12 border-y border-borderSubtle py-7">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
+          {study.metrics.map((metric) => (
+            <div key={metric.label} className="min-w-0">
+              <dt className="font-mono text-lg font-semibold tabular-nums text-inkPrimary sm:text-xl">
+                {metric.value}
+              </dt>
+              <dd className="mt-1 text-xs font-medium text-inkSecondary">{metric.label}</dd>
+              {metric.note && <dd className="mt-0.5 text-xs text-inkMuted">{metric.note}</dd>}
+            </div>
+          ))}
+        </dl>
       </section>
 
-      {/* Interactive SVG Architecture Diagram */}
+      {/* Section 4: Interactive SVG Architecture Diagram */}
       <section className="my-12">
         <CaseStudyDiagram slug={study.slug} />
       </section>
 
-      {/* Deep Dives */}
-      <section className="my-14 space-y-6">
+      {/* Section 5: Deep Dives (Editorial Hairline Rhythm) */}
+      <section className="my-14">
         <div>
           <p className="font-mono text-xs uppercase tracking-widest text-accent">
             Engineering Deep Dives
@@ -253,73 +260,71 @@ export default async function CaseStudyPage({
           </h2>
         </div>
 
-        <div className="space-y-5">
+        <div className="mt-6 divide-y divide-borderSubtle border-t border-borderSubtle">
           {study.deepDives.map((section, idx) => (
-            <div key={section.title} className="surface-card rounded-2xl p-6">
-              <div className="flex items-start gap-3">
-                <span className="mt-0.5 rounded-md bg-accentSoft px-2 py-0.5 font-mono text-xs font-semibold tabular-nums text-accent">
-                  0{idx + 1}
-                </span>
-                <div className="flex-1">
-                  <h3 className="text-lg font-semibold text-inkPrimary [text-wrap:balance]">
-                    {section.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-inkSecondary [text-wrap:pretty]">
-                    {section.summary}
-                  </p>
-                  <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-inkSecondary">
-                    {section.bullets.map((b) => (
-                      <li key={b} className="flex items-start gap-2.5">
-                        <span
-                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                          aria-hidden="true"
-                        />
-                        <span>{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  {section.codeNote && (
-                    <div className="mt-4 rounded-xl border border-borderSubtle bg-elevated px-4 py-3 font-mono text-xs text-inkPrimary">
-                      {section.codeNote}
-                    </div>
-                  )}
-                </div>
+            <div key={section.title} className="grid gap-3 py-7 md:grid-cols-[56px_1fr] md:gap-6">
+              <span className="h-fit w-fit rounded-md bg-accentSoft px-2 py-0.5 font-mono text-xs font-semibold tabular-nums text-accent">
+                0{idx + 1}
+              </span>
+              <div className="min-w-0">
+                <h3 className="text-lg font-semibold text-inkPrimary [text-wrap:balance]">
+                  {section.title}
+                </h3>
+                <p className="mt-1.5 max-w-[64ch] text-sm leading-relaxed text-inkSecondary [text-wrap:pretty]">
+                  {section.summary}
+                </p>
+                <ul className="mt-4 max-w-[64ch] space-y-2.5 text-sm leading-relaxed text-inkSecondary">
+                  {section.bullets.map((b) => (
+                    <li key={b} className="flex items-start gap-2.5">
+                      <span
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                        aria-hidden="true"
+                      />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+                {section.codeNote && (
+                  <div className="mt-4 rounded-xl border border-borderSubtle bg-elevated px-4 py-3 font-mono text-xs text-inkPrimary">
+                    {section.codeNote}
+                  </div>
+                )}
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Trade-off, Retrospective & What's Next */}
-      <section className="my-12 rounded-2xl border border-borderSubtle bg-elevatedSoft p-6">
+      {/* Section 6: Trade-off, Retrospective & What's Next (Single Recessed Band) */}
+      <section className="my-12 rounded-2xl border border-borderSubtle bg-elevatedSoft p-6 sm:p-7">
         <p className="font-mono text-xs uppercase tracking-widest text-accent">
           Trade-off, Retrospective &amp; What&apos;s Next
         </p>
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
-          <div className="rounded-xl border border-borderSubtle bg-surface p-4">
+        <div className="mt-5 grid gap-6 md:grid-cols-3 md:divide-x md:divide-borderSubtle">
+          <div className="min-w-0 md:pr-6">
             <p className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-inkMuted">
               <Scale className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
               Key Trade-off
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-inkSecondary">
+            <p className="mt-2 text-sm leading-relaxed text-inkSecondary [text-wrap:pretty]">
               {study.tradeoffAndNext.tradeoff}
             </p>
           </div>
-          <div className="rounded-xl border border-borderSubtle bg-surface p-4">
+          <div className="min-w-0 md:px-6">
             <p className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-inkMuted">
               <RotateCcw className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
               What I&apos;d Do Differently
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-inkSecondary">
+            <p className="mt-2 text-sm leading-relaxed text-inkSecondary [text-wrap:pretty]">
               {study.tradeoffAndNext.doDifferently}
             </p>
           </div>
-          <div className="rounded-xl border border-borderSubtle bg-surface p-4">
+          <div className="min-w-0 md:pl-6">
             <p className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-inkMuted">
               <Compass className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
               What&apos;s Next
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-inkSecondary">
+            <p className="mt-2 text-sm leading-relaxed text-inkSecondary [text-wrap:pretty]">
               {study.tradeoffAndNext.next}
             </p>
           </div>
