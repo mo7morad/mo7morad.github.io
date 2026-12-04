@@ -3,13 +3,13 @@
 import {
   ArrowRight,
   ExternalLink,
-  Github,
   Globe,
   Play,
   Smartphone,
   Terminal,
 } from "lucide-react";
 import Link from "next/link";
+import { GitHubIcon } from "@/components/ui/BrandIcons";
 import { CalmReveal } from "@/components/ui/CalmReveal";
 import { PhoneFrame } from "@/components/ui/PhoneFrame";
 import { TechBadge } from "@/components/ui/TechBadge";
@@ -114,7 +114,7 @@ function CaseCardBody({ study }: { study: CaseStudy }) {
             rel="noopener noreferrer"
             className="link-interactive relative z-20 inline-flex min-h-[40px] items-center gap-1.5 rounded-md px-1 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            {ext.kind === "github" && <Github className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
+            {ext.kind === "github" && <GitHubIcon className="h-3.5 w-3.5 shrink-0" />}
             {ext.kind === "video" && <Play className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
             {ext.kind === "site" && <Globe className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
             {ext.kind === "live" && (
@@ -332,7 +332,7 @@ export function HomeClient() {
                 Systems Foundation Log · {FOUNDATIONS_ROADMAP.period}
               </p>
               <h2 className="mt-2 font-serif text-2xl font-semibold leading-[1.16] tracking-[-0.025em] text-inkPrimary [text-wrap:balance] sm:text-3xl">
-                21 months of backend engineering—documented commit by commit
+                21 months of backend engineering, documented commit by commit
               </h2>
               <p className="mt-3 text-[15px] leading-[1.65] text-inkSecondary [text-wrap:pretty]">
                 Six sequential stages from C++ memory and data structures to T-SQL, async
@@ -347,8 +347,8 @@ export function HomeClient() {
                 rel="noopener noreferrer"
                 className="group inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-inkPrimary px-5 text-sm font-medium text-canvas transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-band"
               >
-                <Github className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>Read Coding Roadmap</span>
+                <GitHubIcon className="h-4 w-4 shrink-0" />
+                <span>See My Foundations Work</span>
                 <ExternalLink
                   className="h-3.5 w-3.5 shrink-0 opacity-80 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
@@ -498,7 +498,7 @@ export function HomeClient() {
                         rel="noopener noreferrer"
                         className="link-interactive inline-flex items-center gap-1.5 rounded-md font-mono text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                       >
-                        <Github className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <GitHubIcon className="h-3.5 w-3.5 shrink-0" />
                         <span>View Source on GitHub</span>
                         <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
                       </a>

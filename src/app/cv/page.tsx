@@ -1,7 +1,8 @@
-import { Download, ExternalLink, Github, Linkedin, Mail } from "lucide-react";
+import { Download, ExternalLink, Mail } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { PrintButton } from "@/components/ui/PrintButton";
 import { PROFILE } from "@/data/profile";
 import { CASE_STUDIES, FOUNDATIONS_ROADMAP, LAB_PROJECTS } from "@/data/projects";
@@ -96,7 +97,7 @@ export default function CvPage() {
               rel="me noopener noreferrer"
               className="link-interactive inline-flex items-center gap-1.5 rounded px-0.5 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <Github className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <GitHubIcon className="h-3.5 w-3.5 shrink-0" />
               <span>github.com/{PROFILE.githubHandle}</span>
               <ExternalLink className="no-print h-3 w-3 shrink-0" aria-hidden="true" />
             </a>
@@ -106,7 +107,7 @@ export default function CvPage() {
               rel="me noopener noreferrer"
               className="link-interactive inline-flex items-center gap-1.5 rounded px-0.5 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <Linkedin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <LinkedInIcon className="h-3.5 w-3.5 shrink-0" />
               <span>linkedin.com/{PROFILE.linkedinHandle}</span>
               <ExternalLink className="no-print h-3 w-3 shrink-0" aria-hidden="true" />
             </a>
@@ -203,7 +204,7 @@ export default function CvPage() {
               rel="noopener noreferrer"
               className="link-interactive inline-flex items-center gap-1 font-mono text-xs font-medium"
             >
-              <span>Coding Roadmap README</span>
+              <span>See Foundations Work (README)</span>
               <ExternalLink className="no-print h-3 w-3 shrink-0" aria-hidden="true" />
             </a>
           </div>

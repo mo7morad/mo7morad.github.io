@@ -1,5 +1,6 @@
-import { Download, ExternalLink, Github, Linkedin } from "lucide-react";
+import { Download, ExternalLink } from "lucide-react";
 import Link from "next/link";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { HashLink } from "@/components/ui/HashLink";
 import { PROFILE } from "@/data/profile";
@@ -40,7 +41,7 @@ export function Footer() {
                   rel="me noopener noreferrer"
                   className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-borderSubtle bg-surface px-3.5 text-sm font-medium text-inkPrimary transition-[transform,border-color,color] duration-150 hover:border-accent hover:text-accent active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
-                  <Github className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <GitHubIcon className="h-4 w-4 shrink-0" />
                   <span>GitHub</span>
                   <ExternalLink className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
                 </a>
@@ -50,7 +51,7 @@ export function Footer() {
                   rel="me noopener noreferrer"
                   className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-borderSubtle bg-surface px-3.5 text-sm font-medium text-inkPrimary transition-[transform,border-color,color] duration-150 hover:border-accent hover:text-accent active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
-                  <Linkedin className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <LinkedInIcon className="h-4 w-4 shrink-0" />
                   <span>LinkedIn</span>
                   <ExternalLink className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
                 </a>

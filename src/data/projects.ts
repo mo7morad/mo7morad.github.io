@@ -425,7 +425,7 @@ export const FOUNDATIONS_ROADMAP = {
   title: "21 months of systems & SQL fundamentals before shipping my first app",
   period: "May 2024 – Feb 2026",
   summary:
-    "Every stage lives in one sequential public repository—from pointers, memory, and hand-written data structures in C++ to SQL Server schemas, asynchronous ADO.NET, SOLID architecture, and REST APIs in C#/.NET.",
+    "Every stage lives in one sequential public repository, from pointers, memory, and hand-written data structures in C++ to SQL Server schemas, asynchronous ADO.NET, SOLID architecture, and REST APIs in C#/.NET.",
   codingRepoUrl:
     "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap/blob/main/Fundamentals/Coding/README.md",
   certificatesUrl:
@@ -471,7 +471,7 @@ export const FOUNDATIONS_ROADMAP = {
       code: "06",
       title: "APIs, SOLID & Security",
       focus:
-        "ASP.NET Core REST APIs (CRUD + DTOs), SOLID principles, API security, and unit testing—capped by DVLD.",
+        "ASP.NET Core REST APIs (CRUD + DTOs), SOLID principles, API security, and unit testing, capped by DVLD.",
     },
   ] satisfies FoundationPhase[],
   capstone: {

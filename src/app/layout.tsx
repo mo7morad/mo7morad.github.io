@@ -6,8 +6,6 @@ import {
 } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import { VersionProvider } from "@/components/preview/VersionProvider";
-import { VersionSwitcher } from "@/components/preview/VersionSwitcher";
 import { RouteTransition } from "@/components/ui/RouteTransition";
 import { OG_IMAGE_PATH, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -32,8 +30,6 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
   display: "swap",
 });
-
-const PALETTE_INIT_SCRIPT = `(function(){try{var sp=new URLSearchParams(window.location.search);var raw=sp.get('p')||sp.get('v');var n=function(x){if(!x)return null;var c=String(x).trim().toLowerCase();if(c==='p1'||c==='1'||c==='v1')return 'p1';if(c==='p2'||c==='2'||c==='v2')return 'p2';if(c==='p3'||c==='3'||c==='v3')return 'p3';return null;};var p=n(raw)||n(window.localStorage.getItem('portfolio-preview-palette'))||'p1';document.documentElement.dataset.palette=p;if(raw){window.localStorage.setItem('portfolio-preview-palette',p);}}catch(e){document.documentElement.dataset.palette='p1';}})();`;
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -126,12 +122,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-palette="p1"
-      suppressHydrationWarning
       className={`${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: PALETTE_INIT_SCRIPT }} />
         <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
         <link rel="alternate" type="text/plain" title="LLMs Full Dossier" href="/llms-full.txt" />
       </head>
@@ -142,16 +135,13 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <VersionProvider>
-          <div className="flex min-h-screen flex-col">
-            <Navbar />
-            <main id="main-content" className="flex-1">
-              <RouteTransition>{children}</RouteTransition>
-            </main>
-            <Footer />
-          </div>
-          <VersionSwitcher />
-        </VersionProvider>
+        <div className="flex min-h-screen flex-col">
+          <Navbar />
+          <main id="main-content" className="flex-1">
+            <RouteTransition>{children}</RouteTransition>
+          </main>
+          <Footer />
+        </div>
       </body>
     </html>
   );

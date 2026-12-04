@@ -2,8 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-:root,
-html[data-palette="p1"] {
+:root {
   --font-body: var(--font-jakarta);
   --font-display: var(--font-jakarta);
   --bg-canvas: #F7F5F0;
@@ -36,68 +35,6 @@ html[data-palette="p1"] {
   color-scheme: light;
 }
 
-html[data-palette="p2"] {
-  --font-body: var(--font-jakarta);
-  --font-display: var(--font-jakarta);
-  --bg-canvas: #F6F3EC;
-  --bg-surface: #FFFDF9;
-  --bg-elevated: #E6E0D5;
-  --bg-elevated-soft: #F1ECE3;
-  --bg-nav: rgba(246, 243, 236, 0.92);
-  --bg-band: #ECE7DD;
-  --border-subtle: rgba(23, 22, 20, 0.09);
-  --border-strong: rgba(23, 22, 20, 0.22);
-  --text-primary: #171614;
-  --text-secondary: #4B463F;
-  --text-muted: #5E5850;
-  --accent: #1B5E4B;
-  --accent-hover: #134638;
-  --accent-ink: #FFFDF9;
-  --accent-soft: rgba(27, 94, 75, 0.085);
-  --accent-underline: rgba(27, 94, 75, 0.42);
-  --accent-warm: #1B5E4B;
-  --accent-warm-soft: rgba(27, 94, 75, 0.085);
-  --status-success: #065F46;
-  --status-warning: #92400E;
-  --grid-line: rgba(23, 22, 20, 0.024);
-  --selection-bg: #1B5E4B;
-  --selection-text: #FFFDF9;
-  --ambient-glow-1: rgba(27, 94, 75, 0.038);
-  --ambient-glow-2: rgba(185, 148, 105, 0.06);
-  color-scheme: light;
-}
-
-html[data-palette="p3"] {
-  --font-body: var(--font-jakarta);
-  --font-display: var(--font-jakarta);
-  --bg-canvas: #FAF9F6;
-  --bg-surface: #FFFFFF;
-  --bg-elevated: #EAE7E0;
-  --bg-elevated-soft: #F5F3EE;
-  --bg-nav: rgba(250, 249, 246, 0.92);
-  --bg-band: #F2F0EB;
-  --border-subtle: rgba(21, 22, 23, 0.09);
-  --border-strong: rgba(21, 22, 23, 0.21);
-  --text-primary: #151617;
-  --text-secondary: #46494C;
-  --text-muted: #5D6166;
-  --accent: #0E5A75;
-  --accent-hover: #094358;
-  --accent-ink: #FFFFFF;
-  --accent-soft: rgba(14, 90, 117, 0.08);
-  --accent-underline: rgba(14, 90, 117, 0.42);
-  --accent-warm: #0E5A75;
-  --accent-warm-soft: rgba(14, 90, 117, 0.08);
-  --status-success: #065F46;
-  --status-warning: #92400E;
-  --grid-line: rgba(21, 22, 23, 0.024);
-  --selection-bg: #0E5A75;
-  --selection-text: #FFFFFF;
-  --ambient-glow-1: rgba(14, 90, 117, 0.036);
-  --ambient-glow-2: rgba(165, 140, 110, 0.042);
-  color-scheme: light;
-}
-
 ::selection {
   background-color: var(--selection-bg);
   color: var(--selection-text);
@@ -118,9 +55,6 @@ body {
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition:
-    background-color 220ms var(--ease-out),
-    color 220ms var(--ease-out);
 }
 
 a {
@@ -190,22 +124,9 @@ a {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .surface-card-interactive:hover,
-  html[data-palette="p1"] .surface-card-interactive:hover {
+  .surface-card-interactive:hover {
     border-color: rgba(26, 79, 139, 0.38);
     box-shadow: 0 2px 6px rgba(24, 23, 21, 0.05), 0 18px 38px -18px rgba(24, 23, 21, 0.12);
-    transform: translateY(-2px);
-  }
-
-  html[data-palette="p2"] .surface-card-interactive:hover {
-    border-color: rgba(27, 94, 75, 0.38);
-    box-shadow: 0 2px 6px rgba(23, 22, 20, 0.05), 0 18px 38px -18px rgba(23, 22, 20, 0.12);
-    transform: translateY(-2px);
-  }
-
-  html[data-palette="p3"] .surface-card-interactive:hover {
-    border-color: rgba(14, 90, 117, 0.38);
-    box-shadow: 0 2px 6px rgba(21, 22, 23, 0.05), 0 18px 38px -18px rgba(21, 22, 23, 0.12);
     transform: translateY(-2px);
   }
 }
@@ -329,9 +250,6 @@ a {
   html {
     scroll-behavior: auto;
   }
-  body {
-    transition: none;
-  }
   .animate-sound-bar-1,
   .animate-sound-bar-2,
   .animate-sound-bar-3,
@@ -356,9 +274,6 @@ a {
 }
 
 @media print {
-  html[data-palette="p1"],
-  html[data-palette="p2"],
-  html[data-palette="p3"],
   :root {
     --bg-canvas: #ffffff;
     --bg-surface: #ffffff;

@@ -3,7 +3,6 @@ import {
   ArrowRight,
   Compass,
   ExternalLink,
-  Github,
   Globe,
   Play,
   RotateCcw,
@@ -15,6 +14,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CaseStudyDiagram } from "@/components/diagrams/CaseStudyDiagram";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { GitHubIcon } from "@/components/ui/BrandIcons";
 import { TechBadge } from "@/components/ui/TechBadge";
 import { MediaShowcase } from "@/components/work/MediaShowcase";
 import {
@@ -172,7 +172,7 @@ export default async function CaseStudyPage({
                     : "link-interactive group inline-flex min-h-[40px] items-center gap-1.5 rounded-md px-1 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 }
               >
-                {ext.kind === "github" && <Github className="h-4 w-4 shrink-0" aria-hidden="true" />}
+                {ext.kind === "github" && <GitHubIcon className="h-4 w-4 shrink-0" />}
                 {ext.kind === "video" && <Play className="h-4 w-4 shrink-0" aria-hidden="true" />}
                 {ext.kind === "site" && <Globe className="h-4 w-4 shrink-0" aria-hidden="true" />}
                 {ext.kind === "live" && (
