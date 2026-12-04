@@ -1,8 +1,8 @@
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
   Compass,
+  ExternalLink,
   Github,
   Globe,
   Play,
@@ -88,7 +88,7 @@ export default async function CaseStudyPage({
   const { prev, next } = getAdjacentCaseStudies(study.slug);
 
   return (
-    <article className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <article className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <JsonLd data={buildCaseStudyJsonLd(study)} />
       {/* Trunk Test Breadcrumb */}
       <nav aria-label="Breadcrumb" className="mb-8">
@@ -96,7 +96,7 @@ export default async function CaseStudyPage({
           <li>
             <Link
               href="/"
-              className="rounded px-1 py-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="link-interactive rounded px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               Home
             </Link>
@@ -105,7 +105,7 @@ export default async function CaseStudyPage({
           <li>
             <Link
               href="/#work"
-              className="rounded px-1 py-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="link-interactive rounded px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               Work
             </Link>
@@ -120,7 +120,7 @@ export default async function CaseStudyPage({
       {/* Header */}
       <header className="space-y-6 border-b border-borderSubtle pb-10">
         <p className="font-mono text-xs tabular-nums text-inkMuted">
-          <span className="font-semibold text-accent">Case Study {study.index}</span>
+          <span className="font-semibold text-inkPrimary">Case Study {study.index}</span>
           {" · "}
           <span>{study.category}</span>
           {" · "}
@@ -128,7 +128,7 @@ export default async function CaseStudyPage({
         </p>
 
         <div>
-          <h1 className="font-serif text-3xl font-normal tracking-[-0.02em] text-inkPrimary [text-wrap:balance] sm:text-5xl">
+          <h1 className="font-serif text-3xl font-semibold tracking-[-0.025em] text-inkPrimary [text-wrap:balance] sm:text-5xl">
             {study.title}
           </h1>
           <p className="mt-2 text-lg font-medium text-inkSecondary [text-wrap:pretty] sm:text-xl">
@@ -168,17 +168,19 @@ export default async function CaseStudyPage({
                 rel="noopener noreferrer"
                 className={
                   idx === 0
-                    ? "group inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-inkPrimary px-5 text-sm font-medium text-canvas transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                    : "group inline-flex min-h-[40px] items-center gap-1.5 rounded-md px-1 text-sm font-medium text-inkSecondary transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    ? "group inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-inkPrimary px-5 text-sm font-medium text-canvas transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    : "link-interactive group inline-flex min-h-[40px] items-center gap-1.5 rounded-md px-1 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 }
               >
-                {ext.kind === "github" && <Github className="h-4 w-4" aria-hidden="true" />}
-                {ext.kind === "video" && <Play className="h-4 w-4" aria-hidden="true" />}
-                {ext.kind === "site" && <Globe className="h-4 w-4" aria-hidden="true" />}
-                {ext.kind === "live" && <Smartphone className="h-4 w-4" aria-hidden="true" />}
+                {ext.kind === "github" && <Github className="h-4 w-4 shrink-0" aria-hidden="true" />}
+                {ext.kind === "video" && <Play className="h-4 w-4 shrink-0" aria-hidden="true" />}
+                {ext.kind === "site" && <Globe className="h-4 w-4 shrink-0" aria-hidden="true" />}
+                {ext.kind === "live" && (
+                  <Smartphone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                )}
                 <span>{ext.label}</span>
-                <ArrowUpRight
-                  className="h-3.5 w-3.5 opacity-75 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                <ExternalLink
+                  className="h-3.5 w-3.5 shrink-0 opacity-80 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </a>
@@ -190,12 +192,12 @@ export default async function CaseStudyPage({
       {/* Section 1: Story-First Asymmetric Hierarchy (Problem Emphasized, Architecture De-emphasized) */}
       <section aria-labelledby="story-heading" className="my-10 grid gap-8 sm:my-12 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-7">
-          <p className="font-mono text-xs uppercase tracking-widest text-accent">
+          <p className="font-mono text-xs uppercase tracking-widest text-inkMuted">
             01 · The Problem &amp; Why I Built It
           </p>
           <h2
             id="story-heading"
-            className="mt-2 font-serif text-2xl font-normal leading-[1.25] tracking-[-0.015em] text-inkPrimary [text-wrap:balance] sm:text-[1.8rem]"
+            className="mt-2 font-serif text-2xl font-semibold leading-[1.25] tracking-[-0.025em] text-inkPrimary [text-wrap:balance] sm:text-[1.8rem]"
           >
             {study.problemHeadline}
           </h2>
@@ -217,7 +219,7 @@ export default async function CaseStudyPage({
             </p>
             <div className="flex flex-wrap gap-1.5">
               {study.stack.map((tech) => (
-                <TechBadge key={tech} label={tech} size="sm" />
+                <TechBadge key={tech} label={tech} size="sm" variant="pill" />
               ))}
             </div>
           </div>
@@ -252,10 +254,10 @@ export default async function CaseStudyPage({
       {/* Section 5: Deep Dives (Editorial Hairline Rhythm) */}
       <section className="my-14">
         <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-accent">
+          <p className="font-mono text-xs uppercase tracking-widest text-inkMuted">
             Engineering Deep Dives
           </p>
-          <h2 className="mt-1 font-serif text-2xl font-normal tracking-[-0.015em] text-inkPrimary [text-wrap:balance]">
+          <h2 className="mt-1 font-serif text-2xl font-semibold tracking-[-0.025em] text-inkPrimary [text-wrap:balance]">
             Key decisions &amp; implementation details
           </h2>
         </div>
@@ -263,7 +265,7 @@ export default async function CaseStudyPage({
         <div className="mt-6 divide-y divide-borderSubtle border-t border-borderSubtle">
           {study.deepDives.map((section, idx) => (
             <div key={section.title} className="grid gap-3 py-7 md:grid-cols-[56px_1fr] md:gap-6">
-              <span className="h-fit w-fit rounded-md bg-accentSoft px-2 py-0.5 font-mono text-xs font-semibold tabular-nums text-accent">
+              <span className="h-fit w-fit rounded-md bg-elevated px-2 py-0.5 font-mono text-xs font-semibold tabular-nums text-inkSecondary">
                 0{idx + 1}
               </span>
               <div className="min-w-0">
@@ -277,7 +279,7 @@ export default async function CaseStudyPage({
                   {section.bullets.map((b) => (
                     <li key={b} className="flex items-start gap-2.5">
                       <span
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-inkMuted"
                         aria-hidden="true"
                       />
                       <span>{b}</span>
@@ -297,13 +299,13 @@ export default async function CaseStudyPage({
 
       {/* Section 6: Trade-off, Retrospective & What's Next (Single Recessed Band) */}
       <section className="my-12 rounded-2xl border border-borderSubtle bg-elevatedSoft p-6 sm:p-7">
-        <p className="font-mono text-xs uppercase tracking-widest text-accent">
+        <p className="font-mono text-xs uppercase tracking-widest text-inkMuted">
           Trade-off, Retrospective &amp; What&apos;s Next
         </p>
         <div className="mt-5 grid gap-6 md:grid-cols-3 md:divide-x md:divide-borderSubtle">
           <div className="min-w-0 md:pr-6">
             <p className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-inkMuted">
-              <Scale className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+              <Scale className="h-3.5 w-3.5 text-inkSecondary" aria-hidden="true" />
               Key Trade-off
             </p>
             <p className="mt-2 text-sm leading-relaxed text-inkSecondary [text-wrap:pretty]">
@@ -312,7 +314,7 @@ export default async function CaseStudyPage({
           </div>
           <div className="min-w-0 md:px-6">
             <p className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-inkMuted">
-              <RotateCcw className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+              <RotateCcw className="h-3.5 w-3.5 text-inkSecondary" aria-hidden="true" />
               What I&apos;d Do Differently
             </p>
             <p className="mt-2 text-sm leading-relaxed text-inkSecondary [text-wrap:pretty]">
@@ -321,7 +323,7 @@ export default async function CaseStudyPage({
           </div>
           <div className="min-w-0 md:pl-6">
             <p className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-inkMuted">
-              <Compass className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+              <Compass className="h-3.5 w-3.5 text-inkSecondary" aria-hidden="true" />
               What&apos;s Next
             </p>
             <p className="mt-2 text-sm leading-relaxed text-inkSecondary [text-wrap:pretty]">

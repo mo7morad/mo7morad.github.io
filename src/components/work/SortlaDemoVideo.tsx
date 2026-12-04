@@ -154,12 +154,24 @@ export const SortlaDemoVideo = forwardRef<
   );
 });
 
-export function SortlaHomeCardVisual() {
+export function SortlaHomeCardVisual({
+  interactiveLink = true,
+}: {
+  interactiveLink?: boolean;
+}) {
   const videoRef = useRef<SortlaDemoVideoHandle | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
+  const videoEl = (
+    <SortlaDemoVideo
+      ref={videoRef}
+      onPlayingChange={setIsPlaying}
+      className="transition-transform duration-150 ease-out group-hover/card:scale-[1.01] group-hover/visual:scale-[1.01]"
+    />
+  );
+
   return (
-    <div className="rounded-2xl border border-borderSubtle bg-elevatedSoft p-4 sm:p-5">
+    <div className="rounded-2xl border border-borderSubtle bg-elevatedSoft p-4">
       <div className="relative overflow-hidden rounded-xl border-2 border-zinc-800 bg-zinc-950 shadow-device">
         <VideoOverlayPlayButton
           isPlaying={isPlaying}
@@ -170,17 +182,17 @@ export function SortlaHomeCardVisual() {
           title={isPlaying ? "Pause CV feed" : "Play CV feed"}
         />
 
-        <Link
-          href="/work/sortla/"
-          aria-label="Open Sortla (ECOdyssey) case study"
-          className="group/visual block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-        >
-          <SortlaDemoVideo
-            ref={videoRef}
-            onPlayingChange={setIsPlaying}
-            className="transition-transform duration-150 ease-out group-hover/visual:scale-[1.01]"
-          />
-        </Link>
+        {interactiveLink ? (
+          <Link
+            href="/work/sortla/"
+            aria-label="Open Sortla (ECOdyssey) case study"
+            className="group/visual block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            {videoEl}
+          </Link>
+        ) : (
+          videoEl
+        )}
 
         <div className="flex flex-wrap items-center justify-between gap-2 bg-surface px-3.5 py-2 text-[11px] font-mono text-inkSecondary">
           <div className="flex items-center gap-3">

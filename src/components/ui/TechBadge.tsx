@@ -30,6 +30,7 @@ import type { ReactNode } from "react";
 interface TechBadgeProps {
   label: string;
   size?: "sm" | "md";
+  variant?: "spec" | "pill";
 }
 
 function getSignifier(label: string): ReactNode {
@@ -77,7 +78,23 @@ function getSignifier(label: string): ReactNode {
     );
   }
 
-  // Swift / SwiftUI / SwiftData / Swift Testing / iOS & iPadOS
+  // SwiftUI
+  if (key.includes("swiftui")) {
+    return (
+      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
+        <rect x="1" y="1" width="14" height="14" rx="3.2" fill="#007AFF" />
+        <rect x="3.5" y="4" width="6.5" height="5.5" rx="1.2" fill="#FFFFFF" fillOpacity="0.45" />
+        <rect x="6" y="6.5" width="6.5" height="5.5" rx="1.2" fill="#FFFFFF" />
+      </svg>
+    );
+  }
+
+  // SwiftData
+  if (key.includes("swiftdata")) {
+    return <Database className="h-3.5 w-3.5 shrink-0 text-inkSecondary" aria-hidden="true" />;
+  }
+
+  // Swift / Swift Testing / iOS & iPadOS
   if (key.includes("swift") || key.includes("ios & ipados")) {
     return (
       <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
@@ -151,6 +168,22 @@ function getSignifier(label: string): ReactNode {
     );
   }
 
+  // Debian Linux
+  if (key.includes("debian")) {
+    return (
+      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
+        <circle cx="8" cy="8" r="6.5" fill="#D70A53" />
+        <path
+          d="M8.4 11.5C6.4 11.6 4.8 10.1 4.9 8.1C5 6.3 6.5 5 8.3 5.1C9.8 5.2 10.9 6.4 10.8 7.9C10.7 9 9.8 9.8 8.7 9.7C7.8 9.6 7.2 8.9 7.3 8C7.4 7.4 7.9 7 8.5 7.1"
+          stroke="#FFFFFF"
+          strokeWidth="1.25"
+          strokeLinecap="round"
+          fill="none"
+        />
+      </svg>
+    );
+  }
+
   // NGINX
   if (key.includes("nginx")) {
     return (
@@ -168,22 +201,6 @@ function getSignifier(label: string): ReactNode {
     );
   }
 
-  // Debian Linux
-  if (key.includes("debian")) {
-    return (
-      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
-        <circle cx="8" cy="8" r="6.5" fill="#D70A53" />
-        <path
-          d="M8.4 11.5C6.4 11.6 4.8 10.1 4.9 8.1C5 6.3 6.5 5 8.3 5.1C9.8 5.2 10.9 6.4 10.8 7.9C10.7 9 9.8 9.8 8.7 9.7C7.8 9.6 7.2 8.9 7.3 8C7.4 7.4 7.9 7 8.5 7.1"
-          stroke="#FFFFFF"
-          strokeWidth="1.25"
-          strokeLinecap="round"
-          fill="none"
-        />
-      </svg>
-    );
-  }
-
   // Vitest
   if (key.includes("vitest")) {
     return (
@@ -193,8 +210,8 @@ function getSignifier(label: string): ReactNode {
     );
   }
 
-  // Unified calm accent Lucide signifiers for domain & platform concepts
-  const iconClass = "h-3.5 w-3.5 shrink-0 text-accent";
+  // Unified neutral signifiers for static non-clickable tech badges
+  const iconClass = "h-3.5 w-3.5 shrink-0 text-inkSecondary";
 
   if (key.includes("app attest") || key.includes("ci guardrails")) {
     return <ShieldCheck className={iconClass} aria-hidden="true" />;
@@ -272,13 +289,29 @@ function getSignifier(label: string): ReactNode {
   return <Activity className={iconClass} aria-hidden="true" />;
 }
 
-export function TechBadge({ label, size = "sm" }: TechBadgeProps) {
-  const sizeClass =
-    size === "md" ? "px-3 py-1.5 text-xs" : "px-2.5 py-1.5 text-xs";
+export function TechBadge({
+  label,
+  size = "sm",
+  variant = "spec",
+}: TechBadgeProps) {
+  if (variant === "pill") {
+    const sizeClass =
+      size === "md" ? "px-2.5 py-1 text-xs" : "px-2 py-0.5 text-[11px]";
+    return (
+      <span
+        className={`inline-flex items-center gap-1.5 rounded-md border border-borderSubtle/80 bg-elevatedSoft/60 font-mono text-inkSecondary ${sizeClass}`}
+      >
+        {getSignifier(label)}
+        <span>{label}</span>
+      </span>
+    );
+  }
+
+  const textClass = size === "md" ? "text-[13px]" : "text-xs";
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-lg border border-borderSubtle bg-elevatedSoft font-mono text-inkPrimary ${sizeClass}`}
+      className={`inline-flex items-center gap-1.5 font-mono text-inkPrimary ${textClass}`}
     >
       {getSignifier(label)}
       <span>{label}</span>

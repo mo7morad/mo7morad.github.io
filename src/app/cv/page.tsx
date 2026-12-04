@@ -1,10 +1,10 @@
-import { ArrowUpRight, Download, Github, Linkedin, Mail } from "lucide-react";
+import { Download, ExternalLink, Github, Linkedin, Mail } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PrintButton } from "@/components/ui/PrintButton";
 import { PROFILE } from "@/data/profile";
-import { CASE_STUDIES, LAB_PROJECTS } from "@/data/projects";
+import { CASE_STUDIES, FOUNDATIONS_ROADMAP, LAB_PROJECTS } from "@/data/projects";
 import { OG_IMAGE_PATH } from "@/lib/site";
 import { buildCvJsonLd } from "@/lib/structured-data";
 
@@ -46,7 +46,7 @@ export default function CvPage() {
       {/* Action Bar */}
       <div className="no-print mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-borderSubtle bg-surface p-4">
         <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-accent">
+          <p className="font-mono text-xs uppercase tracking-widest text-inkMuted">
             Curriculum Vitae
           </p>
           <p className="mt-0.5 text-sm text-inkSecondary">
@@ -67,14 +67,14 @@ export default function CvPage() {
       </div>
 
       {/* Resume Sheet */}
-      <div className="surface-card rounded-3xl p-6 sm:p-10">
+      <div className="surface-static rounded-3xl p-6 sm:p-10">
         {/* Top Header */}
         <header className="border-b border-borderSubtle pb-6">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-baseline">
-            <h1 className="font-serif text-3xl font-normal tracking-[-0.02em] text-inkPrimary [text-wrap:balance]">
+            <h1 className="font-serif text-3xl font-semibold tracking-[-0.025em] text-inkPrimary [text-wrap:balance]">
               {PROFILE.name}
             </h1>
-            <p className="font-mono text-xs uppercase tracking-wider text-accent">
+            <p className="font-mono text-xs uppercase tracking-wider text-inkMuted">
               {PROFILE.location} ({PROFILE.timezone}) · {PROFILE.languages}
             </p>
           </div>
@@ -85,35 +85,37 @@ export default function CvPage() {
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-inkSecondary">
             <a
               href={`mailto:${PROFILE.email}`}
-              className="inline-flex items-center gap-1.5 rounded px-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="link-interactive inline-flex items-center gap-1.5 rounded px-0.5 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <Mail className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-              {PROFILE.email}
+              <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>{PROFILE.email}</span>
             </a>
             <a
               href={PROFILE.github}
               target="_blank"
               rel="me noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded px-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="link-interactive inline-flex items-center gap-1.5 rounded px-0.5 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <Github className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-              github.com/{PROFILE.githubHandle}
+              <Github className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>github.com/{PROFILE.githubHandle}</span>
+              <ExternalLink className="no-print h-3 w-3 shrink-0" aria-hidden="true" />
             </a>
             <a
               href={PROFILE.linkedin}
               target="_blank"
               rel="me noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded px-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="link-interactive inline-flex items-center gap-1.5 rounded px-0.5 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <Linkedin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-              linkedin.com/{PROFILE.linkedinHandle}
+              <Linkedin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>linkedin.com/{PROFILE.linkedinHandle}</span>
+              <ExternalLink className="no-print h-3 w-3 shrink-0" aria-hidden="true" />
             </a>
           </div>
         </header>
 
         {/* Summary */}
         <section className="mt-7 space-y-2">
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+          <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-inkMuted">
             Professional Summary
           </h2>
           <p className="text-sm leading-relaxed text-inkSecondary sm:text-base">
@@ -129,7 +131,7 @@ export default function CvPage() {
 
         {/* Skills */}
         <section className="mt-8 space-y-3">
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+          <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-inkMuted">
             Technical Skills
           </h2>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -149,7 +151,7 @@ export default function CvPage() {
 
         {/* Selected Projects */}
         <section className="mt-8 space-y-5">
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+          <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-inkMuted">
             Selected Engineering Work
           </h2>
           <div className="space-y-5">
@@ -162,11 +164,10 @@ export default function CvPage() {
                   <div>
                     <Link
                       href={`/work/${study.slug}/`}
-                      className="inline-flex items-center gap-1.5 text-base font-semibold text-inkPrimary hover:text-accent"
+                      className="link-interactive inline-flex items-center gap-1.5 text-base font-semibold"
                     >
                       <span>{study.title}</span>
                       <span className="font-normal text-inkSecondary">· {study.subtitle}</span>
-                      <ArrowUpRight className="no-print h-3.5 w-3.5 opacity-70" aria-hidden="true" />
                     </Link>
                   </div>
                   <span className="font-mono text-xs text-inkMuted">{study.period}</span>
@@ -190,12 +191,35 @@ export default function CvPage() {
           </div>
         </section>
 
+        {/* Backend Fundamentals */}
+        <section className="mt-8 space-y-2.5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-inkMuted">
+              Backend Fundamentals · {FOUNDATIONS_ROADMAP.period}
+            </h2>
+            <a
+              href={FOUNDATIONS_ROADMAP.codingRepoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-interactive inline-flex items-center gap-1 font-mono text-xs font-medium"
+            >
+              <span>Coding Roadmap README</span>
+              <ExternalLink className="no-print h-3 w-3 shrink-0" aria-hidden="true" />
+            </a>
+          </div>
+          <p className="text-sm leading-relaxed text-inkSecondary">
+            {FOUNDATIONS_ROADMAP.summary} Highlights include custom C++ data structures, 1,329
+            solved algorithmic problems, SQL Server schema design, and the{" "}
+            <strong className="text-inkPrimary">{FOUNDATIONS_ROADMAP.capstone.title}</strong>.
+          </p>
+        </section>
+
         {/* Additional Applied Work */}
         <section className="mt-8 space-y-3">
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
-            Additional Applied Work &amp; Foundations
+          <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-inkMuted">
+            Additional Applied Work
           </h2>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-3">
             {LAB_PROJECTS.map((item) => (
               <div
                 key={item.id}
@@ -210,7 +234,7 @@ export default function CvPage() {
 
         {/* Experience */}
         <section className="mt-8 space-y-4">
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+          <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-inkMuted">
             Experience &amp; Leadership
           </h2>
           {PROFILE.experience.map((exp) => (
@@ -222,7 +246,7 @@ export default function CvPage() {
                 </p>
                 <span className="font-mono text-xs text-inkMuted">{exp.period}</span>
               </div>
-              <p className="text-xs font-medium text-accent">{exp.highlight}</p>
+              <p className="text-xs font-semibold text-inkPrimary">{exp.highlight}</p>
               <ul className="space-y-1 text-sm text-inkSecondary">
                 {exp.bullets.map((b) => (
                   <li key={b} className="flex items-start gap-2">
@@ -240,7 +264,7 @@ export default function CvPage() {
 
         {/* Education & Honors */}
         <section className="mt-8 space-y-3 border-t border-borderSubtle pt-6">
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+          <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-inkMuted">
             Education &amp; Recognition
           </h2>
           {PROFILE.education.map((edu) => (
@@ -265,9 +289,10 @@ export default function CvPage() {
               href={PROFILE.certificatesUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-accent hover:underline"
+              className="link-interactive inline-flex items-center gap-1 font-medium"
             >
-              25 course certificates
+              <span>25 course certificates</span>
+              <ExternalLink className="no-print h-3 w-3 shrink-0" aria-hidden="true" />
             </a>{" "}
             &amp; 1,329 algorithmic problems solved.
           </p>

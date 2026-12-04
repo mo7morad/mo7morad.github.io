@@ -77,7 +77,9 @@ export function DigitaleStoryVideo({
           {videoElement}
         </Link>
       ) : (
-        videoElement
+        <div className="transition-transform duration-150 ease-out group-hover/card:scale-[1.01]">
+          {videoElement}
+        </div>
       )}
 
       <VideoOverlayPlayButton

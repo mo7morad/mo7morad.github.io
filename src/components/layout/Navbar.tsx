@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, FileText, Menu, X } from "lucide-react";
+import { Download, ExternalLink, Github, Linkedin, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -8,11 +8,12 @@ import { AmbientMusic } from "@/components/ui/AmbientMusic";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { HashLink } from "@/components/ui/HashLink";
 import { ReadingProgress } from "@/components/ui/ReadingProgress";
+import { PROFILE } from "@/data/profile";
 
 const NAV_LINKS = [
   { label: "Work", href: "/#work", sectionId: "work" },
+  { label: "Foundations", href: "/#foundations", sectionId: "foundations" },
   { label: "Lab", href: "/#lab", sectionId: "lab" },
-  { label: "Stack", href: "/#stack", sectionId: "stack" },
   { label: "About", href: "/about/" },
   { label: "CV", href: "/cv/" },
 ];
@@ -29,7 +30,7 @@ export function Navbar() {
       return () => window.cancelAnimationFrame(rafId);
     }
 
-    const sectionIds = ["work", "lab", "stack"];
+    const sectionIds = ["work", "foundations", "lab"];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -114,19 +115,19 @@ export function Navbar() {
 
   return (
     <header className="no-print site-header sticky top-0 z-50 border-b border-borderSubtle bg-nav backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           onClick={handleBrandClick}
           aria-label="Mohamed Morad, go to homepage"
-          className="group inline-flex items-center gap-2.5 rounded-lg py-1 pr-1.5 text-[15px] font-semibold tracking-[-0.015em] text-inkPrimary transition-colors duration-150 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="group inline-flex shrink-0 items-center gap-2.5 rounded-lg py-1 pr-1.5 text-[15px] font-semibold tracking-[-0.015em] text-inkPrimary transition-colors duration-150 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <BrandMark className="h-7 w-7 shrink-0 transition-transform duration-150 ease-out group-hover:scale-[1.04] group-active:scale-[0.96]" />
           <span>Mohamed Morad</span>
         </Link>
 
-        <div className="flex items-center gap-1 sm:gap-2">
-          <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+        <div className="flex items-center gap-1 sm:gap-1.5">
+          <nav aria-label="Primary" className="hidden items-center gap-0.5 md:flex">
             {NAV_LINKS.map((item) => {
               const ariaCurrent = getActiveState(item);
               const isActive = Boolean(ariaCurrent);
@@ -135,7 +136,7 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={ariaCurrent}
-                  className={`inline-flex min-h-[38px] items-center rounded-lg px-3 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  className={`inline-flex min-h-[38px] items-center rounded-lg px-2.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     isActive
                       ? "bg-elevated text-inkPrimary"
                       : "text-inkSecondary hover:bg-elevatedSoft hover:text-inkPrimary"
@@ -146,6 +147,49 @@ export function Navbar() {
               );
             })}
           </nav>
+
+          <div className="hidden h-4 w-px bg-borderSubtle md:mx-1.5 md:block" aria-hidden="true" />
+
+          {/* External profiles & Resume PDF moved from hero into sticky header */}
+          <div className="hidden items-center gap-1 md:flex">
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="me noopener noreferrer"
+              aria-label="GitHub profile (opens in new tab)"
+              title="GitHub"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-inkSecondary transition-colors duration-150 hover:bg-elevatedSoft hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent lg:px-2.5"
+            >
+              <Github className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="hidden lg:inline">GitHub</span>
+              <ExternalLink className="hidden h-3 w-3 opacity-70 lg:inline" aria-hidden="true" />
+            </a>
+
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="me noopener noreferrer"
+              aria-label="LinkedIn profile (opens in new tab)"
+              title="LinkedIn"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-inkSecondary transition-colors duration-150 hover:bg-elevatedSoft hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent lg:px-2.5"
+            >
+              <Linkedin className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="hidden lg:inline">LinkedIn</span>
+              <ExternalLink className="hidden h-3 w-3 opacity-70 lg:inline" aria-hidden="true" />
+            </a>
+
+            <a
+              href="/MohamedMorad_CV.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Download Resume PDF (opens in new tab)"
+              title="Resume PDF"
+              className="ml-0.5 inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-borderStrong/75 bg-surface px-2.5 text-xs font-semibold text-inkPrimary transition-[border-color,color,background-color] duration-150 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>PDF</span>
+            </a>
+          </div>
 
           <div className="hidden h-4 w-px bg-borderSubtle md:mx-1 md:block" aria-hidden="true" />
 
@@ -187,19 +231,52 @@ export function Navbar() {
                 </HashLink>
               );
             })}
+
+            <div className="my-2 border-t border-borderSubtle" aria-hidden="true" />
+
             <a
               href="/MohamedMorad_CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 flex min-h-[44px] items-center justify-between rounded-xl border border-borderSubtle bg-elevatedSoft px-3 text-sm font-medium text-inkPrimary transition-colors duration-150 hover:border-borderStrong"
+              className="flex min-h-[44px] items-center justify-between rounded-xl border border-borderSubtle bg-elevatedSoft px-3 text-sm font-semibold text-inkPrimary transition-colors duration-150 hover:border-accent hover:text-accent"
             >
               <span className="flex items-center gap-2">
-                <FileText className="h-4 w-4 text-accent" aria-hidden="true" />
-                Download CV (PDF)
+                <Download className="h-4 w-4 text-accent" aria-hidden="true" />
+                Download Resume (PDF)
               </span>
-              <ArrowUpRight className="h-4 w-4 text-inkMuted" aria-hidden="true" />
+              <ExternalLink className="h-3.5 w-3.5 text-inkMuted" aria-hidden="true" />
             </a>
+
+            <div className="mt-1 grid grid-cols-2 gap-2">
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="me noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="flex min-h-[44px] items-center justify-between rounded-xl border border-borderSubtle bg-surface px-3 text-sm font-medium text-accent transition-colors duration-150 hover:border-accent"
+              >
+                <span className="flex items-center gap-2">
+                  <Github className="h-4 w-4" aria-hidden="true" />
+                  <span>GitHub</span>
+                </span>
+                <ExternalLink className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
+              </a>
+
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="me noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="flex min-h-[44px] items-center justify-between rounded-xl border border-borderSubtle bg-surface px-3 text-sm font-medium text-accent transition-colors duration-150 hover:border-accent"
+              >
+                <span className="flex items-center gap-2">
+                  <Linkedin className="h-4 w-4" aria-hidden="true" />
+                  <span>LinkedIn</span>
+                </span>
+                <ExternalLink className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
+              </a>
+            </div>
           </nav>
         </div>
       )}

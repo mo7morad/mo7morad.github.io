@@ -84,11 +84,15 @@ export function VideoOverlayPlayButton({
   return (
     <button
       type="button"
-      onClick={onToggle}
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        onToggle();
+      }}
       aria-pressed={isPlaying}
       aria-label={ariaLabel}
       title={title}
-      className={`absolute ${positionClassName} z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-zinc-900/80 text-white shadow-sm backdrop-blur-sm transition-[transform,background-color] duration-150 hover:bg-zinc-900 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent`}
+      className={`absolute ${positionClassName} z-20 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-zinc-900/80 text-white shadow-sm backdrop-blur-sm transition-[transform,background-color] duration-150 hover:bg-zinc-900 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent`}
     >
       {isPlaying ? (
         <Pause className="h-4 w-4" aria-hidden="true" />

@@ -409,29 +409,82 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
 ];
 
-export const LAB_PROJECTS: LabProject[] = [
-  {
-    id: "dvld-fundamentals",
-    title: "DVLD · 3-Tier C#/.NET & SQL Server",
-    category: "Backend Foundations · 21-Month Roadmap",
-    period: "2024 – Feb 2026",
-    summary:
-      "Licensing workflows collapse into spaghetti when UI forms issue raw SQL directly. Built as the capstone of a 21-month C++, custom data structures, SQL, and C#/.NET roadmap (25 courses, 18 projects), this 45-view system enforces strict 3-tier isolation with zero SQL in UI or business logic.",
-    details: [
-      "92 asynchronous parameterized ADO.NET query sites with 222 bound parameters and normalized SQL Server tables.",
-      "Preceded by hand-written C++ data structures (linked lists, hash maps, trees, graphs, heaps) and console banking systems.",
-    ],
-    stack: ["C# / .NET", "SQL Server", "Async ADO.NET", "3-Tier Architecture", "C++ & DS&A"],
-    image: "/images/dvld/db-schema.webp",
-    imageAlt: "Normalized SQL Server relational schema diagram for the DVLD licensing system",
-    imageAspect: "diagram",
-    githubUrl: "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap",
-    secondaryLink: {
-      label: "10-Min Walkthrough",
-      href: "https://www.youtube.com/watch?v=h2-xbE6Wk3k",
-      kind: "video",
+export interface FoundationStat {
+  value: string;
+  label: string;
+}
+
+export interface FoundationPhase {
+  code: string;
+  title: string;
+  focus: string;
+}
+
+export const FOUNDATIONS_ROADMAP = {
+  eyebrow: "Backend & Systems Foundations",
+  title: "21 months of systems & SQL fundamentals before shipping my first app",
+  period: "May 2024 – Feb 2026",
+  summary:
+    "Every stage lives in one sequential public repository—from pointers, memory, and hand-written data structures in C++ to SQL Server schemas, asynchronous ADO.NET, SOLID architecture, and REST APIs in C#/.NET.",
+  codingRepoUrl:
+    "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap/blob/main/Fundamentals/Coding/README.md",
+  certificatesUrl:
+    "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap/tree/main/Fundamentals/Certificates",
+  stats: [
+    { value: "21 Months", label: "Sequential study" },
+    { value: "25+", label: "Structured courses" },
+    { value: "1,329", label: "Algorithmic problems" },
+    { value: "18", label: "Working projects" },
+  ] satisfies FoundationStat[],
+  phases: [
+    {
+      code: "01",
+      title: "C++ Core & Algorithms",
+      focus:
+        "Pointers, memory, file I/O, matrices, custom clsDate/clsString libraries, and bitwise RBAC.",
     },
+    {
+      code: "02",
+      title: "OOP & Systems Design",
+      focus:
+        "Encapsulation, polymorphism, templates, OOP Enterprise Banking, and Queue Line systems.",
+    },
+    {
+      code: "03",
+      title: "Custom Data Structures",
+      focus:
+        "Hand-written linked lists, dynamic arrays, stacks, queues, hash maps, trees, graphs, and heaps.",
+    },
+    {
+      code: "04",
+      title: "C# / .NET & Async",
+      focus:
+        "Events, delegates, lambdas, LINQ, reflection, cryptography, and async/await concurrency.",
+    },
+    {
+      code: "05",
+      title: "SQL Server & Data Layer",
+      focus:
+        "5 relational ERDs, T-SQL stored procedures, async parameterized ADO.NET, and 3-tier isolation.",
+    },
+    {
+      code: "06",
+      title: "APIs, SOLID & Security",
+      focus:
+        "ASP.NET Core REST APIs (CRUD + DTOs), SOLID principles, API security, and unit testing—capped by DVLD.",
+    },
+  ] satisfies FoundationPhase[],
+  capstone: {
+    badge: "Capstone #18 of 18 · DVLD",
+    title: "DVLD · 3-Tier C#/.NET & SQL Server Licensing System",
+    summary:
+      "45-view desktop licensing system proving strict Presentation / Business / Data-Access isolation: 92 asynchronous parameterized ADO.NET query sites, 222 bound parameters, and zero raw SQL in UI or business logic.",
+    stack: ["C# / .NET", "SQL Server", "Async ADO.NET", "3-Tier Isolation"],
+    walkthroughUrl: "https://www.youtube.com/watch?v=h2-xbE6Wk3k",
   },
+};
+
+export const LAB_PROJECTS: LabProject[] = [
   {
     id: "numo",
     title: "Numo · Multimodal Nutrition Tracker",
@@ -452,7 +505,7 @@ export const LAB_PROJECTS: LabProject[] = [
   {
     id: "pcc-tester",
     title: "PCC Tester · AFM & Private Cloud Compute Probe",
-    category: "Developer Tooling · Python CLI & iOS",
+    category: "Tooling · Python & iOS",
     period: "2026",
     summary:
       "Debugging Apple Foundation Models and Private Cloud Compute inside a full kiosk app slowed every experiment down. I built a dual Python CLI and SwiftUI probe to isolate model capabilities, timeouts, and context limits directly.",

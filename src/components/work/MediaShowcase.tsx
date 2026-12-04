@@ -358,33 +358,32 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
     return (
       <>
         <div className="space-y-6">
-          <div className="surface-card rounded-2xl p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-borderSubtle pb-4">
-              <div className="flex items-center gap-3">
+          <div className="surface-static rounded-2xl p-5 sm:p-6">
+            <div className="flex flex-col gap-3 border-b border-borderSubtle pb-4 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex min-w-0 flex-1 items-center gap-3">
                 <img
                   src={trippeMode === "dusk" ? "/images/trippe/icon-dark.webp" : "/images/trippe/icon.webp"}
                   alt={`Trippé 2.0 ${trippeMode === "dusk" ? "dusk" : "daylight"} app icon`}
                   width={40}
                   height={40}
                   decoding="async"
-                  className="h-10 w-10 rounded-xl border border-borderSubtle object-cover"
+                  className="h-10 w-10 shrink-0 rounded-xl border border-borderSubtle object-cover"
                 />
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-semibold text-inkPrimary">
-                    Trippé 2.0 ·{" "}
-                    {trippeMode === "demo" ? "Live App Walkthrough" : "Daylight & Dusk Screens"}
+                    Trippé 2.0
                   </p>
                   <p className="text-xs text-inkMuted">
                     {trippeMode === "demo"
-                      ? "Daylight (#F6F0E9 Cream) · Recorded Live on iPhone 17 Simulator"
+                      ? "Daylight (#F6F0E9) · Live Walkthrough"
                       : trippeMode === "daylight"
-                      ? "Daylight (#F6F0E9 Cream) · 2.0 Release Screenshots"
-                      : "Dusk (#17130F Charcoal) · Live Device Hub Capture"}
+                      ? "Daylight (#F6F0E9) · 8 Release Screens"
+                      : "Dusk (#17130F) · 6 Device Captures"}
                   </p>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex shrink-0 flex-wrap items-center gap-2">
                 <div
                   role="group"
                   aria-label="Trippé 2.0 showcase view"
@@ -483,8 +482,8 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                   ))}
                 </div>
 
-                <div className="mt-6 grid items-center gap-6 lg:grid-cols-[260px_1fr]">
-                  <PhoneFrame size="md" className="mx-auto w-full max-w-[240px]">
+                <div className="mt-6 grid items-start gap-6 lg:grid-cols-[320px_1fr] lg:gap-8">
+                  <PhoneFrame size="md" className="mx-auto w-full max-w-[304px]">
                     <TrippeDemoVideo
                       ref={trippeVideoRef}
                       onTimeUpdate={handleTrippeTimeUpdate}
@@ -493,8 +492,8 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                   </PhoneFrame>
 
                   <div className="min-w-0 space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-borderSubtle bg-elevated px-3 py-1 font-mono text-xs text-accent">
+                    <div className="flex min-h-[38px] flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-borderSubtle bg-elevated px-3 py-1 font-mono text-xs text-inkSecondary">
                         <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
                         Live Capture · iPhone 17 Simulator · {activeChapter.label}
                       </span>
@@ -526,7 +525,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                     </p>
 
                     {/* Clay Signifiers + 60-30-10 Token Preview */}
-                    <div className="rounded-xl border border-[#EEB88C] bg-[#F6F0E9] p-3.5 text-[#1E1A16]">
+                    <div className="cursor-default rounded-xl border border-[#EEB88C]/75 bg-[#F6F0E9] p-3.5 text-[#1E1A16]">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-mono text-[11px] uppercase tracking-wider opacity-80">
                           Daylight &amp; Dusk Tokens · Clay Signifiers
@@ -539,7 +538,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                         {TRIPPE_SIGNIFIERS.map((sig) => (
                           <div
                             key={sig.label}
-                            className="flex flex-col items-center rounded-lg bg-[#FFFDFA] p-1.5 text-center"
+                            className="flex flex-col items-center rounded-lg bg-[#FFFDFA]/80 p-1.5 text-center"
                           >
                             <img
                               src={sig.src}
@@ -558,24 +557,24 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3 pt-1">
-                      <div className="rounded-xl border border-borderSubtle bg-elevatedSoft p-3">
-                        <p className="font-mono text-xs text-inkMuted">Legacy Harvest (2,539 rows)</p>
-                        <p className="mt-1 text-lg font-semibold text-inkPrimary">9.3% verbatim quotes</p>
-                        <p className="text-xs text-inkSecondary">
+                    <dl className="grid grid-cols-2 divide-x divide-borderSubtle rounded-xl border border-borderSubtle bg-elevatedSoft/55">
+                      <div className="p-3.5">
+                        <dt className="font-mono text-xs text-inkMuted">Legacy Harvest (2,539 rows)</dt>
+                        <dd className="mt-1 text-base font-semibold tabular-nums text-inkPrimary sm:text-lg">9.3% verbatim quotes</dd>
+                        <dd className="mt-0.5 text-xs text-inkSecondary">
                           Titles &amp; cookie banners satisfied NOT NULL
-                        </p>
+                        </dd>
                       </div>
-                      <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3">
-                        <p className="font-mono text-xs text-emerald-700">
+                      <div className="p-3.5">
+                        <dt className="font-mono text-xs font-semibold text-statusSuccess">
                           Rebuilt Pipeline
-                        </p>
-                        <p className="mt-1 text-lg font-semibold text-inkPrimary">92.5% verbatim quotes</p>
-                        <p className="text-xs text-inkSecondary">
+                        </dt>
+                        <dd className="mt-1 text-base font-semibold tabular-nums text-inkPrimary sm:text-lg">92.5% verbatim quotes</dd>
+                        <dd className="mt-0.5 text-xs text-inkSecondary">
                           7.5% range midpoints · schema-checked
-                        </p>
+                        </dd>
                       </div>
-                    </div>
+                    </dl>
                   </div>
                 </div>
               </>
@@ -601,10 +600,10 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                   ))}
                 </div>
 
-                <div className="mt-6 grid items-center gap-6 lg:grid-cols-[260px_1fr]">
+                <div className="mt-6 grid items-start gap-6 lg:grid-cols-[320px_1fr] lg:gap-8">
                   <PhoneFrame
                     size="md"
-                    className="mx-auto w-full max-w-[240px]"
+                    className="mx-auto w-full max-w-[304px]"
                     screenClassName="relative aspect-[1320/2868] w-full"
                   >
                     <img
@@ -620,11 +619,27 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                   </PhoneFrame>
 
                   <div className="min-w-0 space-y-4">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-borderSubtle bg-elevated px-3 py-1 font-mono text-xs text-accent">
-                      <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
-                      {trippeMode === "daylight" ? "Daylight" : "Dusk"} · Screen {trippeIdx + 1} of{" "}
-                      {screens.length} · {active.label}
-                    </span>
+                    <div className="flex min-h-[38px] flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-borderSubtle bg-elevated px-3 py-1 font-mono text-xs text-inkSecondary">
+                        <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
+                        {trippeMode === "daylight" ? "Daylight" : "Dusk"} · Screen {trippeIdx + 1} of{" "}
+                        {screens.length} · {active.label}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setLightboxItem({
+                            src: active.src,
+                            alt: `Trippé 2.0 (${trippeMode}) iOS screen: ${active.label}`,
+                            label: `Trippé 2.0 · ${trippeMode === "daylight" ? "Daylight" : "Dusk"} · ${active.label}`,
+                          })
+                        }
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-borderSubtle bg-elevated px-3 font-mono text-xs text-inkPrimary transition-[transform,background-color,border-color] duration-150 hover:border-borderStrong hover:bg-surface active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      >
+                        <Expand className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                        <span>Zoom Screen</span>
+                      </button>
+                    </div>
                     <h3 className="text-xl font-semibold text-inkPrimary">{active.caption}</h3>
                     <p className="text-sm leading-relaxed text-inkSecondary">
                       Every figure displayed in the iOS client traces to an append-only PostgreSQL
@@ -634,9 +649,9 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
 
                     {/* Clay Signifiers + 60-30-10 Token Preview */}
                     <div
-                      className={`rounded-xl border p-3.5 transition-colors ${
+                      className={`cursor-default rounded-xl border p-3.5 transition-colors ${
                         trippeMode === "daylight"
-                          ? "border-[#EEB88C] bg-[#F6F0E9] text-[#1E1A16]"
+                          ? "border-[#EEB88C]/75 bg-[#F6F0E9] text-[#1E1A16]"
                           : "border-[#FFD7A6]/35 bg-[#17130F] text-[#F1EEE9]"
                       }`}
                     >
@@ -653,7 +668,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                           <div
                             key={sig.label}
                             className={`flex flex-col items-center rounded-lg p-1.5 text-center ${
-                              trippeMode === "daylight" ? "bg-[#FFFDFA]" : "bg-[#241E1A]"
+                              trippeMode === "daylight" ? "bg-[#FFFDFA]/80" : "bg-[#241E1A]"
                             }`}
                           >
                             <img
@@ -673,24 +688,24 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3 pt-1">
-                      <div className="rounded-xl border border-borderSubtle bg-elevatedSoft p-3">
-                        <p className="font-mono text-xs text-inkMuted">Legacy Harvest (2,539 rows)</p>
-                        <p className="mt-1 text-lg font-semibold text-inkPrimary">9.3% verbatim quotes</p>
-                        <p className="text-xs text-inkSecondary">
+                    <dl className="grid grid-cols-2 divide-x divide-borderSubtle rounded-xl border border-borderSubtle bg-elevatedSoft/55">
+                      <div className="p-3.5">
+                        <dt className="font-mono text-xs text-inkMuted">Legacy Harvest (2,539 rows)</dt>
+                        <dd className="mt-1 text-base font-semibold tabular-nums text-inkPrimary sm:text-lg">9.3% verbatim quotes</dd>
+                        <dd className="mt-0.5 text-xs text-inkSecondary">
                           Titles &amp; cookie banners satisfied NOT NULL
-                        </p>
+                        </dd>
                       </div>
-                      <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3">
-                        <p className="font-mono text-xs text-emerald-700">
+                      <div className="p-3.5">
+                        <dt className="font-mono text-xs font-semibold text-statusSuccess">
                           Rebuilt Pipeline
-                        </p>
-                        <p className="mt-1 text-lg font-semibold text-inkPrimary">92.5% verbatim quotes</p>
-                        <p className="text-xs text-inkSecondary">
+                        </dt>
+                        <dd className="mt-1 text-base font-semibold tabular-nums text-inkPrimary sm:text-lg">92.5% verbatim quotes</dd>
+                        <dd className="mt-0.5 text-xs text-inkSecondary">
                           7.5% range midpoints · schema-checked
-                        </p>
+                        </dd>
                       </div>
-                    </div>
+                    </dl>
                   </div>
                 </div>
               </>
@@ -698,23 +713,23 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
           </div>
 
           {/* Backend Contract & PostgreSQL Schema Excerpts */}
-          <div className="surface-card rounded-2xl p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-borderSubtle pb-4">
-              <div className="flex items-center gap-2.5">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accentSoft text-accent">
+          <div className="surface-static rounded-2xl p-5 sm:p-6">
+            <div className="flex flex-col gap-3 border-b border-borderSubtle pb-4 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-elevated text-inkSecondary">
                   <Database className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-semibold text-inkPrimary">
-                    Backend Contract &amp; PostgreSQL Schema Excerpts (trippy-proxy)
+                    Backend Contract &amp; Schema
                   </p>
                   <p className="text-xs text-inkMuted">
-                    Sanitized API surface, SQL provenance constraints, and elaboration wire contract
+                    trippy-proxy · 21 routes, SQL provenance &amp; wire spec
                   </p>
                 </div>
               </div>
 
-              <div role="tablist" aria-label="Trippé backend excerpts" className="flex flex-wrap gap-1.5">
+              <div role="tablist" aria-label="Trippé backend excerpts" className="flex shrink-0 flex-wrap gap-1.5">
                 {(
                   [
                     { id: "routes", label: "Routes & Auth (21)" },
@@ -754,7 +769,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                   <tbody className="divide-y divide-borderSubtle">
                     {TRIPPE_BACKEND_ROUTES.map((row) => (
                       <tr key={row.path} className="bg-surface">
-                        <td className="px-3.5 py-2 font-mono text-accent">{row.method}</td>
+                        <td className="px-3.5 py-2 font-mono font-semibold text-inkPrimary">{row.method}</td>
                         <td className="px-3.5 py-2 font-mono text-inkPrimary">{row.path}</td>
                         <td className="px-3.5 py-2 font-mono text-inkMuted">{row.gate}</td>
                         <td className="px-3.5 py-2 text-inkSecondary">{row.purpose}</td>
@@ -801,11 +816,11 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
     const badgeToneClass = (tone: (typeof SORTLA_FRAME_EVIDENCE)[number]["tone"]) => {
       switch (tone) {
         case "emerald":
-          return "border-emerald-500/30 bg-emerald-500/10 text-emerald-700";
+          return "border-emerald-500/35 bg-emerald-500/10 text-statusSuccess";
         case "amber":
-          return "border-amber-500/30 bg-amber-500/10 text-amber-700";
+          return "border-amber-500/35 bg-amber-500/10 text-statusWarning";
         case "warning":
-          return "border-amber-500/40 bg-amber-500/15 text-amber-800";
+          return "border-amber-500/45 bg-amber-500/15 text-statusWarning";
         default:
           return "border-borderSubtle bg-elevated text-inkSecondary";
       }
@@ -813,13 +828,13 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
 
     const sortlaBenchmarkBox = (
       <div className="space-y-3 rounded-xl border border-borderSubtle bg-elevatedSoft p-4">
-        <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+        <p className="font-mono text-[11px] uppercase tracking-wider text-inkMuted">
           13-Photo Policy Evaluation &amp; Diagnostic PCC Round-Trip
         </p>
         <div>
           <div className="flex justify-between text-xs font-medium">
             <span className="text-inkSecondary">On-Device AFM (Bali Policy, n=13)</span>
-            <span className="font-mono text-amber-500">5/13 · 38.5%</span>
+            <span className="font-mono text-statusWarning">5/13 · 38.5%</span>
           </div>
           <div className="mt-1.5 h-2 rounded-full bg-borderSubtle">
             <div className="h-full rounded-full bg-amber-500" style={{ width: "38.5%" }} />
@@ -828,7 +843,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
         <div>
           <div className="flex justify-between text-xs font-medium">
             <span className="text-inkSecondary">Private Cloud Compute Judge (n=13)</span>
-            <span className="font-mono text-emerald-700">13/13 · 100%</span>
+            <span className="font-mono text-statusSuccess">13/13 · 100%</span>
           </div>
           <div className="mt-1.5 h-2 rounded-full bg-borderSubtle">
             <div className="h-full rounded-full bg-emerald-500" style={{ width: "100%" }} />
@@ -840,7 +855,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
             <p className="mt-0.5 text-sm font-semibold text-inkPrimary">6–8s PCC round-trip</p>
           </div>
           <div>
-            <span className="font-mono text-emerald-700">
+            <span className="font-mono text-statusSuccess">
               448px unified crop
             </span>
             <p className="mt-0.5 text-sm font-semibold text-inkPrimary">~1.3s (~80% faster)</p>
@@ -852,25 +867,25 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
     return (
       <>
         <div className="space-y-6">
-          <div className="surface-card rounded-2xl p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-borderSubtle pb-4">
-              <div className="flex items-center gap-3">
+          <div className="surface-static rounded-2xl p-5 sm:p-6">
+            <div className="flex flex-col gap-3 border-b border-borderSubtle pb-4 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex min-w-0 flex-1 items-center gap-3">
                 <img
                   src="/images/sortla/logo.webp"
                   alt="Sortla Logo"
                   width={36}
                   height={36}
                   decoding="async"
-                  className="h-9 w-9 rounded-lg border border-borderSubtle bg-white object-contain p-1"
+                  className="h-9 w-9 shrink-0 rounded-lg border border-borderSubtle bg-white object-contain p-1"
                 />
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-semibold text-inkPrimary">
-                    Overhead CV Kiosk Feed &amp; Empirical Benchmark
+                    Overhead CV Kiosk &amp; Benchmark
                   </p>
                   <p className="text-xs text-inkMuted">
                     {sortlaMode === "live"
-                      ? "Core ML YOLOv8 + AprilTag Lid Gating · Apple Developer Academy @ BINUS Bali"
-                      : "Hardware, Dataset Crops, PCC Judge & Exhibition · Apple Developer Academy @ BINUS Bali"}
+                      ? "Core ML YOLOv8 + AprilTag · Bali"
+                      : "Hardware, Crops & PCC Judge · Bali"}
                   </p>
                 </div>
               </div>
@@ -878,7 +893,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
               <div
                 role="group"
                 aria-label="Sortla showcase view"
-                className="inline-flex flex-wrap rounded-xl border border-borderSubtle bg-elevated p-0.5"
+                className="inline-flex shrink-0 flex-wrap rounded-xl border border-borderSubtle bg-elevated p-0.5"
               >
                 <button
                   type="button"
@@ -937,14 +952,14 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                   ))}
                 </div>
 
-                <div className="mt-6 grid items-center gap-6 lg:grid-cols-[1.25fr_1fr]">
-                  <div className="overflow-hidden rounded-2xl border-4 border-zinc-800 bg-zinc-950 shadow-device">
+                <div className="mt-6 space-y-6">
+                  <div className="mx-auto max-w-[920px] overflow-hidden rounded-2xl border-4 border-zinc-800 bg-zinc-950 shadow-device">
                     <SortlaDemoVideo
                       ref={sortlaVideoRef}
                       onTimeUpdate={handleSortlaTimeUpdate}
                       onPlayingChange={setSortlaPlaying}
                     />
-                    <div className="flex flex-wrap items-center justify-between gap-2 bg-surface px-4 py-2.5 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2 bg-surface px-4 py-3 text-xs">
                       <span className="font-medium text-inkPrimary">
                         Overhead iPad Camera · Core ML YOLOv8 · 24fps
                       </span>
@@ -952,38 +967,40 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                     </div>
                   </div>
 
-                  <div className="min-w-0 space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-borderSubtle bg-elevated px-3 py-1 font-mono text-xs text-accent">
-                        <Video className="h-3.5 w-3.5" aria-hidden="true" />
-                        {activeChapter.signal}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => sortlaVideoRef.current?.togglePlayback()}
-                        aria-pressed={sortlaPlaying}
-                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-borderSubtle bg-elevated px-3 font-mono text-xs text-inkPrimary transition-[transform,background-color,border-color] duration-150 hover:border-borderStrong hover:bg-surface active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                      >
-                        {sortlaPlaying ? (
-                          <>
-                            <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Pause</span>
-                          </>
-                        ) : (
-                          <>
-                            <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Play Feed</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
+                  <div className="grid items-start gap-6 lg:grid-cols-2">
+                    <div className="min-w-0 space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-borderSubtle bg-elevated px-3 py-1 font-mono text-xs text-inkSecondary">
+                          <Video className="h-3.5 w-3.5" aria-hidden="true" />
+                          {activeChapter.signal}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => sortlaVideoRef.current?.togglePlayback()}
+                          aria-pressed={sortlaPlaying}
+                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-borderSubtle bg-elevated px-3 font-mono text-xs text-inkPrimary transition-[transform,background-color,border-color] duration-150 hover:border-borderStrong hover:bg-surface active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                        >
+                          {sortlaPlaying ? (
+                            <>
+                              <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>Pause</span>
+                            </>
+                          ) : (
+                            <>
+                              <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>Play Feed</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
 
-                    <h3 className="text-lg font-semibold text-inkPrimary [text-wrap:balance]">
-                      {activeChapter.headline}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-inkSecondary [text-wrap:pretty]">
-                      {activeChapter.description}
-                    </p>
+                      <h3 className="text-lg font-semibold text-inkPrimary [text-wrap:balance]">
+                        {activeChapter.headline}
+                      </h3>
+                      <p className="text-sm leading-relaxed text-inkSecondary [text-wrap:pretty]">
+                        {activeChapter.description}
+                      </p>
+                    </div>
 
                     {sortlaBenchmarkBox}
                   </div>
@@ -1010,7 +1027,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                   ))}
                 </div>
 
-                <div className="mt-6 grid items-center gap-6 lg:grid-cols-2">
+                <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1.35fr_1fr]">
                   <div className="relative overflow-hidden rounded-2xl border border-borderSubtle bg-elevated">
                     <button
                       type="button"
@@ -1022,18 +1039,18 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
                         })
                       }
                       aria-label={`Inspect ${active.label} full size`}
-                      className="group/zoom block w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      className="group/zoom block w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                     >
                       <img
                         src={active.src}
                         alt={active.caption}
                         loading="lazy"
                         decoding="async"
-                        className="mx-auto max-h-[380px] w-full object-contain transition-transform duration-150 group-hover/zoom:scale-[1.01]"
+                        className="mx-auto max-h-[500px] w-full object-contain transition-transform duration-150 group-hover/zoom:scale-[1.01]"
                       />
                       <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-lg border border-borderSubtle bg-surface/90 px-2.5 py-1.5 font-mono text-[11px] text-inkPrimary shadow-sm backdrop-blur-sm">
                         <Expand className="h-3 w-3 text-accent" aria-hidden="true" />
-                        Zoom
+                        Expand full size
                       </span>
                     </button>
                   </div>
@@ -1047,10 +1064,10 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
           </div>
 
           {/* Card 2: Frame-Level Evidence */}
-          <div className="surface-card rounded-2xl p-5 sm:p-6">
+          <div className="surface-static rounded-2xl p-5 sm:p-6">
             <div className="flex flex-wrap items-end justify-between gap-3 border-b border-borderSubtle pb-4">
               <div>
-                <p className="font-mono text-xs uppercase tracking-widest text-accent">
+                <p className="font-mono text-xs uppercase tracking-widest text-inkMuted">
                   Real-Time Frame Evidence
                 </p>
                 <h3 className="mt-1 text-base font-semibold text-inkPrimary sm:text-lg">
@@ -1115,25 +1132,25 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
   }
 
   return (
-    <div className="surface-card rounded-2xl p-5 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-borderSubtle pb-4">
-        <div className="flex items-center gap-3">
+    <div className="surface-static rounded-2xl p-5 sm:p-6">
+      <div className="flex flex-col gap-3 border-b border-borderSubtle pb-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex min-w-0 flex-1 items-center gap-3">
           <img
             src="/images/digitale/icon.webp"
             alt="Digitale App Icon"
             width={40}
             height={40}
             decoding="async"
-            className="h-10 w-10 rounded-xl border border-borderSubtle object-cover"
+            className="h-10 w-10 shrink-0 rounded-xl border border-borderSubtle object-cover"
           />
-          <div>
+          <div className="min-w-0">
             <p className="text-sm font-semibold text-inkPrimary">
-              iPad Landscape Family Session &amp; CloudKit Architecture
+              iPad Family Session &amp; CloudKit
             </p>
             <p className="text-xs text-inkMuted">Swift 6.4 · SwiftData · Zero 3rd-Party SDKs</p>
           </div>
         </div>
-        <div role="tablist" aria-label="Digitale architecture views" className="flex flex-wrap gap-1.5">
+        <div role="tablist" aria-label="Digitale architecture views" className="flex shrink-0 flex-wrap gap-1.5">
           {(
             [
               { id: "seal", label: "3 Seal Modes" },
@@ -1160,10 +1177,10 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
         </div>
       </div>
 
-      <div className="mt-6 grid items-center gap-6 lg:grid-cols-[1.2fr_1fr]">
-        <div className="overflow-hidden rounded-2xl border-4 border-zinc-800 bg-sky-50 shadow-device">
+      <div className="mt-6 space-y-6">
+        <div className="mx-auto max-w-[820px] overflow-hidden rounded-2xl border-4 border-zinc-800 bg-sky-50 shadow-device">
           <DigitaleStoryVideo aspectClassName="aspect-[1566/1080]" />
-          <div className="flex items-center justify-between gap-2 bg-surface px-4 py-2.5 text-xs">
+          <div className="flex items-center justify-between gap-2 bg-surface px-4 py-3 text-xs">
             <span className="font-medium text-inkPrimary">
               Illustrated Stories · Having Fewer Apps &amp; Mindful Sharing
             </span>
@@ -1172,34 +1189,34 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
         </div>
 
         {digitaleTab === "seal" && (
-          <div className="space-y-3">
-            <div className="rounded-xl border border-borderSubtle bg-elevatedSoft p-3.5">
+          <div className="grid gap-4 md:grid-cols-3">
+            <div className="rounded-xl border border-borderSubtle bg-elevatedSoft p-4">
               <div className="flex items-center gap-2 text-sm font-semibold text-inkPrimary">
-                <Sparkles className="h-4 w-4 text-accent" aria-hidden="true" />
-                Family Photo (Vision + Core ML)
+                <Sparkles className="h-4 w-4 shrink-0 text-inkSecondary" aria-hidden="true" />
+                <span>Family Photo (Vision + Core ML)</span>
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-inkSecondary">
+              <p className="mt-1.5 text-xs leading-relaxed text-inkSecondary">
                 Vision locates exactly 2 faces, crops with 25% padding, and runs a 6.7 KB
                 FairFace-trained Core ML classifier (0.8 confidence bar) on-device to verify one
                 adult and one child.
               </p>
             </div>
-            <div className="rounded-xl border border-borderSubtle bg-elevatedSoft p-3.5">
+            <div className="rounded-xl border border-borderSubtle bg-elevatedSoft p-4">
               <div className="flex items-center gap-2 text-sm font-semibold text-inkPrimary">
-                <Fingerprint className="h-4 w-4 text-accent" aria-hidden="true" />
-                Simultaneous Dual-Thumb Hold
+                <Fingerprint className="h-4 w-4 shrink-0 text-inkSecondary" aria-hidden="true" />
+                <span>Simultaneous Dual-Thumb Hold</span>
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-inkSecondary">
+              <p className="mt-1.5 text-xs leading-relaxed text-inkSecondary">
                 Requires parent and child thumbs held together on screen to fill the canvas;
                 single-thumb input stalls instead of completing.
               </p>
             </div>
-            <div className="rounded-xl border border-borderSubtle bg-elevatedSoft p-3.5">
+            <div className="rounded-xl border border-borderSubtle bg-elevatedSoft p-4">
               <div className="flex items-center gap-2 text-sm font-semibold text-inkPrimary">
-                <PenTool className="h-4 w-4 text-accent" aria-hidden="true" />
-                Dual Signature Pads
+                <PenTool className="h-4 w-4 shrink-0 text-inkSecondary" aria-hidden="true" />
+                <span>Dual Signature Pads</span>
               </div>
-              <p className="mt-1 text-xs leading-relaxed text-inkSecondary">
+              <p className="mt-1.5 text-xs leading-relaxed text-inkSecondary">
                 Dedicated parent and child drawing boxes preserving the exact edited rule text.
               </p>
             </div>
@@ -1207,7 +1224,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
         )}
 
         {digitaleTab === "story" && (
-          <div className="flex flex-col items-start gap-4 rounded-xl border border-borderSubtle bg-elevatedSoft p-4">
+          <div className="flex flex-col items-start gap-4 rounded-xl border border-borderSubtle bg-elevatedSoft p-4 sm:flex-row sm:items-center">
             <img
               src="/images/digitale/koko.webp"
               alt="Digitale celebration character Koko"
@@ -1215,7 +1232,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
               height={80}
               loading="lazy"
               decoding="async"
-              className="h-20 w-20 rounded-2xl border border-borderSubtle bg-surface object-contain p-1"
+              className="h-20 w-20 shrink-0 rounded-2xl border border-borderSubtle bg-surface object-contain p-1"
             />
             <div>
               <h3 className="text-sm font-semibold text-inkPrimary">
@@ -1231,41 +1248,41 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
         )}
 
         {digitaleTab === "sync" && (
-          <div className="space-y-2.5 rounded-xl border border-borderSubtle bg-elevatedSoft p-4 font-mono text-xs text-inkSecondary">
-            <p className="flex items-center gap-2 text-emerald-700">
-              <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+          <div className="grid gap-3 rounded-xl border border-borderSubtle bg-elevatedSoft p-4 font-mono text-xs text-inkSecondary sm:grid-cols-2">
+            <p className="flex items-center gap-2 text-statusSuccess">
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               Swift Testing: unversioned -&gt; v1 store migration verified
             </p>
-            <p className="flex items-center gap-2 text-emerald-700">
-              <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+            <p className="flex items-center gap-2 text-statusSuccess">
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               Atomic save rollback: failed writes leave 0 orphan rows
             </p>
-            <p className="flex items-center gap-2 text-emerald-700">
-              <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+            <p className="flex items-center gap-2 text-statusSuccess">
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               Local-only fallback when CloudKit unentitled
             </p>
-            <p className="flex items-center gap-2 text-emerald-700">
-              <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+            <p className="flex items-center gap-2 text-statusSuccess">
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               Pre-merge CI blocks personal signing overrides
             </p>
           </div>
         )}
 
         {digitaleTab === "workflow" && (
-          <div className="space-y-2.5 rounded-xl border border-borderSubtle bg-elevatedSoft p-4 font-mono text-xs text-inkSecondary">
-            <p className="flex items-center gap-2 text-emerald-700">
+          <div className="grid gap-3 rounded-xl border border-borderSubtle bg-elevatedSoft p-4 font-mono text-xs text-inkSecondary sm:grid-cols-2">
+            <p className="flex items-center gap-2 text-statusSuccess">
               <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               AGENTS.md + CLAUDE.md: &lt;=200-line steps, iOS 27 SDK lookup &amp; human-gated git
             </p>
-            <p className="flex items-center gap-2 text-emerald-700">
+            <p className="flex items-center gap-2 text-statusSuccess">
               <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               clean-code-guard + ponytail: SOLID/YAGNI, zero swallowed errors or fake returns
             </p>
-            <p className="flex items-center gap-2 text-emerald-700">
+            <p className="flex items-center gap-2 text-statusSuccess">
               <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               test-guard -&gt; digitale-review: behavior tests, boundary mocks &amp; real SwiftData stores
             </p>
-            <p className="flex items-center gap-2 text-emerald-700">
+            <p className="flex items-center gap-2 text-statusSuccess">
               <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               PostToolUse scripts/check.sh + xcode-27 CI: blocks raw styles, PII logs &amp; signing diffs
             </p>

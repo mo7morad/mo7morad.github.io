@@ -150,12 +150,25 @@ export const TrippeDemoVideo = forwardRef<
   );
 });
 
-export function TrippeHomeCardVisual() {
+export function TrippeHomeCardVisual({
+  interactiveLink = true,
+}: {
+  interactiveLink?: boolean;
+}) {
   const videoRef = useRef<TrippeDemoVideoHandle | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
+  const phoneContent = (
+    <PhoneFrame
+      size="md"
+      className="w-full max-w-[252px] transition-transform duration-150 ease-out group-hover/card:scale-[1.015] group-hover/visual:scale-[1.015]"
+    >
+      <TrippeDemoVideo ref={videoRef} onPlayingChange={setIsPlaying} />
+    </PhoneFrame>
+  );
+
   return (
-    <div className="relative flex flex-col items-center justify-center rounded-2xl border border-borderSubtle bg-elevatedSoft p-5 sm:p-6">
+    <div className="relative flex flex-col items-center justify-center rounded-2xl border border-borderSubtle bg-elevatedSoft p-6 sm:p-7">
       <VideoOverlayPlayButton
         isPlaying={isPlaying}
         onToggle={() => videoRef.current?.togglePlayback()}
@@ -165,21 +178,17 @@ export function TrippeHomeCardVisual() {
         title={isPlaying ? "Pause walkthrough" : "Play walkthrough"}
       />
 
-      <Link
-        href="/work/trippe/"
-        aria-label="Open Trippé case study"
-        className="group/visual block rounded-[2.1rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-      >
-        <PhoneFrame
-          size="sm"
-          className="w-full max-w-[196px] transition-transform duration-150 ease-out group-hover/visual:scale-[1.015]"
+      {interactiveLink ? (
+        <Link
+          href="/work/trippe/"
+          aria-label="Open Trippé case study"
+          className="group/visual block rounded-[2.1rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
-          <TrippeDemoVideo
-            ref={videoRef}
-            onPlayingChange={setIsPlaying}
-          />
-        </PhoneFrame>
-      </Link>
+          {phoneContent}
+        </Link>
+      ) : (
+        <div className="rounded-[2.1rem]">{phoneContent}</div>
+      )}
 
       <div className="mt-3.5 flex w-full items-center justify-between gap-2 font-mono text-xs text-inkMuted">
         <span>iOS 26 · SwiftUI</span>

@@ -1,4 +1,4 @@
-import { ArrowUpRight, FileText, Github, Linkedin } from "lucide-react";
+import { Download, ExternalLink, Github, Linkedin } from "lucide-react";
 import Link from "next/link";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { HashLink } from "@/components/ui/HashLink";
@@ -7,15 +7,15 @@ import { PROFILE } from "@/data/profile";
 export function Footer() {
   return (
     <footer className="no-print border-t border-borderSubtle bg-canvas">
-      <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="surface-card rounded-2xl p-6 sm:p-10">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="surface-static rounded-2xl p-6 sm:p-10">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <div className="min-w-0 max-w-lg">
-              <p className="font-mono text-xs uppercase tracking-widest text-accent">
+            <div className="min-w-0 max-w-xl">
+              <p className="font-mono text-xs uppercase tracking-widest text-inkMuted">
                 Get in touch
               </p>
-              <h2 className="mt-2 font-serif text-2xl font-normal tracking-[-0.015em] text-inkPrimary [text-wrap:balance] sm:text-3xl">
-                Need an engineer who can take a system from database to shipped app?
+              <h2 className="mt-2 font-serif text-2xl font-semibold leading-[1.14] tracking-[-0.025em] text-inkPrimary [text-wrap:balance] sm:text-3xl">
+                Looking for a backend-grounded engineer who ships end to end?
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-inkSecondary [text-wrap:pretty] sm:text-base">
                 {PROFILE.availabilityNote}
@@ -29,30 +29,30 @@ export function Footer() {
                   href="/MohamedMorad_CV.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-borderSubtle bg-elevatedSoft px-3.5 text-sm font-medium text-inkPrimary transition-[transform,background-color,border-color] duration-150 hover:border-borderStrong hover:bg-elevated active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-borderStrong/80 bg-elevatedSoft px-3.5 text-sm font-medium text-inkPrimary transition-[transform,background-color,border-color,color] duration-150 hover:border-accent hover:bg-surface hover:text-accent active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
-                  <FileText className="h-4 w-4 text-accent" aria-hidden="true" />
-                  Download CV
+                  <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Download CV (PDF)</span>
                 </a>
                 <a
                   href={PROFILE.github}
                   target="_blank"
                   rel="me noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-borderSubtle bg-surface px-3.5 text-sm font-medium text-inkSecondary transition-[transform,border-color,color] duration-150 hover:border-borderStrong hover:text-inkPrimary active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-borderSubtle bg-surface px-3.5 text-sm font-medium text-inkPrimary transition-[transform,border-color,color] duration-150 hover:border-accent hover:text-accent active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
-                  <Github className="h-4 w-4" aria-hidden="true" />
-                  GitHub
-                  <ArrowUpRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+                  <Github className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>GitHub</span>
+                  <ExternalLink className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
                 </a>
                 <a
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="me noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-borderSubtle bg-surface px-3.5 text-sm font-medium text-inkSecondary transition-[transform,border-color,color] duration-150 hover:border-borderStrong hover:text-inkPrimary active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="inline-flex min-h-[44px] items-center gap-2 whitespace-nowrap rounded-xl border border-borderSubtle bg-surface px-3.5 text-sm font-medium text-inkPrimary transition-[transform,border-color,color] duration-150 hover:border-accent hover:text-accent active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
-                  <Linkedin className="h-4 w-4" aria-hidden="true" />
-                  LinkedIn
-                  <ArrowUpRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
+                  <Linkedin className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>LinkedIn</span>
+                  <ExternalLink className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -64,31 +64,31 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-5">
             <HashLink
               href="/#work"
-              className="rounded px-1 py-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="rounded px-1 py-0.5 text-inkSecondary transition-colors duration-150 hover:text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               Case Studies
             </HashLink>
             <HashLink
+              href="/#foundations"
+              className="rounded px-1 py-0.5 text-inkSecondary transition-colors duration-150 hover:text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              Foundations
+            </HashLink>
+            <HashLink
               href="/#lab"
-              className="rounded px-1 py-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="rounded px-1 py-0.5 text-inkSecondary transition-colors duration-150 hover:text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               Engineering Lab
             </HashLink>
-            <HashLink
-              href="/#stack"
-              className="rounded px-1 py-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              Stack
-            </HashLink>
             <Link
               href="/about/"
-              className="rounded px-1 py-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="rounded px-1 py-0.5 text-inkSecondary transition-colors duration-150 hover:text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               About
             </Link>
             <Link
               href="/cv/"
-              className="rounded px-1 py-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="rounded px-1 py-0.5 text-inkSecondary transition-colors duration-150 hover:text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               CV
             </Link>

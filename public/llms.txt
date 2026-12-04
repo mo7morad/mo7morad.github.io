@@ -1,6 +1,6 @@
 # Mohamed (Moe) Morad
 
-> Also known as Moe Morad. Backend-grounded software engineer intern at Apple Developer Academy @ BINUS in Bali, Indonesia (UTC+8; selected 1 of 220 from 5,000+ applicants). Arabic (Native), English (Fluent). Open to backend and software engineering roles, remote or international relocation. Grounded in 21 months of C++, data structures, SQL, and C#/.NET fundamentals before shipping cloud APIs, PostgreSQL pipelines, native iOS/iPadOS apps, and edge-AI benchmarks.
+> Also known as Moe Morad. Backend-grounded software engineer at Apple Developer Academy @ BINUS in Bali, Indonesia (UTC+8; selected 1 of 220 from 5,000+ applicants). Arabic (Native), English (Fluent). Open to backend and software engineering roles, remote or international relocation. Grounded in 21 months of C++, data structures, SQL, and C#/.NET fundamentals before shipping cloud APIs, PostgreSQL pipelines, native iOS/iPadOS apps, and edge-AI benchmarks.
 
 ## Core Pages
 
@@ -18,7 +18,7 @@
 ## Profiles & Extended Context
 
 - [Full Dossier for LLMs](https://moemorad.vercel.app/llms-full.txt): Complete plain-text technical dossier covering all case studies, metrics, lab & foundations projects, skills, education, and honors.
-- [GitHub (@mo7morad)](https://github.com/mo7morad): Open-source repositories, Academy projects, and 21-month backend fundamentals roadmap (including DVLD and 25 course certificates).
+- [GitHub (@mo7morad)](https://github.com/mo7morad): Open-source repositories, Academy projects, and [21-month backend fundamentals coding roadmap](https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap/tree/main/Fundamentals/Coding) (including DVLD and 25 course certificates).
 - [LinkedIn (in/momorad)](https://www.linkedin.com/in/momorad/): Professional profile and work history.
 - [Trippé on the App Store](https://apps.apple.com/app/id6766072256): Live iOS 2.0 release.
 - [Trippé Website](https://trippe.tech): Official product site.

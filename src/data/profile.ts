@@ -29,6 +29,13 @@ export interface SkillGroup {
   proofLinks: SkillProofLink[];
 }
 
+export interface CoreStackLayer {
+  id: "backend" | "apple" | "systems";
+  code: string;
+  category: string;
+  items: string[];
+}
+
 export interface HonorItem {
   title: string;
   issuer: string;
@@ -59,12 +66,45 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/momorad/",
   linkedinHandle: "in/momorad",
   academyJourneyUrl: "https://github.com/mo7morad/My_Apple-Developer-Academy_Journey",
+  foundationsCodingUrl:
+    "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap/blob/main/Fundamentals/Coding/README.md",
   certificatesUrl:
     "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap/tree/main/Fundamentals/Certificates",
-  headline:
-    "Backend-grounded software engineer intern at Apple Developer Academy, shipping systems from SQL schemas and edge APIs to native Apple apps and applied AI.",
+  headline: "Backend depth, shipped to the App Store.",
   subheadline:
-    "Before shipping my first app, I spent 21 months deep in C++, data structures, SQL, and C#/.NET. Selected 1 of 220 from 5,000+ applicants in Bali, I build products that stay honest and predictable in production.",
+    "Software engineer at Apple Developer Academy @ BINUS Bali (1 of 220 from 5,000+ applicants), grounded in 21 months of C++, data structures, SQL, and C#/.NET before shipping cloud APIs and native Apple apps.",
+  coreStack: [
+    {
+      id: "backend",
+      code: "01",
+      category: "Backend & Data",
+      items: [
+        "TypeScript",
+        "Cloudflare Workers",
+        "PostgreSQL / Supabase",
+        "C# / .NET",
+        "SQL Server",
+      ],
+    },
+    {
+      id: "apple",
+      code: "02",
+      category: "Apple & Native",
+      items: ["Swift 6", "SwiftUI", "SwiftData", "CloudKit", "Core ML"],
+    },
+    {
+      id: "systems",
+      code: "03",
+      category: "Systems & Applied AI",
+      items: [
+        "C++",
+        "Python",
+        "Private Cloud Compute",
+        "YOLOv8",
+        "Debian & NGINX",
+      ],
+    },
+  ] satisfies CoreStackLayer[],
   proofStrip: [
     {
       value: "App Store",
@@ -95,34 +135,21 @@ export const PROFILE = {
       items: [
         "TypeScript",
         "Cloudflare Workers",
-        "App Attest & WebCrypto",
         "PostgreSQL / Supabase",
         "C# / .NET",
         "ASP.NET Core",
         "SQL Server",
-        "ADO.NET",
-        "REST & SSE",
-        "OpenAPI",
       ],
       proofLinks: [
         { label: "Trippé", href: "/work/trippe/" },
-        { label: "DVLD (Lab)", href: "/#lab" },
+        { label: "Foundations", href: "/#foundations" },
       ],
     },
     {
       id: "apple",
       category: "Apple Platforms & Native",
       summary: "Strict Swift 6 concurrency, local persistence, and tactile UX.",
-      items: [
-        "Swift 6.4",
-        "SwiftUI",
-        "SwiftData",
-        "CloudKit",
-        "Core ML",
-        "Apple Vision",
-        "Swift Testing",
-        "iOS & iPadOS",
-      ],
+      items: ["Swift 6", "SwiftUI", "SwiftData", "CloudKit", "Core ML", "Apple Vision"],
       proofLinks: [
         { label: "Trippé", href: "/work/trippe/" },
         { label: "Digitale", href: "/work/digitale/" },
@@ -154,12 +181,8 @@ export const PROFILE = {
       items: [
         "App Attest & Turnstile",
         "PostgreSQL RLS",
-        "Rate Limiting & Auth",
-        "Agentic Workflows & CI Guardrails",
         "Property-Based Testing",
         "Vitest",
-        "Data Provenance",
-        "Git & Linux SSH",
       ],
       proofLinks: [
         { label: "Trippé", href: "/work/trippe/" },
@@ -227,7 +250,7 @@ export const PROFILE = {
       title: "21-Month Self-Directed Engineering Roadmap",
       issuer: "Independent Study",
       year: "2024 – 2026",
-      detail: "25 course certificates, 18 working software projects, and 1,329 algorithmic problems solved.",
+      detail: "25+ structured courses, 18 working software projects, and 1,329 algorithmic problems solved.",
       href: "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap/tree/main/Fundamentals/Certificates",
     },
   ] satisfies HonorItem[],
