@@ -326,7 +326,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
   const [sortlaPlaying, setSortlaPlaying] = useState(false);
   const sortlaVideoRef = useRef<SortlaDemoVideoHandle | null>(null);
   const [sortlaIdx, setSortlaIdx] = useState(0);
-  const [digitaleTab, setDigitaleTab] = useState<"seal" | "story" | "sync">("seal");
+  const [digitaleTab, setDigitaleTab] = useState<"seal" | "story" | "sync" | "workflow">("seal");
   const [lightboxItem, setLightboxItem] = useState<LightboxItem | null>(null);
 
   useEffect(() => {
@@ -1139,6 +1139,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
               { id: "seal", label: "3 Seal Modes" },
               { id: "story", label: "Story & Audio" },
               { id: "sync", label: "CloudKit & Tests" },
+              { id: "workflow", label: "Agentic Workflow" },
             ] as const
           ).map((t) => (
             <button
@@ -1246,6 +1247,27 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
             <p className="flex items-center gap-2 text-emerald-700">
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               Pre-merge CI blocks personal signing overrides
+            </p>
+          </div>
+        )}
+
+        {digitaleTab === "workflow" && (
+          <div className="space-y-2.5 rounded-xl border border-borderSubtle bg-elevatedSoft p-4 font-mono text-xs text-inkSecondary">
+            <p className="flex items-center gap-2 text-emerald-700">
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              AGENTS.md + CLAUDE.md: token-budgeted rulebook &amp; iOS 27 SDK lookup
+            </p>
+            <p className="flex items-center gap-2 text-emerald-700">
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              PostToolUse hook: scripts/check.sh runs on every Edit &amp; Xcode write
+            </p>
+            <p className="flex items-center gap-2 text-emerald-700">
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              Blocks raw styles, VM SwiftUI imports, PII logs &amp; signing diffs
+            </p>
+            <p className="flex items-center gap-2 text-emerald-700">
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              Vendored skills (.agents/skills/, digitale-review) + xcode-27 CI
             </p>
           </div>
         )}

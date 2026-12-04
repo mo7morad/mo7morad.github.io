@@ -188,13 +188,13 @@ const DIAGRAMS: Record<ProjectSlug, DiagramSpec> = {
         y: 164,
         w: 168,
         h: 90,
-        title: "Local Fallback & CI",
-        subtitle: "check.sh · Guardrails",
-        layer: "Build & Release Safety",
+        title: "Agentic Hooks & CI",
+        subtitle: "AGENTS.md · check.sh",
+        layer: "Workflow & Build Safety",
         designChoice:
-          "Falls back gracefully to local-only storage without iCloud entitlements; pre-merge CI rejects personal signing overrides.",
+          "PostToolUse scripts/check.sh hook and xcode-27 CI enforce AGENTS.md architecture, privacy, and signing rules while local-only storage falls back cleanly without iCloud.",
         guardrail:
-          "Unblocks local builds without paid team profiles and prevents signing regressions in a 6-developer repo.",
+          "Blocks hardcoded styles, children's PII logs, and personal DEVELOPMENT_TEAM overrides before code ever reaches human PR review.",
         accent: "amber",
       },
     ],

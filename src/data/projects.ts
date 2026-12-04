@@ -201,12 +201,12 @@ export const CASE_STUDIES: CaseStudy[] = [
       "iPad-first family habit agreement app in Swift 6.4 with zero third-party SDKs, tested SwiftData v0-to-v1 migrations, CloudKit sync, and Core ML sealing.",
     category: "iPadOS / iOS · Persistence · Sync Hardening",
     period: "Oct – Nov 2026",
-    role: "Persistence, CloudKit Sync, CI Guardrails & Sealing Polish",
+    role: "Agentic Workflow, Persistence, CloudKit Sync & Sealing Polish",
     team: "6-person team (Sunrise Challenge)",
     tagline:
       "Screen-time rules break down when parents dictate them one-sidedly. Digitale turns family digital habits into an interactive iPad story session where parents and kids discuss the why and co-seal a shared deal synced privately with CloudKit.",
     summary:
-      "An iPad-first family app built in Swift 6.4 with zero third-party SDKs to help parents and children build screen-time deals together. I owned the persistence and sync reliability layer: hardening CloudKit and SwiftData migrations, enforcing multi-developer CI guardrails, and polishing on-device photo sealing and VoiceOver.",
+      "An iPad-first family app built in Swift 6.4 with zero third-party SDKs to help parents and children build screen-time deals together. I designed the 6-person team's AGENTS.md agentic engineering workflow and mechanical guardrails, and owned the persistence and sync reliability layer: hardening CloudKit and SwiftData migrations and polishing on-device photo sealing and VoiceOver.",
     stack: [
       "Swift 6.4",
       "SwiftUI",
@@ -215,7 +215,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "NSUbiquitousKeyValueStore",
       "Apple Vision & Core ML",
       "Swift Testing",
-      "GitHub Actions",
+      "AGENTS.md & CI Hooks",
     ],
     metrics: [
       { value: "Swift 6.4", label: "Strict concurrency", note: "Default @MainActor isolation" },
@@ -226,7 +226,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     highlights: [
       "Hardened CloudKit + iCloud KVS sync from launch with automatic local-only fallback when iCloud entitlements or network are absent.",
       "Proved via automated Swift Testing suites that unversioned local stores migrate cleanly to Schema v1 and failed saves leave zero partial state.",
-      "Built CI guardrails stripping personal signing overrides while pairing Vision face detection with a 6.7 KB FairFace Core ML classifier for photo sealing.",
+      "Set up the 6-developer team's AGENTS.md agentic engineering workflow (vendored skills, PostToolUse scripts/check.sh edit hook, grounded iOS 27 API lookup, and xcode-27 CI guardrails) alongside Vision + FairFace Core ML photo sealing.",
     ],
     problemHeadline:
       "Screen-time limits spark daily arguments when kids never agree on the why.",
@@ -254,12 +254,16 @@ export const CASE_STUDIES: CaseStudy[] = [
         ],
       },
       {
-        title: "Multi-Developer CI & Xcode Project Hygiene",
+        title: "Team-Wide Agentic Engineering Workflow & CI Guardrails",
         summary:
-          "Stopped personal Xcode signing profiles from breaking a 6-contributor repository.",
+          "Built the 6-developer team's AGENTS.md operating system, real-time edit hooks, vendored skills, and GitHub Actions CI so AI-assisted shipping stayed predictable and reviewable.",
         bullets: [
-          "Removed hardcoded DEVELOPMENT_TEAM values from project.pbxproj, added local xcconfig overrides, and enforced automated pre-merge CI checks rejecting accidental signing diffs.",
+          "Authored a token-budgeted AGENTS.md (loaded via CLAUDE.md) encoding Swift 6.4 @MainActor rules, feature-sliced MVVM boundaries, domain vocabulary, grounded iOS 27 SDK lookup (.swiftinterface & Apple docs), and human-in-the-loop git write approvals in .claude/settings.json.",
+          "Wired scripts/check.sh into both a Claude Code PostToolUse hook (running on every Edit, Write, and Xcode MCP write) and GitHub Actions xcode-27 CI to automatically block hardcoded styles, SwiftUI imports in ViewModels, missing #Preview blocks, vague names, children's PII logging, and hardcoded DEVELOPMENT_TEAM diffs in project.pbxproj.",
+          "Vendored hash-locked team skills (.agents/skills/ + skills-lock.json) plus a custom digitale-review skill and standardized PR hand-off checklist scaling checks from Swift Testing suites to RenderPreview and iPad simulator walkthroughs.",
         ],
+        codeNote:
+          "Edit / Xcode MCP write -> PostToolUse scripts/check.sh --hook -> digitale-review -> PR template -> GitHub Actions xcode-27 CI",
       },
     ],
     tradeoffAndNext: {
@@ -275,6 +279,11 @@ export const CASE_STUDIES: CaseStudy[] = [
         label: "Visit Digitale Website",
         href: "https://digitaleapp.vercel.app",
         kind: "site",
+      },
+      {
+        label: "Academy Showcase",
+        href: "https://github.com/mo7morad/My_Apple-Developer-Academy_Journey/tree/main/AppleAcademy-Ch06-Digitale",
+        kind: "github",
       },
     ],
     cardVisual: {
