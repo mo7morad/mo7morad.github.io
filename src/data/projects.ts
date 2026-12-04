@@ -427,7 +427,7 @@ export const FOUNDATIONS_ROADMAP = {
   summary:
     "Every stage lives in one sequential public repository—from pointers, memory, and hand-written data structures in C++ to SQL Server schemas, asynchronous ADO.NET, SOLID architecture, and REST APIs in C#/.NET.",
   codingRepoUrl:
-    "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap/tree/main/Fundamentals/Coding",
+    "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap/blob/main/Fundamentals/Coding/README.md",
   certificatesUrl:
     "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap/tree/main/Fundamentals/Certificates",
   stats: [
@@ -505,7 +505,7 @@ export const LAB_PROJECTS: LabProject[] = [
   {
     id: "pcc-tester",
     title: "PCC Tester · AFM & Private Cloud Compute Probe",
-    category: "Developer Tooling · Python CLI & iOS",
+    category: "Tooling · Python & iOS",
     period: "2026",
     summary:
       "Debugging Apple Foundation Models and Private Cloud Compute inside a full kiosk app slowed every experiment down. I built a dual Python CLI and SwiftUI probe to isolate model capabilities, timeouts, and context limits directly.",

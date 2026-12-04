@@ -171,7 +171,7 @@ export function SortlaHomeCardVisual({
   );
 
   return (
-    <div className="rounded-2xl border border-borderSubtle bg-elevatedSoft p-4 sm:p-5">
+    <div className="rounded-2xl border border-borderSubtle bg-elevatedSoft p-4">
       <div className="relative overflow-hidden rounded-xl border-2 border-zinc-800 bg-zinc-950 shadow-device">
         <VideoOverlayPlayButton
           isPlaying={isPlaying}

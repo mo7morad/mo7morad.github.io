@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, FileText, MapPin, Server } from "lucide-react";
+import { ArrowRight, ExternalLink, FileText, MapPin, Server } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -48,16 +48,16 @@ const QUICK_FACTS = [
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <JsonLd data={buildAboutJsonLd()} />
       {/* Header + Portrait */}
       <div className="grid items-center gap-10 border-b border-borderSubtle pb-12 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-borderSubtle bg-surface px-3 py-1 font-mono text-xs text-accent">
-            <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-borderSubtle bg-surface px-3 py-1 font-mono text-xs text-inkSecondary">
+            <MapPin className="h-3.5 w-3.5 text-inkMuted" aria-hidden="true" />
             <span>Cairo → Yogyakarta → Bali</span>
           </div>
-          <h1 className="mt-4 font-serif text-3xl font-normal tracking-[-0.02em] text-inkPrimary [text-wrap:balance] sm:text-5xl">
+          <h1 className="mt-4 font-serif text-3xl font-semibold tracking-[-0.025em] text-inkPrimary [text-wrap:balance] sm:text-5xl">
             Understand why systems hold before rushing to ship them.
           </h1>
           <p className="mt-5 text-base leading-relaxed text-inkSecondary [text-wrap:pretty] sm:text-lg">
@@ -140,18 +140,20 @@ export default function AboutPage() {
                 href={PROFILE.certificatesUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent hover:underline"
+                className="link-interactive inline-flex items-center gap-1 font-medium"
               >
-                25 courses
+                <span>25 courses</span>
+                <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
               </a>{" "}
               and 18 projects in public commits capped by the{" "}
               <a
                 href={PROFILE.foundationsCodingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent hover:underline"
+                className="link-interactive inline-flex items-center gap-1 font-medium"
               >
-                DVLD licensing system
+                <span>DVLD licensing system</span>
+                <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
               </a>
               .
             </p>
@@ -171,15 +173,15 @@ export default function AboutPage() {
               Academy taught me fastest wasn&apos;t syntax; it was defending architectural
               decisions clearly inside multidisciplinary teams and shipping under real deadlines
               with{" "}
-              <Link href="/work/trippe/" className="text-accent hover:underline">
+              <Link href="/work/trippe/" className="link-interactive font-medium">
                 Trippé
               </Link>
               ,{" "}
-              <Link href="/work/digitale/" className="text-accent hover:underline">
+              <Link href="/work/digitale/" className="link-interactive font-medium">
                 Digitale
               </Link>
               , and{" "}
-              <Link href="/work/sortla/" className="text-accent hover:underline">
+              <Link href="/work/sortla/" className="link-interactive font-medium">
                 Sortla
               </Link>
               .
@@ -202,7 +204,7 @@ export default function AboutPage() {
         {/* Sidebar (De-emphasized relative to narrative) */}
         <aside className="space-y-6">
           <div className="rounded-2xl border border-borderSubtle bg-elevatedSoft p-6">
-            <p className="font-mono text-xs uppercase tracking-widest text-accent">
+            <p className="font-mono text-xs uppercase tracking-widest text-inkMuted">
               Quick Facts
             </p>
             <dl className="mt-4 divide-y divide-borderSubtle text-sm">
@@ -217,7 +219,7 @@ export default function AboutPage() {
 
           <div className="surface-static rounded-2xl p-6">
             <div className="flex items-center gap-2.5 text-inkPrimary">
-              <Server className="h-4 w-4 text-accent" aria-hidden="true" />
+              <Server className="h-4 w-4 text-inkSecondary" aria-hidden="true" />
               <h3 className="text-sm font-semibold">How I work with teams</h3>
             </div>
             <ul className="mt-3 space-y-2.5 text-sm text-inkSecondary">
@@ -233,23 +235,23 @@ export default function AboutPage() {
                 href={PROFILE.github}
                 target="_blank"
                 rel="me noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center justify-between rounded-xl border border-borderSubtle bg-elevated px-3.5 text-sm font-medium text-inkPrimary transition-[transform,border-color] duration-150 hover:border-borderStrong active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex min-h-[42px] items-center justify-between rounded-xl border border-borderSubtle bg-elevated px-3.5 text-sm font-medium text-inkPrimary transition-[transform,border-color,color] duration-150 hover:border-accent hover:text-accent active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <span>GitHub (@{PROFILE.githubHandle})</span>
-                <ArrowUpRight className="h-4 w-4 text-inkMuted" aria-hidden="true" />
+                <ExternalLink className="h-4 w-4 opacity-75" aria-hidden="true" />
               </a>
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="me noopener noreferrer"
-                className="inline-flex min-h-[42px] items-center justify-between rounded-xl border border-borderSubtle bg-elevated px-3.5 text-sm font-medium text-inkPrimary transition-[transform,border-color] duration-150 hover:border-borderStrong active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex min-h-[42px] items-center justify-between rounded-xl border border-borderSubtle bg-elevated px-3.5 text-sm font-medium text-inkPrimary transition-[transform,border-color,color] duration-150 hover:border-accent hover:text-accent active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <span>LinkedIn ({PROFILE.linkedinHandle})</span>
-                <ArrowUpRight className="h-4 w-4 text-inkMuted" aria-hidden="true" />
+                <ExternalLink className="h-4 w-4 opacity-75" aria-hidden="true" />
               </a>
               <Link
                 href="/#work"
-                className="inline-flex min-h-[42px] items-center justify-between rounded-xl bg-accentSoft px-3.5 text-sm font-medium text-accent transition-[transform,background-color,color] duration-150 hover:bg-accent hover:text-accentInk active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex min-h-[42px] items-center justify-between rounded-xl bg-inkPrimary px-3.5 text-sm font-medium text-canvas transition-[transform,opacity] duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <span>Browse Case Studies</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

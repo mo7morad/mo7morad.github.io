@@ -160,15 +160,15 @@ export function TrippeHomeCardVisual({
 
   const phoneContent = (
     <PhoneFrame
-      size="sm"
-      className="w-full max-w-[196px] transition-transform duration-150 ease-out group-hover/card:scale-[1.015] group-hover/visual:scale-[1.015]"
+      size="md"
+      className="w-full max-w-[252px] transition-transform duration-150 ease-out group-hover/card:scale-[1.015] group-hover/visual:scale-[1.015]"
     >
       <TrippeDemoVideo ref={videoRef} onPlayingChange={setIsPlaying} />
     </PhoneFrame>
   );
 
   return (
-    <div className="relative flex flex-col items-center justify-center rounded-2xl border border-borderSubtle bg-elevatedSoft p-5 sm:p-6">
+    <div className="relative flex flex-col items-center justify-center rounded-2xl border border-borderSubtle bg-elevatedSoft p-6 sm:p-7">
       <VideoOverlayPlayButton
         isPlaying={isPlaying}
         onToggle={() => videoRef.current?.togglePlayback()}

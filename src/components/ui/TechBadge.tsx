@@ -78,7 +78,23 @@ function getSignifier(label: string): ReactNode {
     );
   }
 
-  // Swift / SwiftUI / SwiftData / Swift Testing / iOS & iPadOS
+  // SwiftUI
+  if (key.includes("swiftui")) {
+    return (
+      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
+        <rect x="1" y="1" width="14" height="14" rx="3.2" fill="#007AFF" />
+        <rect x="3.5" y="4" width="6.5" height="5.5" rx="1.2" fill="#FFFFFF" fillOpacity="0.45" />
+        <rect x="6" y="6.5" width="6.5" height="5.5" rx="1.2" fill="#FFFFFF" />
+      </svg>
+    );
+  }
+
+  // SwiftData
+  if (key.includes("swiftdata")) {
+    return <Database className="h-3.5 w-3.5 shrink-0 text-inkSecondary" aria-hidden="true" />;
+  }
+
+  // Swift / Swift Testing / iOS & iPadOS
   if (key.includes("swift") || key.includes("ios & ipados")) {
     return (
       <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
@@ -194,8 +210,8 @@ function getSignifier(label: string): ReactNode {
     );
   }
 
-  // Unified calm accent Lucide signifiers for domain & platform concepts
-  const iconClass = "h-3.5 w-3.5 shrink-0 text-accent";
+  // Unified neutral signifiers for static non-clickable tech badges
+  const iconClass = "h-3.5 w-3.5 shrink-0 text-inkSecondary";
 
   if (key.includes("app attest") || key.includes("ci guardrails")) {
     return <ShieldCheck className={iconClass} aria-hidden="true" />;

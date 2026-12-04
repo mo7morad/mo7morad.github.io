@@ -9,84 +9,65 @@ import {
   type ReactNode,
 } from "react";
 
-export type PortfolioVersion = "v1" | "v2" | "v3" | "v4" | "v5";
+export type PortfolioPalette = "p1" | "p2" | "p3";
+export type PortfolioVersion = PortfolioPalette;
 
-export interface VersionMetaItem {
-  id: PortfolioVersion;
+export interface PaletteMetaItem {
+  id: PortfolioPalette;
   shortLabel: string;
   mobileLabel: string;
   label: string;
   tagline: string;
   canvasSwatch: string;
   accentSwatch: string;
-  shortcut: "1" | "2" | "3" | "4" | "5";
+  shortcut: "1" | "2" | "3";
 }
 
-export const VERSION_META: VersionMetaItem[] = [
+export const PALETTE_META: PaletteMetaItem[] = [
   {
-    id: "v1",
-    shortLabel: "V1 Warm",
-    mobileLabel: "V1",
-    label: "Warm Architect",
-    tagline: "Paper & forest · Split hero",
-    canvasSwatch: "#F7F4EE",
-    accentSwatch: "#245B4D",
+    id: "p1",
+    shortLabel: "1 · Ink Blue",
+    mobileLabel: "Ink Blue",
+    label: "Paper & Ink Blue",
+    tagline: "Warm cotton paper + classic editorial blue links",
+    canvasSwatch: "#F7F5F0",
+    accentSwatch: "#1A4F8B",
     shortcut: "1",
   },
   {
-    id: "v2",
-    shortLabel: "V2 Swiss",
-    mobileLabel: "V2",
-    label: "Swiss Editorial",
-    tagline: "Alabaster & vermilion · Under-hero ribbon",
-    canvasSwatch: "#F9F8F5",
-    accentSwatch: "#B53D1E",
+    id: "p2",
+    shortLabel: "2 · Deep Pine",
+    mobileLabel: "Pine",
+    label: "Linen & Deep Pine",
+    tagline: "Warm archival linen + deep architectural pine",
+    canvasSwatch: "#F6F3EC",
+    accentSwatch: "#1B5E4B",
     shortcut: "2",
   },
   {
-    id: "v3",
-    shortLabel: "V3 Index",
-    mobileLabel: "V3",
-    label: "Monograph Index",
-    tagline: "Chalk & petrol · Dossier + tabular spec",
-    canvasSwatch: "#F4F5F2",
-    accentSwatch: "#1A535C",
+    id: "p3",
+    shortLabel: "3 · Ocean Slate",
+    mobileLabel: "Ocean",
+    label: "Ivory & Ocean Slate",
+    tagline: "Airy daylight ivory + mineral ocean slate",
+    canvasSwatch: "#FAF9F6",
+    accentSwatch: "#0E5A75",
     shortcut: "3",
-  },
-  {
-    id: "v4",
-    shortLabel: "V4 Studio",
-    mobileLabel: "V4",
-    label: "Architectural Studio",
-    tagline: "Ivory & bronze · Spec sheet + flagship grid",
-    canvasSwatch: "#FBF9F5",
-    accentSwatch: "#8C4A14",
-    shortcut: "4",
-  },
-  {
-    id: "v5",
-    shortLabel: "V5 Folio",
-    mobileLabel: "V5",
-    label: "Gallery Folio",
-    tagline: "Cotton & plum · Centered serif + sticky spread",
-    canvasSwatch: "#FAF9F7",
-    accentSwatch: "#6B2D46",
-    shortcut: "5",
   },
 ];
 
-export const VERSION_STORAGE_KEY = "portfolio-preview-version";
+export const VERSION_META = PALETTE_META;
 
-export function normalizePortfolioVersion(
+export const PALETTE_STORAGE_KEY = "portfolio-preview-palette";
+
+export function normalizePortfolioPalette(
   raw: string | null | undefined
-): PortfolioVersion | null {
+): PortfolioPalette | null {
   if (!raw) return null;
   const cleaned = raw.trim().toLowerCase();
-  if (cleaned === "v1" || cleaned === "1") return "v1";
-  if (cleaned === "v2" || cleaned === "2") return "v2";
-  if (cleaned === "v3" || cleaned === "3") return "v3";
-  if (cleaned === "v4" || cleaned === "4") return "v4";
-  if (cleaned === "v5" || cleaned === "5") return "v5";
+  if (cleaned === "p1" || cleaned === "1" || cleaned === "v1") return "p1";
+  if (cleaned === "p2" || cleaned === "2" || cleaned === "v2") return "p2";
+  if (cleaned === "p3" || cleaned === "3" || cleaned === "v3") return "p3";
   return null;
 }
 
@@ -103,49 +84,58 @@ function subscribe(listener: () => void) {
   };
 }
 
-function getSnapshot(): PortfolioVersion {
-  if (typeof document === "undefined") return "v1";
+function getSnapshot(): PortfolioPalette {
+  if (typeof document === "undefined") return "p1";
   return (
-    normalizePortfolioVersion(document.documentElement.dataset.version) ?? "v1"
+    normalizePortfolioPalette(document.documentElement.dataset.palette) ?? "p1"
   );
 }
 
-function getServerSnapshot(): PortfolioVersion {
-  return "v1";
+function getServerSnapshot(): PortfolioPalette {
+  return "p1";
 }
 
-function applyVersionToEnvironment(next: PortfolioVersion, syncUrl = true) {
+function applyPaletteToEnvironment(next: PortfolioPalette, syncUrl = true) {
   if (typeof document !== "undefined") {
-    document.documentElement.dataset.version = next;
+    document.documentElement.dataset.palette = next;
   }
   try {
-    window.localStorage.setItem(VERSION_STORAGE_KEY, next);
+    window.localStorage.setItem(PALETTE_STORAGE_KEY, next);
   } catch {
     // Ignore storage failures in restricted browsing contexts.
   }
   if (syncUrl && typeof window !== "undefined") {
     const url = new URL(window.location.href);
-    url.searchParams.set("v", next);
+    url.searchParams.delete("v");
+    url.searchParams.set("p", next);
     window.history.replaceState(window.history.state, "", url.toString());
   }
   emitChange();
 }
 
-interface VersionContextValue {
-  version: PortfolioVersion;
-  setVersion: (next: PortfolioVersion) => void;
+interface PaletteContextValue {
+  palette: PortfolioPalette;
+  version: PortfolioPalette;
+  setPalette: (next: PortfolioPalette) => void;
+  setVersion: (next: PortfolioPalette) => void;
 }
 
-const VersionContext = createContext<VersionContextValue>({
-  version: "v1",
+const VersionContext = createContext<PaletteContextValue>({
+  palette: "p1",
+  version: "p1",
+  setPalette: () => {},
   setVersion: () => {},
 });
 
 export function VersionProvider({ children }: { children: ReactNode }) {
-  const version = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const palette = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot
+  );
 
-  const setVersion = useCallback((next: PortfolioVersion) => {
-    applyVersionToEnvironment(next, true);
+  const setPalette = useCallback((next: PortfolioPalette) => {
+    applyPaletteToEnvironment(next, true);
   }, []);
 
   useEffect(() => {
@@ -163,24 +153,19 @@ export function VersionProvider({ children }: { children: ReactNode }) {
       }
 
       if (event.key === "1") {
-        applyVersionToEnvironment("v1", true);
+        applyPaletteToEnvironment("p1", true);
       } else if (event.key === "2") {
-        applyVersionToEnvironment("v2", true);
+        applyPaletteToEnvironment("p2", true);
       } else if (event.key === "3") {
-        applyVersionToEnvironment("v3", true);
-      } else if (event.key === "4") {
-        applyVersionToEnvironment("v4", true);
-      } else if (event.key === "5") {
-        applyVersionToEnvironment("v5", true);
+        applyPaletteToEnvironment("p3", true);
       }
     };
 
     const onPopState = () => {
-      const fromUrl = normalizePortfolioVersion(
-        new URLSearchParams(window.location.search).get("v")
-      );
+      const sp = new URLSearchParams(window.location.search);
+      const fromUrl = normalizePortfolioPalette(sp.get("p") ?? sp.get("v"));
       if (fromUrl) {
-        applyVersionToEnvironment(fromUrl, false);
+        applyPaletteToEnvironment(fromUrl, false);
       }
     };
 
@@ -193,7 +178,14 @@ export function VersionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <VersionContext.Provider value={{ version, setVersion }}>
+    <VersionContext.Provider
+      value={{
+        palette,
+        version: palette,
+        setPalette,
+        setVersion: setPalette,
+      }}
+    >
       {children}
     </VersionContext.Provider>
   );

@@ -67,7 +67,7 @@ export const PROFILE = {
   linkedinHandle: "in/momorad",
   academyJourneyUrl: "https://github.com/mo7morad/My_Apple-Developer-Academy_Journey",
   foundationsCodingUrl:
-    "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap/tree/main/Fundamentals/Coding",
+    "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap/blob/main/Fundamentals/Coding/README.md",
   certificatesUrl:
     "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap/tree/main/Fundamentals/Certificates",
   headline: "Backend depth, shipped to the App Store.",
