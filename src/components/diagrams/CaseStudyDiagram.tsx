@@ -43,7 +43,7 @@ const DIAGRAMS: Record<ProjectSlug, DiagramSpec> = {
         w: 164,
         h: 92,
         title: "SwiftUI 2.0 Client",
-        subtitle: "iOS 26 · Daylight & Dusk",
+        subtitle: "iOS 26 · Daylight / Dusk",
         layer: "Presentation & Client Contract",
         designChoice:
           "Strictly decodes Worker JSON contracts across Daylight/Dusk color tokens, 43 clay signifiers, Spotlight AppIntents, and on-device Foundation Models helpers.",
@@ -188,13 +188,13 @@ const DIAGRAMS: Record<ProjectSlug, DiagramSpec> = {
         y: 164,
         w: 168,
         h: 90,
-        title: "Agentic Hooks & CI",
-        subtitle: "AGENTS.md · check.sh",
-        layer: "Workflow & Build Safety",
+        title: "Local Fallback & CI",
+        subtitle: "check.sh · Guardrails",
+        layer: "Build & Release Safety",
         designChoice:
-          "PostToolUse scripts/check.sh hook and xcode-27 CI enforce AGENTS.md architecture, privacy, and signing rules while local-only storage falls back cleanly without iCloud.",
+          "Falls back gracefully to local-only storage without iCloud entitlements; pre-merge CI rejects personal signing overrides.",
         guardrail:
-          "Blocks hardcoded styles, children's PII logs, and personal DEVELOPMENT_TEAM overrides before code ever reaches human PR review.",
+          "Unblocks local builds without paid team profiles and prevents signing regressions in a 6-developer repo.",
         accent: "amber",
       },
     ],
@@ -334,7 +334,7 @@ export function CaseStudyDiagram({ slug }: { slug: ProjectSlug }) {
     .filter((item): item is NonNullable<typeof item> => item !== null);
 
   return (
-    <div className="surface-card rounded-2xl p-5 sm:p-6">
+    <div className="surface-static rounded-2xl p-5 sm:p-6">
       <div className="flex flex-col justify-between gap-2 border-b border-borderSubtle pb-4 sm:flex-row sm:items-center">
         <div>
           <p className="font-mono text-xs uppercase tracking-widest text-accent">
@@ -477,7 +477,7 @@ export function CaseStudyDiagram({ slug }: { slug: ProjectSlug }) {
                   x={node.x + 14}
                   y={node.y + 56}
                   fill="var(--text-muted)"
-                  fontSize="10.5"
+                  fontSize="9.8"
                   fontFamily="var(--font-mono), monospace"
                 >
                   {node.subtitle}
@@ -574,7 +574,7 @@ export function CaseStudyDiagram({ slug }: { slug: ProjectSlug }) {
               </p>
             </div>
             <div className="rounded-lg border border-borderSubtle bg-surface p-3.5">
-              <p className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-emerald-700">
+              <p className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-statusSuccess">
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                 Guardrail &amp; Trade-off
               </p>

@@ -30,6 +30,7 @@ import type { ReactNode } from "react";
 interface TechBadgeProps {
   label: string;
   size?: "sm" | "md";
+  variant?: "spec" | "pill";
 }
 
 function getSignifier(label: string): ReactNode {
@@ -151,6 +152,22 @@ function getSignifier(label: string): ReactNode {
     );
   }
 
+  // Debian Linux
+  if (key.includes("debian")) {
+    return (
+      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
+        <circle cx="8" cy="8" r="6.5" fill="#D70A53" />
+        <path
+          d="M8.4 11.5C6.4 11.6 4.8 10.1 4.9 8.1C5 6.3 6.5 5 8.3 5.1C9.8 5.2 10.9 6.4 10.8 7.9C10.7 9 9.8 9.8 8.7 9.7C7.8 9.6 7.2 8.9 7.3 8C7.4 7.4 7.9 7 8.5 7.1"
+          stroke="#FFFFFF"
+          strokeWidth="1.25"
+          strokeLinecap="round"
+          fill="none"
+        />
+      </svg>
+    );
+  }
+
   // NGINX
   if (key.includes("nginx")) {
     return (
@@ -162,22 +179,6 @@ function getSignifier(label: string): ReactNode {
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          fill="none"
-        />
-      </svg>
-    );
-  }
-
-  // Debian Linux
-  if (key.includes("debian")) {
-    return (
-      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" aria-hidden="true">
-        <circle cx="8" cy="8" r="6.5" fill="#D70A53" />
-        <path
-          d="M8.4 11.5C6.4 11.6 4.8 10.1 4.9 8.1C5 6.3 6.5 5 8.3 5.1C9.8 5.2 10.9 6.4 10.8 7.9C10.7 9 9.8 9.8 8.7 9.7C7.8 9.6 7.2 8.9 7.3 8C7.4 7.4 7.9 7 8.5 7.1"
-          stroke="#FFFFFF"
-          strokeWidth="1.25"
-          strokeLinecap="round"
           fill="none"
         />
       </svg>
@@ -272,13 +273,29 @@ function getSignifier(label: string): ReactNode {
   return <Activity className={iconClass} aria-hidden="true" />;
 }
 
-export function TechBadge({ label, size = "sm" }: TechBadgeProps) {
-  const sizeClass =
-    size === "md" ? "px-3 py-1.5 text-xs" : "px-2.5 py-1.5 text-xs";
+export function TechBadge({
+  label,
+  size = "sm",
+  variant = "spec",
+}: TechBadgeProps) {
+  if (variant === "pill") {
+    const sizeClass =
+      size === "md" ? "px-2.5 py-1 text-xs" : "px-2 py-0.5 text-[11px]";
+    return (
+      <span
+        className={`inline-flex items-center gap-1.5 rounded-md border border-borderSubtle/80 bg-elevatedSoft/60 font-mono text-inkSecondary ${sizeClass}`}
+      >
+        {getSignifier(label)}
+        <span>{label}</span>
+      </span>
+    );
+  }
+
+  const textClass = size === "md" ? "text-[13px]" : "text-xs";
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-lg border border-borderSubtle bg-elevatedSoft font-mono text-inkPrimary ${sizeClass}`}
+      className={`inline-flex items-center gap-1.5 font-mono text-inkPrimary ${textClass}`}
     >
       {getSignifier(label)}
       <span>{label}</span>

@@ -1,7 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
+import {
+  Instrument_Serif,
+  Inter,
+  JetBrains_Mono,
+  Newsreader,
+  Plus_Jakarta_Sans,
+  Space_Grotesk,
+} from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { VersionProvider } from "@/components/preview/VersionProvider";
+import { VersionSwitcher } from "@/components/preview/VersionSwitcher";
 import { RouteTransition } from "@/components/ui/RouteTransition";
 import { OG_IMAGE_PATH, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -16,7 +25,29 @@ const newsreader = Newsreader({
   subsets: ["latin"],
   weight: ["400", "500"],
   style: ["normal", "italic"],
-  variable: "--font-serif",
+  variable: "--font-newsreader",
+  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-space",
   display: "swap",
 });
 
@@ -26,10 +57,12 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const VERSION_INIT_SCRIPT = `(function(){try{var p=new URLSearchParams(window.location.search).get('v');var n=function(x){if(!x)return null;var c=String(x).trim().toLowerCase();if(c==='v1'||c==='1')return 'v1';if(c==='v2'||c==='2')return 'v2';if(c==='v3'||c==='3')return 'v3';return null;};var v=n(p)||n(window.localStorage.getItem('portfolio-preview-version'))||'v1';document.documentElement.dataset.version=v;if(p){window.localStorage.setItem('portfolio-preview-version',v);}}catch(e){document.documentElement.dataset.version='v1';}})();`;
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#F8F5F0",
+  themeColor: "#F7F4EE",
 };
 
 export const metadata: Metadata = {
@@ -86,7 +119,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Mohamed Morad · Software Engineer | Backend, iOS & AI",
     description:
-      "Backend-grounded software intern engineer at Apple Developer Academy @ BINUS Bali shipping cloud APIs, PostgreSQL pipelines, native Apple apps, and applied AI.",
+      "Backend-grounded software engineer at Apple Developer Academy @ BINUS Bali shipping cloud APIs, PostgreSQL pipelines, native Apple apps, and applied AI.",
     url: `${SITE_URL}/`,
     siteName: "Mohamed Morad",
     type: "website",
@@ -117,9 +150,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
+      data-version="v1"
+      suppressHydrationWarning
+      className={`${inter.variable} ${newsreader.variable} ${plusJakarta.variable} ${instrumentSerif.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: VERSION_INIT_SCRIPT }} />
         <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
         <link rel="alternate" type="text/plain" title="LLMs Full Dossier" href="/llms-full.txt" />
       </head>
@@ -130,13 +166,16 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <div className="flex min-h-screen flex-col">
-          <Navbar />
-          <main id="main-content" className="flex-1">
-            <RouteTransition>{children}</RouteTransition>
-          </main>
-          <Footer />
-        </div>
+        <VersionProvider>
+          <div className="flex min-h-screen flex-col">
+            <Navbar />
+            <main id="main-content" className="flex-1">
+              <RouteTransition>{children}</RouteTransition>
+            </main>
+            <Footer />
+          </div>
+          <VersionSwitcher />
+        </VersionProvider>
       </body>
     </html>
   );

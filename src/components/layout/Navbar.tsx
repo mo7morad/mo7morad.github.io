@@ -4,6 +4,7 @@ import { ArrowUpRight, FileText, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { usePortfolioVersion } from "@/components/preview/VersionProvider";
 import { AmbientMusic } from "@/components/ui/AmbientMusic";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { HashLink } from "@/components/ui/HashLink";
@@ -11,14 +12,15 @@ import { ReadingProgress } from "@/components/ui/ReadingProgress";
 
 const NAV_LINKS = [
   { label: "Work", href: "/#work", sectionId: "work" },
+  { label: "Foundations", href: "/#foundations", sectionId: "foundations" },
   { label: "Lab", href: "/#lab", sectionId: "lab" },
-  { label: "Stack", href: "/#stack", sectionId: "stack" },
   { label: "About", href: "/about/" },
   { label: "CV", href: "/cv/" },
 ];
 
 export function Navbar() {
   const pathname = usePathname();
+  const { version } = usePortfolioVersion();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -29,7 +31,7 @@ export function Navbar() {
       return () => window.cancelAnimationFrame(rafId);
     }
 
-    const sectionIds = ["work", "lab", "stack"];
+    const sectionIds = ["work", "foundations", "lab"];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -71,7 +73,7 @@ export function Navbar() {
       observer.disconnect();
       window.removeEventListener("scroll", updateFromScroll);
     };
-  }, [pathname]);
+  }, [pathname, version]);
 
   useEffect(() => {
     if (!mobileOpen) return;

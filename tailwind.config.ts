@@ -10,8 +10,9 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "-apple-system", "sans-serif"],
-        serif: ["var(--font-serif)", "Georgia", "Cambria", "serif"],
+        sans: ["var(--font-body)", "system-ui", "-apple-system", "sans-serif"],
+        serif: ["var(--font-display)", "Georgia", "Cambria", "serif"],
+        editorial: ["var(--font-instrument)", "Georgia", "serif"],
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       colors: {
@@ -31,6 +32,8 @@ const config: Config = {
         accentSoft: "var(--accent-soft)",
         accentWarm: "var(--accent-warm)",
         accentWarmSoft: "var(--accent-warm-soft)",
+        statusSuccess: "var(--status-success)",
+        statusWarning: "var(--status-warning)",
       },
       boxShadow: {
         card: "0 1px 2px rgba(44, 36, 28, 0.04), 0 10px 28px -16px rgba(44, 36, 28, 0.09)",

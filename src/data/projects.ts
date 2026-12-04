@@ -201,12 +201,12 @@ export const CASE_STUDIES: CaseStudy[] = [
       "iPad-first family habit agreement app in Swift 6.4 with zero third-party SDKs, tested SwiftData v0-to-v1 migrations, CloudKit sync, and Core ML sealing.",
     category: "iPadOS / iOS · Persistence · Sync Hardening",
     period: "Oct – Nov 2026",
-    role: "Agentic Workflow, Persistence, CloudKit Sync & Sealing Polish",
+    role: "Persistence, CloudKit Sync, CI Guardrails & Sealing Polish",
     team: "6-person team (Sunrise Challenge)",
     tagline:
       "Screen-time rules break down when parents dictate them one-sidedly. Digitale turns family digital habits into an interactive iPad story session where parents and kids discuss the why and co-seal a shared deal synced privately with CloudKit.",
     summary:
-      "An iPad-first family app built in Swift 6.4 with zero third-party SDKs to help parents and children build screen-time deals together. I designed the 6-person team's AGENTS.md agentic engineering workflow and mechanical guardrails, and owned the persistence and sync reliability layer: hardening CloudKit and SwiftData migrations and polishing on-device photo sealing and VoiceOver.",
+      "An iPad-first family app built in Swift 6.4 with zero third-party SDKs to help parents and children build screen-time deals together. I owned the persistence and sync reliability layer: hardening CloudKit and SwiftData migrations, enforcing multi-developer CI guardrails, and polishing on-device photo sealing and VoiceOver.",
     stack: [
       "Swift 6.4",
       "SwiftUI",
@@ -215,7 +215,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "NSUbiquitousKeyValueStore",
       "Apple Vision & Core ML",
       "Swift Testing",
-      "AGENTS.md & CI Hooks",
+      "GitHub Actions",
     ],
     metrics: [
       { value: "Swift 6.4", label: "Strict concurrency", note: "Default @MainActor isolation" },
@@ -226,7 +226,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     highlights: [
       "Hardened CloudKit + iCloud KVS sync from launch with automatic local-only fallback when iCloud entitlements or network are absent.",
       "Proved via automated Swift Testing suites that unversioned local stores migrate cleanly to Schema v1 and failed saves leave zero partial state.",
-      "Built the 6-developer team's AGENTS.md workflow (clean-code-guard, test-guard, ponytail, later digitale-review, PostToolUse scripts/check.sh hook, and xcode-27 CI) to stop AI code/test bloat, raw styles, PII logs, and signing leaks alongside Vision + FairFace Core ML photo sealing.",
+      "Built CI guardrails stripping personal signing overrides while pairing Vision face detection with a 6.7 KB FairFace Core ML classifier for photo sealing.",
     ],
     problemHeadline:
       "Screen-time limits spark daily arguments when kids never agree on the why.",
@@ -254,16 +254,12 @@ export const CASE_STUDIES: CaseStudy[] = [
         ],
       },
       {
-        title: "Team-Wide Agentic Engineering Workflow & CI Guardrails",
+        title: "Multi-Developer CI & Xcode Project Hygiene",
         summary:
-          "Built the 6-developer team's AGENTS.md operating system, quality guard skills, edit hooks, and CI gates to stop AI code/test bloat, hallucinated iOS 27 APIs, and broken team merges.",
+          "Stopped personal Xcode signing profiles from breaking a 6-contributor repository.",
         bullets: [
-          "Authored a token-budgeted AGENTS.md (loaded via CLAUDE.md) enforcing plan-before-coding (3+ files), ~200-line reviewable steps, grounded iOS 27 SDK lookup (.swiftinterface & Apple docs instead of model memory), and human-in-the-loop git write approvals in .claude/settings.json.",
-          "Vendored 6 pinned skills (.agents/skills/ + skills-lock.json) so every teammate ran identical quality gates: clean-code-guard (anti-slop & SOLID/MVVM boundaries), test-guard (stopping tautological/bloated tests), ponytail (minimal YAGNI diffs), plus swiftui-expert-skill, swift-concurrency, and swift-testing-expert (with the two review guards later distilled into digitale-review).",
-          "Wired scripts/check.sh into both a Claude Code PostToolUse hook (every Edit, Write, and Xcode MCP write) and GitHub Actions xcode-27 CI to mechanically reject hardcoded styles, SwiftUI imports in ViewModels, missing #Preview blocks, children's PII logs, and personal DEVELOPMENT_TEAM diffs in project.pbxproj, paired with RenderPreview and iPad simulator walkthrough checks.",
+          "Removed hardcoded DEVELOPMENT_TEAM values from project.pbxproj, added local xcconfig overrides, and enforced automated pre-merge CI checks rejecting accidental signing diffs.",
         ],
-        codeNote:
-          "Plan (<=200 LOC) -> Edit / Xcode MCP write -> PostToolUse scripts/check.sh --hook -> clean-code-guard / test-guard (digitale-review) -> PR template -> xcode-27 CI",
       },
     ],
     tradeoffAndNext: {
@@ -279,11 +275,6 @@ export const CASE_STUDIES: CaseStudy[] = [
         label: "Visit Digitale Website",
         href: "https://digitaleapp.vercel.app",
         kind: "site",
-      },
-      {
-        label: "Academy Showcase",
-        href: "https://github.com/mo7morad/My_Apple-Developer-Academy_Journey/tree/main/AppleAcademy-Ch06-Digitale",
-        kind: "github",
       },
     ],
     cardVisual: {
@@ -408,29 +399,82 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
 ];
 
-export const LAB_PROJECTS: LabProject[] = [
-  {
-    id: "dvld-fundamentals",
-    title: "DVLD · 3-Tier C#/.NET & SQL Server",
-    category: "Backend Foundations · 21-Month Roadmap",
-    period: "2024 – Feb 2026",
-    summary:
-      "Licensing workflows collapse into spaghetti when UI forms issue raw SQL directly. Built as the capstone of a 21-month C++, custom data structures, SQL, and C#/.NET roadmap (25 courses, 18 projects), this 45-view system enforces strict 3-tier isolation with zero SQL in UI or business logic.",
-    details: [
-      "92 asynchronous parameterized ADO.NET query sites with 222 bound parameters and normalized SQL Server tables.",
-      "Preceded by hand-written C++ data structures (linked lists, hash maps, trees, graphs, heaps) and console banking systems.",
-    ],
-    stack: ["C# / .NET", "SQL Server", "Async ADO.NET", "3-Tier Architecture", "C++ & DS&A"],
-    image: "/images/dvld/db-schema.webp",
-    imageAlt: "Normalized SQL Server relational schema diagram for the DVLD licensing system",
-    imageAspect: "diagram",
-    githubUrl: "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap",
-    secondaryLink: {
-      label: "10-Min Walkthrough",
-      href: "https://www.youtube.com/watch?v=h2-xbE6Wk3k",
-      kind: "video",
+export interface FoundationStat {
+  value: string;
+  label: string;
+}
+
+export interface FoundationPhase {
+  code: string;
+  title: string;
+  focus: string;
+}
+
+export const FOUNDATIONS_ROADMAP = {
+  eyebrow: "Backend & Systems Foundations",
+  title: "21 months of systems & SQL fundamentals before shipping my first app",
+  period: "May 2024 – Feb 2026",
+  summary:
+    "Every stage lives in one sequential public repository—from pointers, memory, and hand-written data structures in C++ to SQL Server schemas, asynchronous ADO.NET, SOLID architecture, and REST APIs in C#/.NET.",
+  codingRepoUrl:
+    "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap/tree/main/Fundamentals/Coding",
+  certificatesUrl:
+    "https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap/tree/main/Fundamentals/Certificates",
+  stats: [
+    { value: "21 Months", label: "Sequential study" },
+    { value: "25+", label: "Structured courses" },
+    { value: "1,329", label: "Algorithmic problems" },
+    { value: "18", label: "Working projects" },
+  ] satisfies FoundationStat[],
+  phases: [
+    {
+      code: "01",
+      title: "C++ Core & Algorithms",
+      focus:
+        "Pointers, memory, file I/O, matrices, custom clsDate/clsString libraries, and bitwise RBAC.",
     },
+    {
+      code: "02",
+      title: "OOP & Systems Design",
+      focus:
+        "Encapsulation, polymorphism, templates, OOP Enterprise Banking, and Queue Line systems.",
+    },
+    {
+      code: "03",
+      title: "Custom Data Structures",
+      focus:
+        "Hand-written linked lists, dynamic arrays, stacks, queues, hash maps, trees, graphs, and heaps.",
+    },
+    {
+      code: "04",
+      title: "C# / .NET & Async",
+      focus:
+        "Events, delegates, lambdas, LINQ, reflection, cryptography, and async/await concurrency.",
+    },
+    {
+      code: "05",
+      title: "SQL Server & Data Layer",
+      focus:
+        "5 relational ERDs, T-SQL stored procedures, async parameterized ADO.NET, and 3-tier isolation.",
+    },
+    {
+      code: "06",
+      title: "APIs, SOLID & Security",
+      focus:
+        "ASP.NET Core REST APIs (CRUD + DTOs), SOLID principles, API security, and unit testing—capped by DVLD.",
+    },
+  ] satisfies FoundationPhase[],
+  capstone: {
+    badge: "Capstone #18 of 18 · DVLD",
+    title: "DVLD · 3-Tier C#/.NET & SQL Server Licensing System",
+    summary:
+      "45-view desktop licensing system proving strict Presentation / Business / Data-Access isolation: 92 asynchronous parameterized ADO.NET query sites, 222 bound parameters, and zero raw SQL in UI or business logic.",
+    stack: ["C# / .NET", "SQL Server", "Async ADO.NET", "3-Tier Isolation"],
+    walkthroughUrl: "https://www.youtube.com/watch?v=h2-xbE6Wk3k",
   },
+};
+
+export const LAB_PROJECTS: LabProject[] = [
   {
     id: "numo",
     title: "Numo · Multimodal Nutrition Tracker",

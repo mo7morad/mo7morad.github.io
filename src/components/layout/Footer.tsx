@@ -8,7 +8,7 @@ export function Footer() {
   return (
     <footer className="no-print border-t border-borderSubtle bg-canvas">
       <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="surface-card rounded-2xl p-6 sm:p-10">
+        <div className="surface-static rounded-2xl p-6 sm:p-10">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="min-w-0 max-w-lg">
               <p className="font-mono text-xs uppercase tracking-widest text-accent">
@@ -69,16 +69,16 @@ export function Footer() {
               Case Studies
             </HashLink>
             <HashLink
+              href="/#foundations"
+              className="rounded px-1 py-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              Foundations
+            </HashLink>
+            <HashLink
               href="/#lab"
               className="rounded px-1 py-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               Engineering Lab
-            </HashLink>
-            <HashLink
-              href="/#stack"
-              className="rounded px-1 py-0.5 transition-colors duration-150 hover:text-inkPrimary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              Stack
             </HashLink>
             <Link
               href="/about/"

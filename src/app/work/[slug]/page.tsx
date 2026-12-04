@@ -217,7 +217,7 @@ export default async function CaseStudyPage({
             </p>
             <div className="flex flex-wrap gap-1.5">
               {study.stack.map((tech) => (
-                <TechBadge key={tech} label={tech} size="sm" />
+                <TechBadge key={tech} label={tech} size="sm" variant="pill" />
               ))}
             </div>
           </div>

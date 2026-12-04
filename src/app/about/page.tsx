@@ -77,7 +77,7 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="surface-card overflow-hidden rounded-3xl p-3">
+        <div className="surface-static overflow-hidden rounded-3xl p-3">
           <img
             src="/images/profile-academy.webp"
             alt="Mohamed Morad at Apple Developer Academy @ BINUS Bali"
@@ -146,7 +146,7 @@ export default function AboutPage() {
               </a>{" "}
               and 18 projects in public commits capped by the{" "}
               <a
-                href="https://github.com/mo7morad/BackEnd-Fundamentals-RoadMap"
+                href={PROFILE.foundationsCodingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-accent hover:underline"
@@ -215,7 +215,7 @@ export default function AboutPage() {
             </dl>
           </div>
 
-          <div className="surface-card rounded-2xl p-6">
+          <div className="surface-static rounded-2xl p-6">
             <div className="flex items-center gap-2.5 text-inkPrimary">
               <Server className="h-4 w-4 text-accent" aria-hidden="true" />
               <h3 className="text-sm font-semibold">How I work with teams</h3>

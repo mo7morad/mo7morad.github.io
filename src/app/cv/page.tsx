@@ -4,7 +4,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PrintButton } from "@/components/ui/PrintButton";
 import { PROFILE } from "@/data/profile";
-import { CASE_STUDIES, LAB_PROJECTS } from "@/data/projects";
+import { CASE_STUDIES, FOUNDATIONS_ROADMAP, LAB_PROJECTS } from "@/data/projects";
 import { OG_IMAGE_PATH } from "@/lib/site";
 import { buildCvJsonLd } from "@/lib/structured-data";
 
@@ -67,7 +67,7 @@ export default function CvPage() {
       </div>
 
       {/* Resume Sheet */}
-      <div className="surface-card rounded-3xl p-6 sm:p-10">
+      <div className="surface-static rounded-3xl p-6 sm:p-10">
         {/* Top Header */}
         <header className="border-b border-borderSubtle pb-6">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-baseline">
@@ -121,9 +121,8 @@ export default function CvPage() {
             @ BINUS Bali learner (Cohort 2026) with hands-on experience building edge services,
             relational data pipelines, C#/.NET systems, and C++ foundations. Sole builder of Trippé
             (live App Store travel platform backed by Cloudflare Workers and PostgreSQL), owner of
-            Sortla&apos;s decision engine and PCC benchmarks, architect of Digitale&apos;s AGENTS.md
-            agentic workflow and CloudKit persistence layer, and author of a 3-tier C#/.NET + SQL
-            Server licensing system.
+            Sortla&apos;s decision engine and PCC benchmarks, contributor to Digitale&apos;s CloudKit
+            persistence layer, and author of a 3-tier C#/.NET + SQL Server licensing system.
           </p>
         </section>
 
@@ -190,12 +189,35 @@ export default function CvPage() {
           </div>
         </section>
 
+        {/* Backend Fundamentals */}
+        <section className="mt-8 space-y-2.5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+              Backend Fundamentals · {FOUNDATIONS_ROADMAP.period}
+            </h2>
+            <a
+              href={FOUNDATIONS_ROADMAP.codingRepoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-mono text-xs text-accent hover:underline"
+            >
+              <span>Coding Roadmap Repo</span>
+              <ArrowUpRight className="no-print h-3 w-3" aria-hidden="true" />
+            </a>
+          </div>
+          <p className="text-sm leading-relaxed text-inkSecondary">
+            {FOUNDATIONS_ROADMAP.summary} Highlights include custom C++ data structures, 1,329
+            solved algorithmic problems, SQL Server schema design, and the{" "}
+            <strong className="text-inkPrimary">{FOUNDATIONS_ROADMAP.capstone.title}</strong>.
+          </p>
+        </section>
+
         {/* Additional Applied Work */}
         <section className="mt-8 space-y-3">
           <h2 className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
-            Additional Applied Work &amp; Foundations
+            Additional Applied Work
           </h2>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-3">
             {LAB_PROJECTS.map((item) => (
               <div
                 key={item.id}
