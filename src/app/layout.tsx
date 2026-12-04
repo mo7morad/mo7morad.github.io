@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import {
+  DM_Sans,
+  Fraunces,
   Instrument_Serif,
   Inter,
   JetBrains_Mono,
   Newsreader,
   Plus_Jakarta_Sans,
-  Space_Grotesk,
 } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
@@ -44,10 +45,17 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-space",
+  weight: ["400", "500", "600"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
@@ -57,7 +65,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const VERSION_INIT_SCRIPT = `(function(){try{var p=new URLSearchParams(window.location.search).get('v');var n=function(x){if(!x)return null;var c=String(x).trim().toLowerCase();if(c==='v1'||c==='1')return 'v1';if(c==='v2'||c==='2')return 'v2';if(c==='v3'||c==='3')return 'v3';return null;};var v=n(p)||n(window.localStorage.getItem('portfolio-preview-version'))||'v1';document.documentElement.dataset.version=v;if(p){window.localStorage.setItem('portfolio-preview-version',v);}}catch(e){document.documentElement.dataset.version='v1';}})();`;
+const VERSION_INIT_SCRIPT = `(function(){try{var p=new URLSearchParams(window.location.search).get('v');var n=function(x){if(!x)return null;var c=String(x).trim().toLowerCase();if(c==='v1'||c==='1')return 'v1';if(c==='v2'||c==='2')return 'v2';if(c==='v3'||c==='3')return 'v3';if(c==='v4'||c==='4')return 'v4';if(c==='v5'||c==='5')return 'v5';return null;};var v=n(p)||n(window.localStorage.getItem('portfolio-preview-version'))||'v1';document.documentElement.dataset.version=v;if(p){window.localStorage.setItem('portfolio-preview-version',v);}}catch(e){document.documentElement.dataset.version='v1';}})();`;
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -152,7 +160,7 @@ export default function RootLayout({
       lang="en"
       data-version="v1"
       suppressHydrationWarning
-      className={`${inter.variable} ${newsreader.variable} ${plusJakarta.variable} ${instrumentSerif.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${newsreader.variable} ${plusJakarta.variable} ${instrumentSerif.variable} ${fraunces.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: VERSION_INIT_SCRIPT }} />

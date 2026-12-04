@@ -1,10 +1,23 @@
+"use client";
+
 import { ArrowUpRight, FileText, Github, Linkedin } from "lucide-react";
 import Link from "next/link";
+import { usePortfolioVersion } from "@/components/preview/VersionProvider";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { HashLink } from "@/components/ui/HashLink";
 import { PROFILE } from "@/data/profile";
+import { VERSION_COPY } from "@/data/versionCopy";
 
 export function Footer() {
+  const { version } = usePortfolioVersion();
+  const copy = VERSION_COPY[version];
+  const footerHeadingClass =
+    version === "v5"
+      ? "font-serif text-3xl font-normal tracking-[-0.018em] sm:text-[2.25rem]"
+      : version === "v1" || version === "v3"
+        ? "font-serif text-2xl font-normal tracking-[-0.015em] sm:text-3xl"
+        : "font-serif text-2xl font-semibold tracking-[-0.025em] sm:text-3xl";
+
   return (
     <footer className="no-print border-t border-borderSubtle bg-canvas">
       <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
@@ -12,10 +25,12 @@ export function Footer() {
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="min-w-0 max-w-lg">
               <p className="font-mono text-xs uppercase tracking-widest text-accent">
-                Get in touch
+                {copy.footerEyebrow}
               </p>
-              <h2 className="mt-2 font-serif text-2xl font-normal tracking-[-0.015em] text-inkPrimary [text-wrap:balance] sm:text-3xl">
-                Need an engineer who can take a system from database to shipped app?
+              <h2
+                className={`mt-2 leading-[1.14] text-inkPrimary [text-wrap:balance] ${footerHeadingClass}`}
+              >
+                {copy.footerHeading}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-inkSecondary [text-wrap:pretty] sm:text-base">
                 {PROFILE.availabilityNote}

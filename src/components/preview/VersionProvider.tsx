@@ -9,26 +9,26 @@ import {
   type ReactNode,
 } from "react";
 
-export type PortfolioVersion = "v1" | "v2" | "v3";
+export type PortfolioVersion = "v1" | "v2" | "v3" | "v4" | "v5";
 
 export interface VersionMetaItem {
   id: PortfolioVersion;
   shortLabel: string;
+  mobileLabel: string;
   label: string;
   tagline: string;
-  branch: string;
   canvasSwatch: string;
   accentSwatch: string;
-  shortcut: "1" | "2" | "3";
+  shortcut: "1" | "2" | "3" | "4" | "5";
 }
 
 export const VERSION_META: VersionMetaItem[] = [
   {
     id: "v1",
     shortLabel: "V1 Warm",
+    mobileLabel: "V1",
     label: "Warm Architect",
-    tagline: "Split hero · Right stack ledger",
-    branch: "v1-warm-architect",
+    tagline: "Paper & forest · Split hero",
     canvasSwatch: "#F7F4EE",
     accentSwatch: "#245B4D",
     shortcut: "1",
@@ -36,22 +36,42 @@ export const VERSION_META: VersionMetaItem[] = [
   {
     id: "v2",
     shortLabel: "V2 Swiss",
+    mobileLabel: "V2",
     label: "Swiss Editorial",
-    tagline: "Under-hero ribbon · 2×3 syllabus",
-    branch: "v2-swiss-editorial",
-    canvasSwatch: "#FAFAF9",
-    accentSwatch: "#1D4ED8",
+    tagline: "Alabaster & vermilion · Under-hero ribbon",
+    canvasSwatch: "#F9F8F5",
+    accentSwatch: "#B53D1E",
     shortcut: "2",
   },
   {
     id: "v3",
-    shortLabel: "V3 Dark",
-    label: "Dark Atelier",
-    tagline: "Obsidian · Anchored spec dock",
-    branch: "v3-dark-atelier",
-    canvasSwatch: "#0D0E10",
-    accentSwatch: "#4EBA87",
+    shortLabel: "V3 Index",
+    mobileLabel: "V3",
+    label: "Monograph Index",
+    tagline: "Chalk & petrol · Dossier + tabular spec",
+    canvasSwatch: "#F4F5F2",
+    accentSwatch: "#1A535C",
     shortcut: "3",
+  },
+  {
+    id: "v4",
+    shortLabel: "V4 Studio",
+    mobileLabel: "V4",
+    label: "Architectural Studio",
+    tagline: "Ivory & bronze · Spec sheet + flagship grid",
+    canvasSwatch: "#FBF9F5",
+    accentSwatch: "#8C4A14",
+    shortcut: "4",
+  },
+  {
+    id: "v5",
+    shortLabel: "V5 Folio",
+    mobileLabel: "V5",
+    label: "Gallery Folio",
+    tagline: "Cotton & plum · Centered serif + sticky spread",
+    canvasSwatch: "#FAF9F7",
+    accentSwatch: "#6B2D46",
+    shortcut: "5",
   },
 ];
 
@@ -65,6 +85,8 @@ export function normalizePortfolioVersion(
   if (cleaned === "v1" || cleaned === "1") return "v1";
   if (cleaned === "v2" || cleaned === "2") return "v2";
   if (cleaned === "v3" || cleaned === "3") return "v3";
+  if (cleaned === "v4" || cleaned === "4") return "v4";
+  if (cleaned === "v5" || cleaned === "5") return "v5";
   return null;
 }
 
@@ -146,6 +168,10 @@ export function VersionProvider({ children }: { children: ReactNode }) {
         applyVersionToEnvironment("v2", true);
       } else if (event.key === "3") {
         applyVersionToEnvironment("v3", true);
+      } else if (event.key === "4") {
+        applyVersionToEnvironment("v4", true);
+      } else if (event.key === "5") {
+        applyVersionToEnvironment("v5", true);
       }
     };
 
