@@ -199,7 +199,7 @@ export const PROFILE = {
       highlight: "Selected 1 of 220 from 5,000+ applicants · First Egyptian participant in Bali cohort",
       bullets: [
         "Built and shipped iOS/iPadOS and edge-AI products in international teams of engineers, designers, and researchers.",
-        "Architected Trippé solo end-to-end (App Store), owned Sortla's decision engine and PCC judge/benchmarks, and hardened Digitale's SwiftData + CloudKit sync.",
+        "Architected Trippé solo end-to-end (App Store), owned Sortla's decision engine and PCC judge/benchmarks, and led Digitale's AGENTS.md agentic workflow and SwiftData + CloudKit sync hardening.",
       ],
     },
     {

@@ -12,7 +12,7 @@
 
 ## Summary
 
-Mohamed (Moe) Morad is a backend-grounded software engineer at Apple Developer Academy @ BINUS Bali, shipping systems from SQL schemas and edge APIs to native Apple apps and applied AI. Before shipping a single app, he spent 21 months sequentially working through C++, hand-built data structures, 1,329 algorithmic problems, SQL Server, and C#/.NET (25 courses, 18 working projects). At Apple Developer Academy @ BINUS Bali (Cohort 2026 learner; selected 1 of 220 from 5,000+ applicants; first Egyptian participant in the Bali cohort), he shipped Trippé solo to the App Store, owned Sortla's decision engine and PCC benchmarks, and hardened Digitale's SwiftData + CloudKit persistence layer.
+Mohamed (Moe) Morad is a backend-grounded software engineer at Apple Developer Academy @ BINUS Bali, shipping systems from SQL schemas and edge APIs to native Apple apps and applied AI. Before shipping a single app, he spent 21 months sequentially working through C++, hand-built data structures, 1,329 algorithmic problems, SQL Server, and C#/.NET (25 courses, 18 working projects). At Apple Developer Academy @ BINUS Bali (Cohort 2026 learner; selected 1 of 220 from 5,000+ applicants; first Egyptian participant in the Bali cohort), he shipped Trippé solo to the App Store, owned Sortla's decision engine and PCC benchmarks, and led Digitale's AGENTS.md agentic workflow and SwiftData + CloudKit persistence layer.
 
 ---
 
@@ -21,7 +21,7 @@ Mohamed (Moe) Morad is a backend-grounded software engineer at Apple Developer A
 - **Backend, APIs & Data:** TypeScript, Cloudflare Workers, App Attest & WebCrypto, PostgreSQL / Supabase, C# / .NET, ASP.NET Core, SQL Server, ADO.NET, REST & SSE, OpenAPI
 - **Apple Platforms & Native:** Swift 6.4, SwiftUI, SwiftData, CloudKit, Core ML, Apple Vision, Swift Testing, iOS & iPadOS
 - **Systems & Applied AI:** C++, Python, Apple Foundation Models, Private Cloud Compute, YOLOv8, Claude Vision API, Debian Linux, NGINX & DNS
-- **Reliability & Security:** App Attest & Turnstile, PostgreSQL RLS, Rate Limiting & Auth, CI Guardrails, Property-Based Testing, Vitest, Data Provenance, Git & Linux SSH
+- **Reliability & Security:** App Attest & Turnstile, PostgreSQL RLS, Rate Limiting & Auth, Agentic Workflows & CI Guardrails, Property-Based Testing, Vitest, Data Provenance, Git & Linux SSH
 
 ---
 
@@ -48,18 +48,19 @@ Mohamed (Moe) Morad is a backend-grounded software engineer at Apple Developer A
 ### 02. Digitale · Guided Family Screen-Time Agreements for iPad
 - URL: https://moemorad.vercel.app/work/digitale/
 - Website: https://digitaleapp.vercel.app
+- Academy Showcase: https://github.com/mo7morad/My_Apple-Developer-Academy_Journey/tree/main/AppleAcademy-Ch06-Digitale
 - Video Demo: https://moemorad.vercel.app/videos/digitale-stories.mp4
 - Category: iPadOS / iOS · Persistence · Sync Hardening (6-person team, Oct – Nov 2026)
-- Role: Persistence, CloudKit Sync, CI Guardrails & Sealing Polish
+- Role: Agentic Workflow, Persistence, CloudKit Sync & Sealing Polish
 - Problem & Solution: Screen-time rules fail when parents dictate them one-sidedly, while offline-first family apps fail at storage boundaries. Digitale guides parents and children through illustrated iPad stories to align on the why and co-seal agreements synced privately with CloudKit and zero third-party SDKs.
 - Key Metrics:
   - Swift 6.4 strict concurrency (`@MainActor` isolation) with zero third-party SDKs
   - Verified `v0 -> v1` SwiftData schema migrations and atomic save rollback via Swift Testing suites
   - 3 interactive sealing modes: Vision face detection + custom 6.7 KB FairFace Core ML classifier (0.8 confidence threshold, 100% on-device), simultaneous dual-thumb hold, and dual signature pads
 - Architecture Highlights:
-  - Hardened CloudKit + `NSUbiquitousKeyValueStore` sync from launch with graceful local-only fallback when entitlements or network are absent.
-  - Added pre-merge CI guardrails blocking accidental personal signing diffs in `project.pbxproj`.
-  - Audited VoiceOver accessibility, Dynamic Type scaling, and balanced narration/SFX audio across stories and check-ins.
+  - Designed the 6-developer team's `AGENTS.md` agentic engineering workflow (loaded via `CLAUDE.md`) to stop AI code/test bloat, hallucinated iOS 27 APIs, and unreviewable diffs: plan-before-coding (3+ files), ~200-line human-reviewable steps, grounded iOS 27 SDK lookup (`.swiftinterface` & Apple docs), human-gated git writes in `.claude/settings.json`, and 6 vendored skills (`clean-code-guard`, `test-guard`, `ponytail`, `swiftui-expert-skill`, `swift-concurrency`, `swift-testing-expert`, with the two review guards later consolidated into `digitale-review`).
+  - Wired `scripts/check.sh` into a Claude Code `PostToolUse` edit hook and GitHub Actions `xcode-27` CI to block hardcoded styles, ViewModel SwiftUI imports, missing `#Preview` blocks, children's PII logging, and accidental personal signing diffs in `project.pbxproj`, paired with `RenderPreview` and iPad simulator walkthrough checks.
+  - Hardened CloudKit + `NSUbiquitousKeyValueStore` sync from launch with graceful local-only fallback when entitlements or network are absent, and audited VoiceOver accessibility, Dynamic Type scaling, and balanced narration/SFX audio.
 
 ### 03. Sortla (ECOdyssey) · Smart Waste-Sorting Kiosk & Hybrid Vision Judge
 - URL: https://moemorad.vercel.app/work/sortla/

@@ -201,12 +201,12 @@ export const CASE_STUDIES: CaseStudy[] = [
       "iPad-first family habit agreement app in Swift 6.4 with zero third-party SDKs, tested SwiftData v0-to-v1 migrations, CloudKit sync, and Core ML sealing.",
     category: "iPadOS / iOS · Persistence · Sync Hardening",
     period: "Oct – Nov 2026",
-    role: "Persistence, CloudKit Sync, CI Guardrails & Sealing Polish",
+    role: "Agentic Workflow, Persistence, CloudKit Sync & Sealing Polish",
     team: "6-person team (Sunrise Challenge)",
     tagline:
       "Screen-time rules break down when parents dictate them one-sidedly. Digitale turns family digital habits into an interactive iPad story session where parents and kids discuss the why and co-seal a shared deal synced privately with CloudKit.",
     summary:
-      "An iPad-first family app built in Swift 6.4 with zero third-party SDKs to help parents and children build screen-time deals together. I owned the persistence and sync reliability layer: hardening CloudKit and SwiftData migrations, enforcing multi-developer CI guardrails, and polishing on-device photo sealing and VoiceOver.",
+      "An iPad-first family app built in Swift 6.4 with zero third-party SDKs to help parents and children build screen-time deals together. I designed the 6-person team's AGENTS.md agentic engineering workflow and mechanical guardrails, and owned the persistence and sync reliability layer: hardening CloudKit and SwiftData migrations and polishing on-device photo sealing and VoiceOver.",
     stack: [
       "Swift 6.4",
       "SwiftUI",
@@ -215,7 +215,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "NSUbiquitousKeyValueStore",
       "Apple Vision & Core ML",
       "Swift Testing",
-      "GitHub Actions",
+      "AGENTS.md & CI Hooks",
     ],
     metrics: [
       { value: "Swift 6.4", label: "Strict concurrency", note: "Default @MainActor isolation" },
@@ -226,7 +226,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     highlights: [
       "Hardened CloudKit + iCloud KVS sync from launch with automatic local-only fallback when iCloud entitlements or network are absent.",
       "Proved via automated Swift Testing suites that unversioned local stores migrate cleanly to Schema v1 and failed saves leave zero partial state.",
-      "Built CI guardrails stripping personal signing overrides while pairing Vision face detection with a 6.7 KB FairFace Core ML classifier for photo sealing.",
+      "Built the 6-developer team's AGENTS.md workflow (clean-code-guard, test-guard, ponytail, later digitale-review, PostToolUse scripts/check.sh hook, and xcode-27 CI) to stop AI code/test bloat, raw styles, PII logs, and signing leaks alongside Vision + FairFace Core ML photo sealing.",
     ],
     problemHeadline:
       "Screen-time limits spark daily arguments when kids never agree on the why.",
@@ -254,12 +254,16 @@ export const CASE_STUDIES: CaseStudy[] = [
         ],
       },
       {
-        title: "Multi-Developer CI & Xcode Project Hygiene",
+        title: "Team-Wide Agentic Engineering Workflow & CI Guardrails",
         summary:
-          "Stopped personal Xcode signing profiles from breaking a 6-contributor repository.",
+          "Built the 6-developer team's AGENTS.md operating system, quality guard skills, edit hooks, and CI gates to stop AI code/test bloat, hallucinated iOS 27 APIs, and broken team merges.",
         bullets: [
-          "Removed hardcoded DEVELOPMENT_TEAM values from project.pbxproj, added local xcconfig overrides, and enforced automated pre-merge CI checks rejecting accidental signing diffs.",
+          "Authored a token-budgeted AGENTS.md (loaded via CLAUDE.md) enforcing plan-before-coding (3+ files), ~200-line reviewable steps, grounded iOS 27 SDK lookup (.swiftinterface & Apple docs instead of model memory), and human-in-the-loop git write approvals in .claude/settings.json.",
+          "Vendored 6 pinned skills (.agents/skills/ + skills-lock.json) so every teammate ran identical quality gates: clean-code-guard (anti-slop & SOLID/MVVM boundaries), test-guard (stopping tautological/bloated tests), ponytail (minimal YAGNI diffs), plus swiftui-expert-skill, swift-concurrency, and swift-testing-expert (with the two review guards later distilled into digitale-review).",
+          "Wired scripts/check.sh into both a Claude Code PostToolUse hook (every Edit, Write, and Xcode MCP write) and GitHub Actions xcode-27 CI to mechanically reject hardcoded styles, SwiftUI imports in ViewModels, missing #Preview blocks, children's PII logs, and personal DEVELOPMENT_TEAM diffs in project.pbxproj, paired with RenderPreview and iPad simulator walkthrough checks.",
         ],
+        codeNote:
+          "Plan (<=200 LOC) -> Edit / Xcode MCP write -> PostToolUse scripts/check.sh --hook -> clean-code-guard / test-guard (digitale-review) -> PR template -> xcode-27 CI",
       },
     ],
     tradeoffAndNext: {
@@ -275,6 +279,11 @@ export const CASE_STUDIES: CaseStudy[] = [
         label: "Visit Digitale Website",
         href: "https://digitaleapp.vercel.app",
         kind: "site",
+      },
+      {
+        label: "Academy Showcase",
+        href: "https://github.com/mo7morad/My_Apple-Developer-Academy_Journey/tree/main/AppleAcademy-Ch06-Digitale",
+        kind: "github",
       },
     ],
     cardVisual: {

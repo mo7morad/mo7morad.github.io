@@ -326,7 +326,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
   const [sortlaPlaying, setSortlaPlaying] = useState(false);
   const sortlaVideoRef = useRef<SortlaDemoVideoHandle | null>(null);
   const [sortlaIdx, setSortlaIdx] = useState(0);
-  const [digitaleTab, setDigitaleTab] = useState<"seal" | "story" | "sync">("seal");
+  const [digitaleTab, setDigitaleTab] = useState<"seal" | "story" | "sync" | "workflow">("seal");
   const [lightboxItem, setLightboxItem] = useState<LightboxItem | null>(null);
 
   useEffect(() => {
@@ -1140,6 +1140,7 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
               { id: "seal", label: "3 Seal Modes" },
               { id: "story", label: "Story & Audio" },
               { id: "sync", label: "CloudKit & Tests" },
+              { id: "workflow", label: "Agentic Workflow" },
             ] as const
           ).map((t) => (
             <button
@@ -1247,6 +1248,27 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
             <p className="flex items-center gap-2 text-statusSuccess">
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               Pre-merge CI blocks personal signing overrides
+            </p>
+          </div>
+        )}
+
+        {digitaleTab === "workflow" && (
+          <div className="space-y-2.5 rounded-xl border border-borderSubtle bg-elevatedSoft p-4 font-mono text-xs text-inkSecondary">
+            <p className="flex items-center gap-2 text-statusSuccess">
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              AGENTS.md + CLAUDE.md: token-budgeted rules, ~200-line steps &amp; iOS 27 SDK lookup
+            </p>
+            <p className="flex items-center gap-2 text-statusSuccess">
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              Vendored guards: clean-code-guard, test-guard (later digitale-review) &amp; ponytail (YAGNI)
+            </p>
+            <p className="flex items-center gap-2 text-statusSuccess">
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              PostToolUse hook: scripts/check.sh blocks raw styles, VM SwiftUI imports, PII logs &amp; signing diffs
+            </p>
+            <p className="flex items-center gap-2 text-statusSuccess">
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              Human-gated git writes + RenderPreview, iPad simulator walkthrough &amp; xcode-27 CI
             </p>
           </div>
         )}

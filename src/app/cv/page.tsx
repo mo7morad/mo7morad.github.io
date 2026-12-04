@@ -121,8 +121,9 @@ export default function CvPage() {
             @ BINUS Bali learner (Cohort 2026) with hands-on experience building edge services,
             relational data pipelines, C#/.NET systems, and C++ foundations. Sole builder of Trippé
             (live App Store travel platform backed by Cloudflare Workers and PostgreSQL), owner of
-            Sortla&apos;s decision engine and PCC benchmarks, contributor to Digitale&apos;s CloudKit
-            persistence layer, and author of a 3-tier C#/.NET + SQL Server licensing system.
+            Sortla&apos;s decision engine and PCC benchmarks, architect of Digitale&apos;s AGENTS.md
+            agentic workflow and CloudKit persistence layer, and author of a 3-tier C#/.NET + SQL
+            Server licensing system.
           </p>
         </section>
 
