@@ -226,7 +226,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     highlights: [
       "Hardened CloudKit + iCloud KVS sync from launch with automatic local-only fallback when iCloud entitlements or network are absent.",
       "Proved via automated Swift Testing suites that unversioned local stores migrate cleanly to Schema v1 and failed saves leave zero partial state.",
-      "Set up the 6-developer team's AGENTS.md agentic engineering workflow (vendored skills, PostToolUse scripts/check.sh edit hook, grounded iOS 27 API lookup, and xcode-27 CI guardrails) alongside Vision + FairFace Core ML photo sealing.",
+      "Built the 6-developer team's AGENTS.md workflow (clean-code-guard, test-guard, ponytail, later digitale-review, PostToolUse scripts/check.sh hook, and xcode-27 CI) to stop AI code/test bloat, raw styles, PII logs, and signing leaks alongside Vision + FairFace Core ML photo sealing.",
     ],
     problemHeadline:
       "Screen-time limits spark daily arguments when kids never agree on the why.",
@@ -256,14 +256,14 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         title: "Team-Wide Agentic Engineering Workflow & CI Guardrails",
         summary:
-          "Built the 6-developer team's AGENTS.md operating system, real-time edit hooks, vendored skills, and GitHub Actions CI so AI-assisted shipping stayed predictable and reviewable.",
+          "Built the 6-developer team's AGENTS.md operating system, quality guard skills, edit hooks, and CI gates to stop AI code/test bloat, hallucinated iOS 27 APIs, and broken team merges.",
         bullets: [
-          "Authored a token-budgeted AGENTS.md (loaded via CLAUDE.md) encoding Swift 6.4 @MainActor rules, feature-sliced MVVM boundaries, domain vocabulary, grounded iOS 27 SDK lookup (.swiftinterface & Apple docs), and human-in-the-loop git write approvals in .claude/settings.json.",
-          "Wired scripts/check.sh into both a Claude Code PostToolUse hook (running on every Edit, Write, and Xcode MCP write) and GitHub Actions xcode-27 CI to automatically block hardcoded styles, SwiftUI imports in ViewModels, missing #Preview blocks, vague names, children's PII logging, and hardcoded DEVELOPMENT_TEAM diffs in project.pbxproj.",
-          "Vendored hash-locked team skills (.agents/skills/ + skills-lock.json) plus a custom digitale-review skill and standardized PR hand-off checklist scaling checks from Swift Testing suites to RenderPreview and iPad simulator walkthroughs.",
+          "Authored a token-budgeted AGENTS.md (loaded via CLAUDE.md) enforcing plan-before-coding (3+ files), ~200-line reviewable steps, grounded iOS 27 SDK lookup (.swiftinterface & Apple docs instead of model memory), and human-in-the-loop git write approvals in .claude/settings.json.",
+          "Vendored 6 pinned skills (.agents/skills/ + skills-lock.json) so every teammate ran identical quality gates: clean-code-guard (anti-slop & SOLID/MVVM boundaries), test-guard (stopping tautological/bloated tests), ponytail (minimal YAGNI diffs), plus swiftui-expert-skill, swift-concurrency, and swift-testing-expert (with the two review guards later distilled into digitale-review).",
+          "Wired scripts/check.sh into both a Claude Code PostToolUse hook (every Edit, Write, and Xcode MCP write) and GitHub Actions xcode-27 CI to mechanically reject hardcoded styles, SwiftUI imports in ViewModels, missing #Preview blocks, children's PII logs, and personal DEVELOPMENT_TEAM diffs in project.pbxproj, paired with RenderPreview and iPad simulator walkthrough checks.",
         ],
         codeNote:
-          "Edit / Xcode MCP write -> PostToolUse scripts/check.sh --hook -> digitale-review -> PR template -> GitHub Actions xcode-27 CI",
+          "Plan (<=200 LOC) -> Edit / Xcode MCP write -> PostToolUse scripts/check.sh --hook -> clean-code-guard / test-guard (digitale-review) -> PR template -> xcode-27 CI",
       },
     ],
     tradeoffAndNext: {

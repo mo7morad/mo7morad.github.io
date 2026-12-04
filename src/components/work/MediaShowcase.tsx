@@ -1255,19 +1255,19 @@ export function MediaShowcase({ slug }: { slug: ProjectSlug }) {
           <div className="space-y-2.5 rounded-xl border border-borderSubtle bg-elevatedSoft p-4 font-mono text-xs text-inkSecondary">
             <p className="flex items-center gap-2 text-emerald-700">
               <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-              AGENTS.md + CLAUDE.md: token-budgeted rulebook &amp; iOS 27 SDK lookup
+              AGENTS.md + CLAUDE.md: token-budgeted rules, ~200-line steps &amp; iOS 27 SDK lookup
             </p>
             <p className="flex items-center gap-2 text-emerald-700">
               <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-              PostToolUse hook: scripts/check.sh runs on every Edit &amp; Xcode write
+              Vendored guards: clean-code-guard, test-guard (later digitale-review) &amp; ponytail (YAGNI)
             </p>
             <p className="flex items-center gap-2 text-emerald-700">
               <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-              Blocks raw styles, VM SwiftUI imports, PII logs &amp; signing diffs
+              PostToolUse hook: scripts/check.sh blocks raw styles, VM SwiftUI imports, PII logs &amp; signing diffs
             </p>
             <p className="flex items-center gap-2 text-emerald-700">
               <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-              Vendored skills (.agents/skills/, digitale-review) + xcode-27 CI
+              Human-gated git writes + RenderPreview, iPad simulator walkthrough &amp; xcode-27 CI
             </p>
           </div>
         )}
